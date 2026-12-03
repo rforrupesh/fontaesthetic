@@ -82,10 +82,10 @@
         "question": "Why do some of my characters not change over to fancy text?",
         "answer": "Not every letter or character in your text is transformed to a fancy font because the same style in Unicode does not exist for those letters. They remain as their original characters so your text stays easy to understand and read."
       },
-      {
-        "question": "Does it work on a phone?",
-        "answer": "Yes, you can use this fancy text generator on mobile and it works perfectly on all modern browsers without any need for installation."
-      },
+     {
+       "question": "Does it work on a phone?",
+       "answer": "Yes, you can use this fancy text generator on mobile and it works perfectly on all modern browsers <a href=\"https://aestheticfonts.in/blog/fancy-fonts-iphone/\">without any need for installation</a>."
+     },
       {
         "question": "Will these fonts work on Instagram?",
         "answer": "The fonts generated from a fancy text generator are perfect to be used in Instagram Bio, Instagram Caption, Instagram Comment but can not be used in Instagram Stories since Instagram only supports fonts which is built in their stories editor."
