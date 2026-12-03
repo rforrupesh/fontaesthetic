@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FontTool from '../components/FontTool.astro';
+import FaqSection from '../components/FaqSection.astro';
 import SchemaOrg from '../components/SchemaOrg.astro';
 import { t, getPath } from '../i18n';
 
@@ -285,5 +286,6 @@ const logoUrl = `${siteUrl}${base}logo.svg`;
 
 </article>
 
+<FaqSection lang={lang} />
   <SchemaOrg lang={lang} pageUrl={pageUrl} siteUrl={siteUrl + base} logoUrl={logoUrl} />
 </BaseLayout>
