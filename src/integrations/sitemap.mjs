@@ -54,6 +54,7 @@ export default function sitemap({ site, locales, defaultLocale = 'en' }) {
         for (const { pathname } of pages) {
           const { lang, parts } = parse(pathname);
           if (parts[0] === '404') continue;
+          if (parts[0] === 'search') continue; // noindex
           if (parts[0] === 'blog' && parts[1] === 'tag') continue; // noindex
           let type = 'page';
           let slug;

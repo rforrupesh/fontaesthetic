@@ -1,0 +1,81 @@
+---
+// One file builds /search/ and /<lang>/search/. noindex, and left out of the sitemap.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { languages, defaultLang, getPath, t } from '../../i18n';
+import { searchText } from '../../lib/searchText';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((code) => ({
+    params: { lang: code === defaultLang ? undefined : code },
+    props: { code },
+  }));
+}
+
+const { code } = Astro.props;
+const [label, heading, empty] = searchText[code] ?? searchText.en;
+const posts = (await getCollection('blog', (e) => e.id.startsWith(`${code}/`)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    url: getPath(code, `/blog/${p.data.slug ?? p.id.split('/').slice(1).join('/')}/`),
+    // searched text: title, description, tags, categories and the post body
+    // unique words only, to keep the page small
+    text: [...new Set([p.data.title, p.data.description, ...p.data.tags, ...p.data.categories, p.body ?? ''].join(' ').toLowerCase().split(/[\s()\[\]<>"'`|#*,;:!?=]+/))].join(' '),
+  }));
+// "<" is escaped so post content can never close the script tag
+const json = JSON.stringify(posts).replace(/</g, '\\u003c');
+---
+
+<BaseLayout lang={code} title={`${label} — ${t(code).site.name}`} path="/search/" noindex>
+  <section class="wrap py-12 max-w-3xl">
+    <h1 id="search-heading" data-heading={heading} class="text-[clamp(1.7rem,4vw,2.2rem)]">{label}</h1>
+    <form action={getPath(code, '/search/')} method="get" role="search" class="flex gap-2 mb-8">
+      <input id="search-input" type="search" name="s" required aria-label={label} placeholder={label}
+        class="flex-1 min-w-0 px-4 py-2.5 rounded-md bg-surface-2 border border-border text-text" />
+      <button type="submit" class="px-4 py-2.5 rounded-md bg-primary text-white font-medium">{label}</button>
+    </form>
+    <p id="search-empty" class="text-text-muted" hidden>{empty}</p>
+    <div id="search-results" class="grid gap-4"></div>
+  </section>
+  <script type="application/json" id="search-data" set:html={json} />
+</BaseLayout>
+
+<script>
+  type Post = { title: string; description: string; url: string; text: string };
+  const posts: Post[] = JSON.parse(document.getElementById('search-data')!.textContent!);
+  const q = (new URLSearchParams(location.search).get('s') ?? '').trim();
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+
+  if (words.length) {
+    const h = document.getElementById('search-heading')!;
+    h.textContent = `${h.dataset.heading}: ${q}`;
+    (document.getElementById('search-input') as HTMLInputElement).value = q;
+
+    // title matches first, then the rest (newest first inside each group)
+    const inTitle = (p: Post) => Number(words.every((w) => p.title.toLowerCase().includes(w)));
+    const found = posts
+      .filter((p) => words.every((w) => p.text.includes(w)))
+      .sort((a, b) => inTitle(b) - inTitle(a));
+
+    document.getElementById('search-empty')!.hidden = found.length > 0;
+    const box = document.getElementById('search-results')!;
+    for (const p of found) {
+      const card = document.createElement('div');
+      card.className = 'card p-5';
+      const title = document.createElement('h2');
+      title.className = 'text-[1.05rem] mb-2';
+      const a = document.createElement('a');
+      a.href = p.url;
+      a.className = 'hover:text-primary';
+      a.textContent = p.title;
+      const d = document.createElement('p');
+      d.className = 'text-[.88rem] text-text-muted mb-0';
+      d.textContent = p.description;
+      title.append(a);
+      card.append(title, d);
+      box.append(card);
+    }
+  }
+</script>
