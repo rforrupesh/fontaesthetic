@@ -40,18 +40,5 @@ If you want a similar look for your own content, you can try other clean sans-se
 
 These fonts are not exact copies of OpenAI Sans. However, they can give your text a similar clean and modern style.
 
-## How to Create ChatGPT-Style Fancy Text
-
-If you want something different from the normal ChatGPT appearance, you can also try a [Font Generator](https://aestheticfonts.in/) . It converts ordinary letters into Unicode characters that you can copy and paste.
-
-For example, a normal text style can look like this:
-
-- Normal: ChatGPT Font
-- Bold: 𝐂𝐡𝐚𝐭𝐆𝐏𝐓 𝐅𝐨𝐧𝐭
-- Italic: 𝘊𝘩𝘢𝘵𝘎𝘗𝘛 𝘍𝘰𝘯𝘵
-- Script: 𝓒𝓱𝓪𝓽𝓖𝓟𝓣 𝓕𝓸𝓷𝓽
-- Monospace: 𝙲𝚑𝚊𝚝𝙶𝙿𝚃 𝙵𝚘𝚗𝚝
-
-You can use these styles in social media bios, captions, usernames, and messages. They are Unicode text characters, not actual font files.
-
-Just type your words into a font generator, choose a style, and copy the result. You can then paste it wherever Unicode characters are supported.
+## Related reading
+- [What Font Does Twitter (X) Use?](https://aestheticfonts.in/blog/what-fonts-does-twitter-use/) — Discover the typeface behind Twitter's interface, how its typography evolved after the rebrand to X, and what makes its text easy to read.
