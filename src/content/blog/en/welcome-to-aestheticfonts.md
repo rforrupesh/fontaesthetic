@@ -1,8 +1,8 @@
 ---
 translationId: "welcome-to-aestheticfonts"
 slug: "welcome-to-aestheticfonts"
-title: "Welcome To AestheticFonts: Create 500+ Cool Fancy Fonts Instantly"
-description: "Discover AestheticFonts, a free fancy font generator with 500+ cool font styles. Create stylish text instantly and copy and paste it anywhere."
+title: "Welcome To AestheticFonts: Create Cool Fancy Fonts Free"
+description: "Discover AestheticFonts, a free fancy font generator with cool font styles. Create stylish text instantly and copy and paste it anywhere."
 image: "/images/welcome-to-aestheticfonts.webp"
 tags: ["font generator", "fancy fonts", "cool fonts", "stylish text", "copy and paste fonts"]
 categories: ["Guides"]
@@ -77,20 +77,21 @@ AestheticFonts helps you create cool nicknames for games and online communities.
 
 You can use these stylish names in Discord, gaming profiles, and supported games. However, some games do not accept every Unicode character, so check whether your chosen name works before using it.
 
-## Use Fancy Text on WhatsApp, TikTok and Other Apps
+## Use Fancy Text on WhatsApp, TikTok, Twitter (X) and Other Apps
 
-Fancy text is not limited to Instagram. You can also use copied Unicode characters across many popular platforms and messaging applications.
+Fancy text can be used on more than just Instagram. AestheticFonts converts regular letters into different Unicode text styles that you can copy and paste into social media profiles, posts, captions, and messaging apps.
 
-Here are some common ways to use your generated text:
+Here are some common ways to use these text styles:
 
-- **WhatsApp:** Make your status and messages more decorative.
-- **TikTok:** Create eye-catching profile descriptions and captions.
-- **Facebook:** Add stylish text to posts and profile details.
-- **Discord:** Give your nickname and server messages a different look.
-- **YouTube:** Make channel descriptions and video headings more interesting.
-- **Pinterest:** Create attractive profile descriptions and text ideas.
+- **WhatsApp:** Add decorative text to your status, profile information, and messages.
+- **TikTok:** Style your username, profile bio, video captions, and descriptions.
+- **[Fonts Of Twitter (X)](https://aestheticfonts.in/blog/what-fonts-does-twitter-use/):** Make your display name, bio, tweets, and replies stand out with stylish Unicode letters.
+- **Facebook:** Use special text in posts, comments, and profile details.
+- **Discord:** Create distinctive usernames, server names, channel descriptions, and messages.
+- **YouTube:** Style your channel description, video titles, and comments.
+- **Pinterest:** Add decorative letters to your profile bio, board names, and descriptions.
 
-Simply copy your favourite style from AestheticFonts and paste it into the platform you are using. Keep in mind that the appearance and support of special characters can vary between devices and applications.
+To use a style, simply copy your favourite text from AestheticFonts and paste it into the app or website. These Unicode characters work as text rather than image files, so you can use them in many places. However, character support and appearance may vary depending on the platform, browser, and device.
 
 ## What Are Fancy Fonts and How Do They Work?
 
