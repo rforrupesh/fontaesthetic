@@ -134,6 +134,7 @@ Here are some common examples:
 
 - **Instagram:** Make your bio, username, captions, and highlights look different.
 - **TikTok:** Style your profile name and video descriptions.
+- **[Twitter (X)](https://aestheticfonts.in/blog/what-fonts-does-twitter-use/):** Make your display name, bio, and posts stand out with stylish text.
 - **WhatsApp:** Add fancy text to your profile information and messages.
 - **Facebook:** Use decorative letters in posts, comments, and profile details.
 - **Discord:** Create unique display names, server names, and statuses.
