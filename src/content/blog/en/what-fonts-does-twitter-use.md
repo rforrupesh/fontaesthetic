@@ -71,8 +71,10 @@ Chirp is a typeface that was created specifically for use by Twitter / X only. T
 
 When you find Chirp on a third-party website, exercise caution when downloading and using it.
 
-## Related reading
 
-> If you want to create a different look for your social media text, you can explore [aesthetic fonts](https://aestheticfonts.in/blog/what-is-aesthetic-font/) and copy Unicode letter styles without installing a font file
+## **Related reading**
 
-> To understand how these special letter styles work across websites and social platforms, read our guide to [Unicode fonts](https://aestheticfonts.in/blog/what-is-unicode-font/)
+- [**GTA 6 Logo Font – Name, Style & Similar Fonts**](https://aestheticfonts.in/blog/gta-6-font/) — Discover the font used in the GTA 6 logo, explore similar typefaces, and find alternatives for creating a similar look.
+- [**How to Download Free Fonts**](https://aestheticfonts.in/blog/free-fonts/) — Explore websites where you can download free fonts and learn how to install them on your computer.
+- [**What Font Does ChatGPT Use?**](https://aestheticfonts.in/blog/chatgpt-font/) — Find out which typefaces are used by ChatGPT and learn about the typography behind its interface.
+- [**What Is an Aesthetic Font?**](https://aestheticfonts.in/blog/what-is-aesthetic-font/) — Learn what aesthetic fonts are, explore different text styles, and discover how to use them in your designs and social media posts.
