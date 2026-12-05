@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from './src/integrations/sitemap.mjs';
+import searchPages from './src/integrations/search-pages.mjs';
 
 // Custom domain on GitHub Pages: https://aestheticfonts.in/
 export default defineConfig({
@@ -8,6 +9,7 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'always',
   integrations: [
+    searchPages(),
     sitemap({
       site: 'https://aestheticfonts.in',
       defaultLocale: 'en',
