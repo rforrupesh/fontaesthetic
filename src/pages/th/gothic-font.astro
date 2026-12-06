@@ -1,0 +1,109 @@
+---
+import GothicFontPage from '../../components/GothicFontPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<GothicFontPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">เปลี่ยนข้อความของคุณเป็นตัวอักษรโกธิก</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">ตัวสร้างข้อความโกธิกนี้เปลี่ยนข้อความของคุณเป็นตัวอักษรโกธิกพร้อมกันสองสไตล์ ได้แก่ Fraktur หนาและ Fraktur บาง พิมพ์หรือวางอะไรก็ได้ ทั้งสองสไตล์จะอัปเดตทันทีที่คุณพิมพ์และพร้อมให้คัดลอกและวาง</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>ข้อความโกธิกคือลักษณะตัวอักษรแบบโบราณที่เห็นได้ตามหัวหนังสือพิมพ์ รอยสัก และโลโก้วงเมทัล ระบบจะแทนที่ตัวอักษรปกติด้วยอักขระ Unicode ในสไตล์นั้น ผลลัพธ์จึงเป็นข้อความจริงไม่ใช่รูปภาพ นี่คือ “Gothic Text” ในแต่ละสไตล์</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Fraktur หนา -</span> <span class="text-[1.05rem]">𝕲𝖔𝖙𝖍𝖎𝖈 𝕿𝖊𝖝𝖙</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Fraktur บาง -</span> <span class="text-[1.05rem]">𝔊𝔬𝔱𝔥𝔦𝔠 𝔗𝔢𝔵𝔱</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">วิธีสร้างข้อความโกธิก</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">พิมพ์คำของคุณ เลือกสไตล์ แล้วคัดลอก</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">พิมพ์หรือวางข้อความลงในช่องด้านบน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">ดูสองสไตล์โกธิกที่แสดงอยู่ใต้ช่อง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">ผลลัพธ์จะอัปเดตทันทีที่คุณพิมพ์</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">คลิก “คัดลอก” ข้างสไตล์ที่ชอบ แล้ววางที่ไหนก็ได้</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">สองสไตล์โกธิก</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ทั้งสองสไตล์ใช้รูปทรงโกธิกเดียวกัน ต่างกันที่ความหนา</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Fraktur หนา:</strong> <span class="text-[1.05rem]" dir="ltr">𝕲𝖔𝖙𝖍𝖎𝖈</span> <span class="text-text-muted">เส้นหนาและเข้ม โดดเด่นและยังอ่านง่ายแม้ขนาดเล็ก</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Fraktur บาง:</strong> <span class="text-[1.05rem]" dir="ltr">𝔊𝔬𝔱𝔥𝔦𝔠</span> <span class="text-text-muted">เส้นบางและอ่อนกว่า ดูละเอียดอ่อนและคลาสสิกขึ้นเล็กน้อย</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ฟอนต์โกธิกได้ที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">ที่ใดที่รับข้อความปกติ ก็รับข้อความโกธิกได้ เพราะประกอบด้วยอักขระ Unicode ฟอนต์เป็นตัวกำหนดว่าจะดูสะอาดแค่ไหน</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">วางในข้อความ สถานะ หรือชื่อเล่นในเซิร์ฟเวอร์</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ใช้ในแคปชัน คอมเมนต์ หรือประวัติโดยย่อ</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">มักใช้ได้ในแคปชันและประวัติโดยย่อ</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ส่งในแชตเหมือนข้อความทั่วไป ข้อความจะถูกส่งเป็นข้อความธรรมดา</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">คุณสมบัติของตัวสร้างฟอนต์โกธิก</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">สองสไตล์โกธิก:</strong> <span class="text-text-muted">Fraktur หนาและ Fraktur บาง วางเทียบกัน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ผลลัพธ์สด:</strong> <span class="text-text-muted">ข้อความถูกแปลงทันทีที่พิมพ์ พร้อมจำนวนอักขระ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">คัดลอกคลิกเดียว:</strong> <span class="text-text-muted">คัดลอกได้ทุกสไตล์แล้ววางที่ไหนก็ได้</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">หลายบรรทัด:</strong> <span class="text-text-muted">การขึ้นบรรทัดใหม่ยังอยู่ และแต่ละบรรทัดถูกแปลงแยกกัน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ฟรีและเป็นส่วนตัว:</strong> <span class="text-text-muted">ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่ต้องสมัครสมาชิก</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ควรรู้</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ระบบแปลงเฉพาะตัวอักษร A ถึง Z ตัวเลข ช่องว่าง เครื่องหมายวรรคตอน ตัวอักษรมีเครื่องหมายกำกับ และตัวอักษรที่ไม่ใช่ละตินจะไม่เปลี่ยน ทั้งสองสไตล์คงตัวพิมพ์ใหญ่และเล็กไว้</p>
+      <p class="text-text-muted leading-[1.8]">ตัวอักษรโกธิกมาจากบล็อกสัญลักษณ์ตัวอักษรและตัวเลขทางคณิตศาสตร์ ฟอนต์บางตัวจึงแสดงเป็นกล่องสี่เหลี่ยม และโปรแกรมอ่านหน้าจออาจอ่านเป็นสัญลักษณ์ทางคณิตศาสตร์ บางเว็บไซต์ ชื่อผู้ใช้ และช่องค้นหาไม่รองรับ ตรวจสอบผลลัพธ์ก่อนโพสต์ และเก็บข้อมูลสำคัญไว้เป็นข้อความธรรมดา</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">เครื่องมืออื่น</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('th', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างฟอนต์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความ Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความกลิตช์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความตัวเขียน</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ข้อความกลับหัว</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวอักษรบับเบิล</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</GothicFontPage>

@@ -1,0 +1,109 @@
+---
+import GothicFontPage from '../../components/GothicFontPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<GothicFontPage lang="ar">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">حوّل نصك إلى حروف قوطية</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">يحوّل مولّد النص القوطي هذا نصك إلى حروف قوطية بنمطين في وقت واحد: فراكتور عريض وفراكتور رفيع. اكتب أو الصق أي شيء وسيتحدّث النمطان أثناء الكتابة ويصبحان جاهزين للنسخ واللصق.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>النص القوطي هو شكل الحروف القديم الذي نراه في عناوين الصحف والوشوم وشعارات فرق الميتال. يستبدل المولّد الحروف العادية برموز Unicode بهذا الطراز، لذا فالنتيجة نص حقيقي وليست صورة. إليك «Gothic Text» بكل نمط:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">فراكتور عريض -</span> <span class="text-[1.05rem]">𝕲𝖔𝖙𝖍𝖎𝖈 𝕿𝖊𝖝𝖙</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">فراكتور رفيع -</span> <span class="text-[1.05rem]">𝔊𝔬𝔱𝔥𝔦𝔠 𝔗𝔢𝔵𝔱</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">كيف تصنع نصًا قوطيًا</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">اكتب كلماتك واختر نمطًا ثم انسخه:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">اكتب نصك أو الصقه في المربع العلوي.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">تصفّح النمطين القوطيين المعروضين أسفل المربع.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">تتحدّث النتائج أثناء الكتابة.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">انقر «نسخ» بجوار النمط الذي يعجبك والصقه في أي مكان.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">النمطان القوطيان</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">يستخدم النمطان الأشكال القوطية نفسها ويختلفان في السماكة فقط:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">فراكتور عريض:</strong> <span class="text-[1.05rem]" dir="ltr">𝕲𝖔𝖙𝖍𝖎𝖈</span> <span class="text-text-muted">خطوط سميكة وداكنة. يبرز ويظل مقروءًا حتى بالأحجام الصغيرة.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">فراكتور رفيع:</strong> <span class="text-[1.05rem]" dir="ltr">𝔊𝔬𝔱𝔥𝔦𝔠</span> <span class="text-text-muted">خطوط أرفع وأفتح. يبدو أرق وأكثر كلاسيكية قليلًا.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">أين تستخدم الخطوط القوطية</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">أي مكان يقبل النص العادي يقبل النص القوطي، لأنه مصنوع من رموز Unicode. والخط هو ما يحدد مدى نظافة مظهره.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">الصقه في رسالة أو حالة أو اسم مستعار في خادم.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">استخدمه في وصف أو تعليق أو نبذتك التعريفية.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">يعمل غالبًا في الأوصاف والنبذات التعريفية.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">أرسله في المحادثة كأي رسالة أخرى؛ فهو يُنقل كنص عادي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">ميزات مولّد الخط القوطي</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">نمطان قوطيان:</strong> <span class="text-text-muted">فراكتور عريض وفراكتور رفيع جنبًا إلى جنب.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">نتيجة فورية:</strong> <span class="text-text-muted">يتحول النص أثناء الكتابة مع عدّاد للأحرف.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">نسخ بنقرة واحدة:</strong> <span class="text-text-muted">انسخ أي نمط والصقه في أي مكان.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">أسطر متعددة:</strong> <span class="text-text-muted">تبقى فواصل الأسطر ويُحوَّل كل سطر على حدة.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">مجاني وخاص:</strong> <span class="text-text-muted">كل شيء يعمل في متصفحك دون تسجيل.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">من المفيد أن تعرف</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">تُحوَّل الحروف من A إلى Z فقط. تبقى الأرقام والمسافات وعلامات الترقيم والحروف المشكولة وغير اللاتينية كما هي. يحافظ النمطان على الحروف الكبيرة والصغيرة.</p>
+      <p class="text-text-muted leading-[1.8]">تأتي الحروف القوطية من كتلة الرموز الرياضية الأبجدية الرقمية، لذا تعرض بعض الخطوط مربعات فارغة وقد يقرؤها قارئ الشاشة كرموز رياضية. بعض المواقع وأسماء المستخدمين وحقول البحث لا تقبلها. راجع النتيجة قبل النشر واترك المعلومات المهمة بنص عادي.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">أدوات أخرى</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('ar', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد الخطوط</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد نص Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد نص غليتش</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد النص المائل المنمّق</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">نص مقلوب</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">خط الفقاعات</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</GothicFontPage>

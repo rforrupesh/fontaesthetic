@@ -1,0 +1,109 @@
+---
+import GothicFontPage from '../../components/GothicFontPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<GothicFontPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">テキストをゴシック文字に変換</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">このジェネレーターは、テキストを太字フラクトゥールと細字フラクトゥールの2つのスタイルのゴシック文字に一度に変換します。好きな文字を入力または貼り付けると、入力しながら両方のスタイルが更新され、すぐコピペできます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>ゴシック文字は、新聞の題字、タトゥー、メタルバンドのロゴなどで見かける古い書体のスタイルです。通常の文字をそのスタイルのUnicode文字に置き換えるので、結果は画像ではなく本物のテキストです。「Gothic Text」を各スタイルにした例です。</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">太字フラクトゥール -</span> <span class="text-[1.05rem]">𝕲𝖔𝖙𝖍𝖎𝖈 𝕿𝖊𝖝𝖙</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">細字フラクトゥール -</span> <span class="text-[1.05rem]">𝔊𝔬𝔱𝔥𝔦𝔠 𝔗𝔢𝔵𝔱</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ゴシックテキストの作り方</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">文字を入力し、スタイルを選んでコピーします。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">一番上の欄にテキストを入力または貼り付けます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">欄の下に表示される2つのゴシックスタイルを見比べます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">入力するたびに結果が更新されます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">気に入ったスタイルの横の「コピー」をクリックして、好きな場所に貼り付けます。</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">2つのゴシックスタイル</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">どちらも同じゴシック体の形で、太さだけが違います。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">太字フラクトゥール:</strong> <span class="text-[1.05rem]" dir="ltr">𝕲𝖔𝖙𝖍𝖎𝖈</span> <span class="text-text-muted">太く濃い線。目立ち、小さいサイズでも読みやすいスタイルです。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">細字フラクトゥール:</strong> <span class="text-[1.05rem]" dir="ltr">𝔊𝔬𝔱𝔥𝔦𝔠</span> <span class="text-text-muted">細く淡い線。より繊細で、少しクラシックな印象です。</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ゴシックフォントはどこで使える？</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">通常のテキストを受け付ける場所なら、ゴシックテキストも使えます。Unicode文字でできているためです。きれいに見えるかどうかはフォント次第です。</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">メッセージ、ステータス、サーバーのニックネームに貼り付けられます。</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">キャプション、コメント、プロフィールに使えます。</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">キャプションやプロフィールでよく使えます。</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">通常のメッセージと同じようにチャットで送れます。プレーンテキストとして届きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">ゴシックフォントジェネレーターの特長</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">2つのゴシックスタイル：</strong> <span class="text-text-muted">太字と細字のフラクトゥールを並べて表示。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">リアルタイム変換：</strong> <span class="text-text-muted">入力しながら変換され、文字数も表示されます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ワンクリックでコピー：</strong> <span class="text-text-muted">好きなスタイルをコピーして、どこにでも貼り付けられます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">複数行に対応：</strong> <span class="text-text-muted">改行は保たれ、各行が個別に変換されます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">無料でプライベート：</strong> <span class="text-text-muted">すべてブラウザ内で動作し、登録は不要です。</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">知っておくと便利なこと</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">変換されるのはAからZの文字だけです。数字、スペース、句読点、アクセント付き文字、ラテン文字以外はそのままです。どちらのスタイルも大文字と小文字を区別して保ちます。</p>
+      <p class="text-text-muted leading-[1.8]">ゴシック文字は数学用英数字記号のブロックの文字なので、フォントによっては四角（□）で表示されたり、スクリーンリーダーが数学記号として読み上げたりすることがあります。サイトやユーザー名、検索欄によっては使えない場合もあります。投稿前に結果を確認し、大切な情報は通常のテキストで残してください。</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">その他のツール</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('ja', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">フォントジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgoテキストジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">グリッチテキストジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">筆記体テキストジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">上下逆さテキスト</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">バブルフォント</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</GothicFontPage>

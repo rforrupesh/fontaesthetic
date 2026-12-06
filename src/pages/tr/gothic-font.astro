@@ -1,0 +1,109 @@
+---
+import GothicFontPage from '../../components/GothicFontPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<GothicFontPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Metninizi Gotik Harflere Çevirin</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Bu gotik yazı oluşturucu metninizi aynı anda iki stilde gotik harflere çevirir: kalın Fraktur ve ince Fraktur. İstediğinizi yazın veya yapıştırın; iki stil de siz yazdıkça güncellenir ve kopyalayıp yapıştırmaya hazır olur.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Gotik yazı, gazete başlıklarında, dövmelerde ve metal grup logolarında görülen eski harf görünümüdür. Oluşturucu normal harfleri bu stildeki Unicode karakterlerle değiştirir, bu yüzden sonuç görsel değil gerçek metindir. İşte her stilde “Gothic Text”:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Kalın Fraktur -</span> <span class="text-[1.05rem]">𝕲𝖔𝖙𝖍𝖎𝖈 𝕿𝖊𝖝𝖙</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">İnce Fraktur -</span> <span class="text-[1.05rem]">𝔊𝔬𝔱𝔥𝔦𝔠 𝔗𝔢𝔵𝔱</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Gotik Yazı Nasıl Yapılır</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Kelimelerinizi yazın, bir stil seçin ve kopyalayın:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Metninizi en üstteki kutuya yazın veya yapıştırın.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Kutunun altında gösterilen iki gotik stile göz atın.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Sonuçlar siz yazdıkça güncellenir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Beğendiğiniz stilin yanındaki “Kopyala” düğmesine tıklayın ve istediğiniz yere yapıştırın.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">İki Gotik Stil</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">İki stil de aynı gotik şekilleri kullanır, yalnızca kalınlıkları farklıdır:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kalın Fraktur:</strong> <span class="text-[1.05rem]" dir="ltr">𝕲𝖔𝖙𝖍𝖎𝖈</span> <span class="text-text-muted">Kalın ve koyu çizgiler. Öne çıkar ve küçük boyutta da okunaklı kalır.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">İnce Fraktur:</strong> <span class="text-[1.05rem]" dir="ltr">𝔊𝔬𝔱𝔥𝔦𝔠</span> <span class="text-text-muted">Daha ince ve açık çizgiler. Daha zarif ve biraz daha klasik görünür.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Gotik Yazı Tipleri Nerede Kullanılır</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Normal metin kabul eden her yer gotik yazıyı da kabul eder, çünkü Unicode karakterlerden oluşur. Ne kadar temiz görüneceğine yazı tipi karar verir.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Bir mesaja, duruma veya sunucu takma adına yapıştırın.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Açıklamada, yorumda veya biyografide kullanın.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Açıklamalarda ve biyografilerde çoğunlukla çalışır.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sohbette diğer mesajlar gibi gönderin; düz metin olarak iletilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Gotik Yazı Oluşturucumuzun Özellikleri</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">İki gotik stil:</strong> <span class="text-text-muted">Kalın ve ince Fraktur yan yana.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Canlı sonuç:</strong> <span class="text-text-muted">Metin siz yazdıkça dönüşür ve karakter sayısı gösterilir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Tek tıkla kopyalama:</strong> <span class="text-text-muted">Herhangi bir stili kopyalayın ve istediğiniz yere yapıştırın.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Birden çok satır:</strong> <span class="text-text-muted">Satır sonları korunur ve her satır ayrı ayrı dönüştürülür.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Ücretsiz ve gizli:</strong> <span class="text-text-muted">Her şey tarayıcınızda çalışır, kayıt gerekmez.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bilmekte Fayda Var</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Yalnızca A’dan Z’ye harfler dönüştürülür. Rakamlar, boşluklar, noktalama işaretleri, aksanlı harfler ve Latin olmayan harfler olduğu gibi kalır. İki stil de büyük ve küçük harfi korur.</p>
+      <p class="text-text-muted leading-[1.8]">Gotik harfler matematiksel alfasayısal semboller bloğundan gelir, bu yüzden bazı yazı tipleri kutucuk gösterebilir ve ekran okuyucular bunları matematik sembolü olarak okuyabilir. Bazı siteler, kullanıcı adları ve arama alanları bunları kabul etmez. Paylaşmadan önce sonucu kontrol edin ve önemli bilgileri normal metinde tutun.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Diğer Araçlar</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('tr', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo Yazı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch Yazı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">El Yazısı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Ters Yazı</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Balon Yazı</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</GothicFontPage>

@@ -1,0 +1,109 @@
+---
+import GothicFontPage from '../../components/GothicFontPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<GothicFontPage lang="fr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Transformez votre texte en lettres gothiques</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Ce générateur transforme votre texte en lettres gothiques dans deux styles à la fois : Fraktur gras et Fraktur léger. Tapez ou collez ce que vous voulez et les deux styles se mettent à jour pendant la saisie, prêts à copier-coller.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Le texte gothique est l’ancien style de lettres que l’on voit sur les titres de journaux, les tatouages et les logos de groupes de metal. Le générateur remplace les lettres normales par des caractères Unicode de ce style, donc le résultat est du vrai texte et non une image. Voici « Gothic Text » dans chaque style :</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Fraktur gras -</span> <span class="text-[1.05rem]">𝕲𝖔𝖙𝖍𝖎𝖈 𝕿𝖊𝖝𝖙</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Fraktur léger -</span> <span class="text-[1.05rem]">𝔊𝔬𝔱𝔥𝔦𝔠 𝔗𝔢𝔵𝔱</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Comment créer du texte gothique</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Tapez vos mots, choisissez un style et copiez-le :</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Tapez ou collez votre texte dans la zone du haut.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Regardez les deux styles gothiques affichés sous la zone.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Les résultats se mettent à jour pendant la saisie.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Cliquez sur « Copier » à côté du style qui vous plaît et collez-le où vous voulez.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Les deux styles gothiques</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Les deux styles ont les mêmes formes gothiques et ne diffèrent que par l’épaisseur :</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Fraktur gras:</strong> <span class="text-[1.05rem]" dir="ltr">𝕲𝖔𝖙𝖍𝖎𝖈</span> <span class="text-text-muted">Traits épais et sombres. Il ressort bien et reste lisible en petite taille.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Fraktur léger:</strong> <span class="text-[1.05rem]" dir="ltr">𝔊𝔬𝔱𝔥𝔦𝔠</span> <span class="text-text-muted">Traits plus fins et plus clairs. Il paraît plus délicat et un peu plus classique.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Où utiliser les polices gothiques</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Tout ce qui accepte du texte normal accepte le texte gothique, car il est fait de caractères Unicode. La police décide de sa netteté.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Collez-le dans un message, un statut ou un pseudo de serveur.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Utilisez-le dans une légende, un commentaire ou votre bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Fonctionne souvent dans les légendes et les bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Envoyez-le dans une discussion comme n’importe quel message ; il voyage en texte normal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fonctionnalités de notre générateur de police gothique</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Deux styles gothiques :</strong> <span class="text-text-muted">Fraktur gras et Fraktur léger, côte à côte.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Résultat en direct :</strong> <span class="text-text-muted">Le texte est converti pendant la saisie, avec un compteur de caractères.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Copie en un clic :</strong> <span class="text-text-muted">Copiez n’importe quel style et collez-le où vous voulez.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Plusieurs lignes :</strong> <span class="text-text-muted">Les retours à la ligne sont conservés et chaque ligne est convertie séparément.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratuit et privé :</strong> <span class="text-text-muted">Tout fonctionne dans votre navigateur, sans inscription.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bon à savoir</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Seules les lettres de A à Z sont converties. Les chiffres, les espaces, la ponctuation, les lettres accentuées et non latines restent inchangés. Les deux styles conservent les majuscules et les minuscules.</p>
+      <p class="text-text-muted leading-[1.8]">Les lettres gothiques viennent du bloc des symboles alphanumériques mathématiques, donc certaines polices affichent des carrés et les lecteurs d’écran peuvent les lire comme des symboles mathématiques. Certains sites, pseudos et champs de recherche ne les acceptent pas. Vérifiez le résultat avant de publier et gardez les informations importantes en texte normal.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Autres outils</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('fr', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de polices</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte glitch</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte cursif</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Texte à l’envers</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Texte bulle</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</GothicFontPage>
