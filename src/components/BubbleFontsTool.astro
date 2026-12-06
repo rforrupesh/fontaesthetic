@@ -5,6 +5,8 @@ import { bubbleFontsText } from '../lib/bubbleFontsText';
 
 interface Props { lang: string; }
 const T = bubbleFontsText(Astro.props.lang);
+// Default sample word: shown as the placeholder, and the results preview it while the box is empty.
+const PLACEHOLDER = 'bubble';
 const i18n = { copied: T.copied, copy: T.copy, chars: T.chars };
 ---
 
@@ -20,7 +22,7 @@ const i18n = { copied: T.copied, copy: T.copy, chars: T.chars };
           id="bf-input"
           rows="3"
           dir="auto"
-          placeholder={T.placeholder}
+          placeholder={PLACEHOLDER}
           class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
         ></textarea>
         <button type="button" id="bf-clear" class="btn bf-ghost min-h-[40px] mt-3">{T.clear}</button>
@@ -59,7 +61,7 @@ const i18n = { copied: T.copied, copy: T.copy, chars: T.chars };
   const outs = Array.from(root.querySelectorAll<HTMLElement>('.bf-out'));
 
   function render(): void {
-    outs.forEach((el) => { el.textContent = bubbleText(input.value, BUBBLE_STYLES[Number(el.dataset.style)]); });
+    outs.forEach((el) => { el.textContent = bubbleText(input.value || input.placeholder, BUBBLE_STYLES[Number(el.dataset.style)]); });
     count.textContent = i18n.chars.replace('{n}', String(Array.from(input.value).length));
   }
 
