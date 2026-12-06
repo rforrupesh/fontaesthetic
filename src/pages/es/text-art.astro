@@ -1,0 +1,112 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<TextArtPage lang="es">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Convierte tu texto en arte ASCII</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Este generador convierte tu texto en arte con texto, letras grandes dibujadas con caracteres normales del teclado. Obtienes 16 estilos a la vez, del aspecto clásico a letras de bloque, sombra, cursiva y 3D. Escribe o pega una palabra y cada estilo se actualiza mientras tecleas, listo para copiar.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>El resultado es texto normal y no una imagen, así que se puede copiar y pegar donde quieras. Aquí está «Art» en tres estilos:</em></p>
+      <div class="card p-5 flex flex-col gap-5 overflow-hidden">
+        <div>
+          <div class="text-sm text-text-muted mb-1">Text art</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"     _         _\n    / \\   _ __| |_\n   / _ \\ | '__| __|\n  / ___ \\| |  | |_\n /_/   \\_\\_|   \\__|"}</pre>
+        </div>
+        <div>
+          <div class="text-sm text-text-muted mb-1">Standard text art</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"                _\n     /\\        | |\n    /  \\   _ __| |_\n   / /\\ \\ | '__| __|\n  / ____ \\| |  | |_\n /_/    \\_\\_|   \\__|"}</pre>
+        </div>
+        <div>
+          <div class="text-sm text-text-muted mb-1">Italic letters</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"    ___         __\n   /   |  _____/ /_\n  / /| | / ___/ __/\n / ___ |/ /  / /_\n/_/  |_/_/   \\__/"}</pre>
+        </div>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cómo crear arte con texto</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Escribe tu palabra, elige un estilo y cópialo:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Escribe una palabra o frase corta en el cuadro de arriba.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Recorre los 16 estilos que aparecen debajo del cuadro.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Los resultados se actualizan mientras escribes.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Haz clic en «Copiar» en el estilo que te guste y pégalo donde se use una fuente de ancho fijo.</span></li>
+      </ol>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dónde usar el arte con texto</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">El arte con texto solo se alinea con una fuente de ancho fijo (monoespaciada), así que funciona mejor donde se muestra código o texto plano. Un bloque de código mantiene cada espacio en su sitio.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Ponlo dentro de un bloque de código con tres acentos graves para que el espaciado quede alineado.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Reddit</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sangra cada línea con cuatro espacios o usa un bloque de código para que Reddit conserve el diseño.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">GitHub</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Pégalo en un README o en un comentario dentro de un bloque de código para crear un banner.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Terminal</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Úsalo en comentarios de código, mensajes de bienvenida de la terminal y firmas de correo en texto plano.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Funciones de nuestro generador de arte con texto</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">16 estilos:</strong> <span class="text-text-muted">Clásico, bloque, sombra, cursiva, 3D, pequeño y más, todos a la vez.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Resultado en vivo:</strong> <span class="text-text-muted">El texto se convierte mientras escribes, con conteo de caracteres.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Copia con un clic:</strong> <span class="text-text-muted">Copia cualquier estilo y pégalo donde quieras.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Varias líneas:</strong> <span class="text-text-muted">Cada línea se dibuja como su propia fila de letras.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratis y privado:</strong> <span class="text-text-muted">Todo funciona en tu navegador, sin registro.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Conviene saber</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">El arte con texto funciona con las letras de la A a la Z, los dígitos y la puntuación habitual. Las letras con acento y las no latinas pueden omitirse o verse mal según el estilo. Mantén el texto corto: cada letra ocupa varios caracteres de ancho, así que las palabras largas se vuelven muy anchas. Todos los estilos usan solo caracteres ASCII sencillos, así que se copian y pegan sin problemas.</p>
+      <p class="text-text-muted leading-[1.8]">El dibujo solo se ve bien con una fuente de ancho fijo. Con una fuente normal, o cuando una línea se parte en una pantalla estrecha, las letras se descomponen. Además, algunas apps recortan los espacios extra, así que usa un bloque de código siempre que puedas y revisa el resultado antes de publicar.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Otras herramientas</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('es', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generador de fuentes</a>
+        </li>
+        <li>
+          <a href={getPath('es', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generador de texto Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('es', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generador de texto glitch</a>
+        </li>
+        <li>
+          <a href={getPath('es', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generador de texto cursivo</a>
+        </li>
+        <li>
+          <a href={getPath('es', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Texto al revés</a>
+        </li>
+        <li>
+          <a href={getPath('es', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Letras burbuja</a>
+        </li>
+        <li>
+          <a href={getPath('es', '/gothic-font/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Letra gótica</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</TextArtPage>

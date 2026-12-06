@@ -1,0 +1,107 @@
+---
+// Text art tool: type text, see every text art style at once, copy the one you like. Runs fully in the browser.
+// UI text comes from src/lib/textArtText.ts. Rendering lives in src/lib/textArt.ts (FIGlet fonts).
+import { textArtText } from '../lib/textArtText';
+import { TEXT_ART_STYLES } from '../lib/textArt';
+
+interface Props { lang: string; }
+const T = textArtText(Astro.props.lang);
+// The sample text is shown as the placeholder, and the results preview it while the box is empty.
+const PLACEHOLDER = 'Type something to start';
+const i18n = { copied: T.copied, copy: T.copy, chars: T.chars };
+---
+
+<section class="ta-root py-8 pb-6" data-i18n={JSON.stringify(i18n)}>
+  <div class="wrap">
+    <div class="max-w-[900px] mx-auto">
+      <div class="card p-3 max-w-[700px] mx-auto">
+        <div class="flex items-baseline justify-between gap-3 mb-2">
+          <label for="ta-input" class="block text-sm font-semibold">{T.label}</label>
+          <span id="ta-count" class="text-xs text-text-muted shrink-0">{T.chars.replace('{n}', '0')}</span>
+        </div>
+        <textarea
+          id="ta-input"
+          rows="2"
+          maxlength="60"
+          dir="ltr"
+          placeholder={PLACEHOLDER}
+          class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
+        ></textarea>
+        <button type="button" id="ta-clear" class="btn ta-ghost min-h-[40px] mt-3">{T.clear}</button>
+      </div>
+
+      <h2 class="text-lg font-semibold mt-6 mb-3">{T.result}</h2>
+      <div class="flex flex-col gap-3">
+        {TEXT_ART_STYLES.map((s, i) => (
+          <div class="card px-3.5 py-3">
+            <div class="flex items-center justify-between gap-4 mb-2">
+              <div class="text-sm font-semibold">{s.name}</div>
+              <button type="button" class="ta-copy btn shrink-0 min-w-[84px] min-h-[40px] justify-center" data-style={i}>{T.copy}</button>
+            </div>
+            <pre class="ta-out m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre bg-surface-2 rounded-md p-3 min-h-[3rem]" data-style={i} dir="ltr"></pre>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-text-muted text-xs mt-4">{T.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ta-ghost { background: var(--color-surface-2); color: var(--color-text); border: 1px solid var(--color-border); }
+  .ta-ghost:hover { background: var(--color-surface-2); border-color: var(--color-primary); }
+</style>
+
+<script>
+  import { TEXT_ART_STYLES, renderTextArt } from '../lib/textArt';
+
+  const root = document.querySelector<HTMLElement>('.ta-root')!;
+  const i18n = JSON.parse(root.dataset.i18n || '{}');
+  const input = document.getElementById('ta-input') as HTMLTextAreaElement;
+  const count = document.getElementById('ta-count')!;
+  const outs = Array.from(root.querySelectorAll<HTMLElement>('.ta-out'));
+  let run = 0;
+
+  // Fonts load on demand, so results are filled in asynchronously. A newer keystroke cancels an older render.
+  async function render(): Promise<void> {
+    const id = ++run;
+    const text = input.value || input.placeholder;
+    count.textContent = i18n.chars.replace('{n}', String(Array.from(input.value).length));
+    await Promise.all(outs.map(async (el) => {
+      try {
+        const art = await renderTextArt(text, TEXT_ART_STYLES[Number(el.dataset.style)].font);
+        if (id === run) el.textContent = art;
+      } catch (e) {
+        if (id === run) el.textContent = '';
+      }
+    }));
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('.ta-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = outs[Number(btn.dataset.style)].textContent || '';
+      if (!text || !(await copy(text))) return;
+      btn.textContent = i18n.copied;
+      setTimeout(() => (btn.textContent = i18n.copy), 1500);
+    });
+  });
+  document.getElementById('ta-clear')!.addEventListener('click', () => { input.value = ''; input.focus(); render(); });
+  input.addEventListener('input', render);
+
+  render();
+</script>

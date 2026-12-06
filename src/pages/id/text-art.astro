@@ -1,0 +1,112 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<TextArtPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Ubah Teksmu Jadi Seni ASCII</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Generator ini mengubah teksmu menjadi seni teks, yaitu huruf besar yang digambar dengan karakter keyboard biasa. Kamu mendapat 16 gaya sekaligus, dari tampilan klasik hingga huruf balok, bayangan, miring, dan 3D. Ketik atau tempel satu kata dan setiap gaya diperbarui saat kamu mengetik, siap disalin.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Hasilnya teks biasa, bukan gambar, jadi bisa disalin dan ditempel di mana saja. Ini “Art” dalam tiga gaya:</em></p>
+      <div class="card p-5 flex flex-col gap-5 overflow-hidden">
+        <div>
+          <div class="text-sm text-text-muted mb-1">Text art</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"     _         _\n    / \\   _ __| |_\n   / _ \\ | '__| __|\n  / ___ \\| |  | |_\n /_/   \\_\\_|   \\__|"}</pre>
+        </div>
+        <div>
+          <div class="text-sm text-text-muted mb-1">Standard text art</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"                _\n     /\\        | |\n    /  \\   _ __| |_\n   / /\\ \\ | '__| __|\n  / ____ \\| |  | |_\n /_/    \\_\\_|   \\__|"}</pre>
+        </div>
+        <div>
+          <div class="text-sm text-text-muted mb-1">Italic letters</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"    ___         __\n   /   |  _____/ /_\n  / /| | / ___/ __/\n / ___ |/ /  / /_\n/_/  |_/_/   \\__/"}</pre>
+        </div>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Seni Teks</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Ketik katamu, pilih gaya, lalu salin:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Ketik satu kata atau frasa pendek ke kotak di atas.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Gulir 16 gaya yang tampil di bawah kotak.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Hasilnya diperbarui saat kamu mengetik.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klik “Salin” pada gaya yang kamu suka lalu tempel di tempat yang memakai font lebar tetap.</span></li>
+      </ol>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Seni Teks Bisa Dipakai</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Seni teks hanya sejajar dengan font lebar tetap (monospace), jadi paling cocok di tempat yang menampilkan kode atau teks biasa. Blok kode menjaga setiap spasi tetap di tempatnya.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Taruh di dalam blok kode dengan tiga backtick agar spasinya tetap sejajar.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Reddit</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Beri indentasi empat spasi pada tiap baris atau pakai blok kode agar Reddit mempertahankan tata letak.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">GitHub</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Tempel ke README atau komentar di dalam blok kode untuk membuat banner.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Terminal</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Pakai di komentar kode, pesan sambutan terminal, dan tanda tangan email teks biasa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fitur Generator Seni Teks Kami</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">16 gaya:</strong> <span class="text-text-muted">Klasik, balok, bayangan, miring, 3D, kecil, dan lainnya, tampil bersamaan.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Hasil langsung:</strong> <span class="text-text-muted">Teks diubah saat kamu mengetik, lengkap dengan jumlah karakter.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Salin sekali klik:</strong> <span class="text-text-muted">Salin gaya apa pun dan tempel di mana saja.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Banyak baris:</strong> <span class="text-text-muted">Setiap baris digambar sebagai deretan hurufnya sendiri.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratis dan privat:</strong> <span class="text-text-muted">Semuanya berjalan di browser tanpa perlu daftar.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Perlu Diketahui</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Seni teks bekerja dengan huruf A sampai Z, angka, dan tanda baca umum. Huruf beraksen dan non-Latin bisa dilewati atau tampil salah, tergantung gayanya. Jaga teks tetap pendek: tiap huruf selebar beberapa karakter, sehingga kata panjang menjadi sangat lebar. Semua gaya hanya memakai karakter ASCII biasa, jadi bisa disalin dan ditempel dengan rapi.</p>
+      <p class="text-text-muted leading-[1.8]">Gambarnya hanya terlihat benar dalam font lebar tetap. Pada font biasa, atau saat baris terpotong di layar sempit, hurufnya berantakan. Beberapa aplikasi juga memangkas spasi ekstra, jadi pakai blok kode bila bisa dan periksa hasilnya sebelum memposting.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Alat Lainnya</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('id', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Font</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Glitch</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Kursif</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Teks Terbalik</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Gelembung</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/gothic-font/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Gotik</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</TextArtPage>

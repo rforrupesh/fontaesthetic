@@ -1,0 +1,112 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<TextArtPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">เปลี่ยนข้อความของคุณเป็น ASCII art</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">ตัวสร้างนี้เปลี่ยนข้อความของคุณเป็นศิลปะข้อความ คือตัวอักษรขนาดใหญ่ที่วาดด้วยอักขระคีย์บอร์ดธรรมดา คุณจะได้ 16 สไตล์พร้อมกัน ตั้งแต่แบบคลาสสิกถึงตัวอักษรบล็อก มีเงา เอียง และ 3D พิมพ์หรือวางคำ ทุกสไตล์จะอัปเดตทันทีที่คุณพิมพ์และพร้อมให้คัดลอก</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>ผลลัพธ์เป็นข้อความธรรมดา ไม่ใช่รูปภาพ จึงคัดลอกและวางที่ไหนก็ได้ นี่คือ “Art” ในสามสไตล์</em></p>
+      <div class="card p-5 flex flex-col gap-5 overflow-hidden">
+        <div>
+          <div class="text-sm text-text-muted mb-1">Text art</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"     _         _\n    / \\   _ __| |_\n   / _ \\ | '__| __|\n  / ___ \\| |  | |_\n /_/   \\_\\_|   \\__|"}</pre>
+        </div>
+        <div>
+          <div class="text-sm text-text-muted mb-1">Standard text art</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"                _\n     /\\        | |\n    /  \\   _ __| |_\n   / /\\ \\ | '__| __|\n  / ____ \\| |  | |_\n /_/    \\_\\_|   \\__|"}</pre>
+        </div>
+        <div>
+          <div class="text-sm text-text-muted mb-1">Italic letters</div>
+          <pre class="m-0 overflow-x-auto font-mono text-[11px] leading-[1.15] whitespace-pre" dir="ltr">{"    ___         __\n   /   |  _____/ /_\n  / /| | / ___/ __/\n / ___ |/ /  / /_\n/_/  |_/_/   \\__/"}</pre>
+        </div>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">วิธีสร้างศิลปะข้อความ</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">พิมพ์คำของคุณ เลือกสไตล์ แล้วคัดลอก</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">พิมพ์คำหรือวลีสั้นๆ ลงในช่องด้านบน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">เลื่อนดู 16 สไตล์ที่แสดงอยู่ใต้ช่อง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">ผลลัพธ์จะอัปเดตทันทีที่คุณพิมพ์</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">คลิก “คัดลอก” ที่สไตล์ที่ชอบ แล้ววางในที่ที่ใช้ฟอนต์ความกว้างคงที่</span></li>
+      </ol>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ศิลปะข้อความได้ที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">ศิลปะข้อความจะเรียงตรงเฉพาะในฟอนต์ความกว้างคงที่ (monospace) จึงเหมาะที่สุดกับที่ที่แสดงโค้ดหรือข้อความธรรมดา บล็อกโค้ดช่วยรักษาช่องว่างทุกช่องไว้ที่เดิม</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ใส่ในบล็อกโค้ดด้วยแบ็กทิกสามตัว เพื่อให้ระยะห่างเรียงตรงกัน</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Reddit</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">เว้นย่อหน้าแต่ละบรรทัดสี่ช่องว่างหรือใช้บล็อกโค้ด เพื่อให้ Reddit คงเลย์เอาต์ไว้</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">GitHub</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">วางใน README หรือคอมเมนต์ในบล็อกโค้ดเพื่อทำแบนเนอร์</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Terminal</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ใช้ในคอมเมนต์โค้ด ข้อความต้อนรับของเทอร์มินัล และลายเซ็นอีเมลแบบข้อความธรรมดา</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">คุณสมบัติของตัวสร้างศิลปะข้อความ</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">16 สไตล์:</strong> <span class="text-text-muted">คลาสสิก บล็อก เงา เอียง 3D ขนาดเล็ก และอื่นๆ แสดงพร้อมกัน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ผลลัพธ์สด:</strong> <span class="text-text-muted">ข้อความถูกแปลงทันทีที่พิมพ์ พร้อมจำนวนอักขระ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">คัดลอกคลิกเดียว:</strong> <span class="text-text-muted">คัดลอกได้ทุกสไตล์แล้ววางที่ไหนก็ได้</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">หลายบรรทัด:</strong> <span class="text-text-muted">แต่ละบรรทัดถูกวาดเป็นแถวตัวอักษรของตัวเอง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ฟรีและเป็นส่วนตัว:</strong> <span class="text-text-muted">ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่ต้องสมัครสมาชิก</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ควรรู้</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ศิลปะข้อความใช้ได้กับตัวอักษร A ถึง Z ตัวเลข และเครื่องหมายวรรคตอนทั่วไป ตัวอักษรมีเครื่องหมายกำกับและที่ไม่ใช่ละตินอาจถูกข้ามหรือแสดงผลผิด ขึ้นอยู่กับสไตล์ ควรใช้ข้อความสั้นๆ เพราะแต่ละตัวกว้างหลายอักขระ คำยาวจึงกว้างมาก ทุกสไตล์ใช้เฉพาะอักขระ ASCII ธรรมดา จึงคัดลอกและวางได้อย่างเรียบร้อย</p>
+      <p class="text-text-muted leading-[1.8]">ภาพจะดูถูกต้องเฉพาะในฟอนต์ความกว้างคงที่ ในฟอนต์ปกติ หรือเมื่อบรรทัดตัดขึ้นบรรทัดใหม่บนหน้าจอแคบ ตัวอักษรจะเพี้ยน บางแอปยังตัดช่องว่างส่วนเกินออกด้วย จึงควรใช้บล็อกโค้ดเมื่อทำได้ และตรวจสอบผลลัพธ์ก่อนโพสต์</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">เครื่องมืออื่น</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('th', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างฟอนต์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความ Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความกลิตช์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความตัวเขียน</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ข้อความกลับหัว</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/bubble-fonts/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวอักษรบับเบิล</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/gothic-font/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ฟอนต์โกธิก</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</TextArtPage>
