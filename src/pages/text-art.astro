@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../components/TextArtPage.astro';
+import { renderLine } from '../lib/textArt';
+import { boldText } from '../lib/boldText';
+import { symbolsText } from '../lib/symbolsText';
+import { glitchText } from '../lib/glitchText';
+import { zalgoText } from '../lib/zalgoText';
+
+const lang = 'en';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "Type or paste your word, name or short phrase into the box.",
+  "Pick a style: block, shade, hash, at sign, star, dotted, or your own character.",
+  "The ASCII art updates live. Check the preview.",
+  "Click ‘Copy’ (or download a .txt file) and paste it into a bio, chat, post, code comment or README."
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "Paste inside a code block (three backticks) so the monospace font keeps every row lined up."
+  },
+  {
+    "title": "GitHub & README",
+    "body": "ASCII banners look great at the top of a README, a terminal tool or a code file header comment."
+  },
+  {
+    "title": "Reddit",
+    "body": "Wrap it in a code block or put four spaces before each line so the art does not get re-flowed."
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "Short kaomoji and small art work everywhere. Large banners may wrap on narrow screens, so keep words short."
+  }
+];
+const features = [
+  {
+    "label": "Live preview:",
+    "body": "The art changes as you type, so you see the result before you copy it."
+  },
+  {
+    "label": "Six styles plus your own character:",
+    "body": "Switch between block, shade, hash, at sign, star and dotted, or type any character you like."
+  },
+  {
+    "label": "Copy and download:",
+    "body": "One tap copies the art. You can also save it as a plain .txt file."
+  },
+  {
+    "label": "Multi-line text:",
+    "body": "Press Enter to put another word on a new line. Each line becomes its own banner."
+  },
+  {
+    "label": "Free and private:",
+    "body": "Everything runs in your browser. No sign-up, no upload and no limits."
+  }
+];
+const faqs = [
+  {
+    "q": "What is text art?",
+    "a": "Text art (also called ASCII art) is a picture or big lettering made from ordinary keyboard characters such as #, @, * and spaces. Because it is just text, you can copy and paste it almost anywhere."
+  },
+  {
+    "q": "Why does my text art look broken after pasting?",
+    "a": "Text art needs a monospace font, where every character has the same width. If the app uses a normal proportional font the rows drift apart. Paste it inside a code block or choose a monospace font."
+  },
+  {
+    "q": "Which characters are supported?",
+    "a": "Letters A to Z (accents are removed), numbers 0 to 9 and common punctuation such as ! ? . , : - _ + / ( ) # and the apostrophe. Lowercase letters are shown as capitals. Other characters appear as a question mark."
+  },
+  {
+    "q": "Is it free to use?",
+    "a": "Yes. There is no sign-up, no watermark and no limit. The tool works fully in your browser."
+  }
+];
+const tools = [
+  { name: 'Font Generator', url: 'https://aestheticfonts.in/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="en">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Create ASCII Art and Copy Paste It Anywhere</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Text art, also known as ASCII art, is a way of drawing with letters, numbers and symbols. Instead of an image file, every line of the picture is made of normal keyboard characters, so it can be pasted into a chat, a bio, a forum post, a terminal or a code file.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">This <strong class="font-semibold text-text">Text Art Generator</strong> turns your word into big lettering. Each letter is drawn on a small grid of five rows. A filled cell is replaced with the character you choose (a block, a hash, an at sign and so on) and an empty cell becomes a space. Because the result is plain text, it works on any device.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Here is the word “HI” in two different styles:</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">How to Make Text Art</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Making ASCII art here takes a few seconds:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Why Monospace Matters</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ASCII art only looks right in a monospace font, where every character takes the same width, like in a code editor or terminal. In a normal font a space is narrower than a letter, so the rows slide out of line and the picture falls apart.</p>
+      <p class="text-text-muted leading-[1.8]">If you paste into a place that uses a proportional font, put the art inside a code block. On Discord, Telegram, Reddit and GitHub this is done with three backticks above and below the text.</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Where Can You Use Text Art?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Anywhere that accepts plain text can show text art. These are some of the most popular places:</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Features of our Text Art Generator</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Tips for Better ASCII Art</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Keep words short. A five-letter word is about 30 characters wide, which fits on most phone screens. For longer phrases, press Enter and put each word on its own line.</p>
+      <p class="text-text-muted leading-[1.8] mb-4">The Block and Shade styles look the smoothest, while Hash and At sign give a classic terminal feel. Dotted works well when you want the background to be visible too.</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">Want fancy letters instead of big banners? Try the <a href="https://aestheticfonts.in/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">Font Generator</a> for Unicode text styles you can copy and paste.</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Frequently Asked Questions</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Other Tools</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

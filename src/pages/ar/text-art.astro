@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'ar';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "اكتب كلمتك أو اسمك أو عبارة قصيرة في المربع، أو الصقها فيه.",
+  "اختر نمطًا: مربعات أو ظلال أو # أو @ أو نجمة أو نقاط، أو حرفًا من اختيارك.",
+  "يتحدث فن ASCII مباشرة. راجع المعاينة.",
+  "اضغط «نسخ» (أو نزّل ملف ‎.txt) ثم الصقه في نبذة أو محادثة أو منشور أو تعليق برمجي أو ملف README."
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "الصقه داخل كتلة شيفرة (ثلاث علامات ‎`‎) ليحافظ الخط أحادي المسافة على محاذاة كل الأسطر."
+  },
+  {
+    "title": "GitHub & README",
+    "body": "تبدو لافتات ASCII رائعة في أعلى ملف README أو أداة طرفية أو تعليق رأس ملف شيفرة."
+  },
+  {
+    "title": "Reddit",
+    "body": "ضعه داخل كتلة شيفرة أو أضف أربع مسافات قبل كل سطر حتى لا يُعاد تنسيق الرسم."
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "الوجوه القصيرة (كاموجي) والرسومات الصغيرة تعمل في كل مكان. قد تلتف اللافتات الكبيرة على الشاشات الضيقة، لذا اجعل الكلمات قصيرة."
+  }
+];
+const features = [
+  {
+    "label": "معاينة مباشرة:",
+    "body": "يتغير الرسم أثناء الكتابة فترى النتيجة قبل النسخ."
+  },
+  {
+    "label": "ستة أنماط وحرفك الخاص:",
+    "body": "بدّل بين المربعات والظلال و# و@ والنجمة والنقاط، أو اكتب أي حرف تريده."
+  },
+  {
+    "label": "نسخ وتنزيل:",
+    "body": "لمسة واحدة تنسخ الرسم، ويمكنك أيضًا حفظه كملف ‎.txt عادي."
+  },
+  {
+    "label": "نص متعدد الأسطر:",
+    "body": "اضغط Enter لوضع كلمة أخرى في سطر جديد. يصبح كل سطر لافتة مستقلة."
+  },
+  {
+    "label": "مجاني وخاص:",
+    "body": "كل شيء يعمل في متصفحك. بدون تسجيل أو رفع ملفات أو حدود."
+  }
+];
+const faqs = [
+  {
+    "q": "ما هو فن النص؟",
+    "a": "فن النص (ويسمى فن ASCII) هو رسمة أو كتابة كبيرة مصنوعة من محارف لوحة المفاتيح العادية مثل # و@ و* والمسافات. ولأنه نص فقط يمكنك نسخه ولصقه تقريبًا في أي مكان."
+  },
+  {
+    "q": "لماذا يبدو فن النص مشوهًا بعد اللصق؟",
+    "a": "يحتاج فن النص إلى خط أحادي المسافة يكون فيه عرض كل حرف متساويًا. في الخطوط العادية تنزاح الأسطر. الصقه داخل كتلة شيفرة أو اختر خطًا أحادي المسافة."
+  },
+  {
+    "q": "ما المحارف المدعومة؟",
+    "a": "الحروف اللاتينية A إلى Z (تُزال علامات التشكيل)، والأرقام 0 إلى 9، وعلامات الترقيم الشائعة مثل ! ? . , : - _ + / ( ) # والفاصلة العليا. تظهر الحروف الصغيرة كبيرة، وتظهر المحارف الأخرى كعلامة استفهام. الحروف العربية غير مدعومة في الخط الكبير."
+  },
+  {
+    "q": "هل الاستخدام مجاني؟",
+    "a": "نعم. بدون تسجيل أو علامة مائية أو حدود. تعمل الأداة بالكامل داخل متصفحك."
+  }
+];
+const tools = [
+  { name: 'مولّد الخطوط', url: 'https://aestheticfonts.in/ar/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/ar/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/ar/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/ar/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/ar/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="ar">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">أنشئ فن ASCII وانسخه والصقه في أي مكان</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">فن النص، ويُعرف أيضًا بفن ASCII، هو طريقة للرسم باستخدام الحروف والأرقام والرموز. وبدلًا من ملف صورة، يتكوّن كل سطر في الرسمة من محارف لوحة المفاتيح العادية، لذلك يمكن لصقه في محادثة أو نبذة تعريفية أو منتدى أو طرفية أو ملف شيفرة.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">يحوّل <strong class="font-semibold text-text">مولّد فن النص</strong> هذا كلمتك إلى حروف كبيرة. يُرسم كل حرف على شبكة صغيرة من خمسة أسطر. تُستبدل الخانة الممتلئة بالرمز الذي تختاره (مربع أو علامة # أو @ وغيرها) وتصبح الخانة الفارغة مسافة. ولأن الناتج نص عادي فهو يعمل على أي جهاز.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>هذه كلمة “HI” بنمطين مختلفين:</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">كيف تصنع فن النص</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">صنع فن ASCII هنا يستغرق ثوانٍ قليلة:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">لماذا الخط أحادي المسافة مهم؟</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">لا يظهر فن ASCII بشكل صحيح إلا بخط أحادي المسافة، حيث يأخذ كل حرف العرض نفسه كما في محرر الشيفرة أو الطرفية. في الخط العادي تكون المسافة أضيق من الحرف فتنزاح الأسطر ويتشوّه الرسم.</p>
+      <p class="text-text-muted leading-[1.8]">إذا لصقته في مكان يستخدم خطًا عاديًا فضعه داخل كتلة شيفرة. في ديسكورد وتيليجرام وريديت وجيت هاب يتم ذلك بثلاث علامات ‎`‎ قبل النص وبعده.</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">أين يمكنك استخدام فن النص؟</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">يمكن عرض فن النص في أي مكان يقبل النص العادي. هذه بعض الأماكن الشائعة:</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">مزايا مولّد فن النص لدينا</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">نصائح لفن ASCII أفضل</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">اجعل الكلمات قصيرة. الكلمة من خمسة أحرف عرضها نحو 30 رمزًا وتناسب أغلب شاشات الهواتف. للعبارات الطويلة اضغط Enter وضع كل كلمة في سطر.</p>
+      <p class="text-text-muted leading-[1.8] mb-4">نمطا Block وShade هما الأنعم مظهرًا، بينما يمنح Hash وAt sign إحساس الطرفية الكلاسيكي. ويناسب Dotted الحالات التي تريد فيها ظهور الخلفية أيضًا.</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">تريد حروفًا مزخرفة بدل اللافتات الكبيرة؟ جرّب <a href="https://aestheticfonts.in/ar/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">مولّد الخطوط</a> لأنماط نص يونيكود يمكنك نسخها ولصقها.</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">الأسئلة الشائعة</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">أدوات أخرى</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

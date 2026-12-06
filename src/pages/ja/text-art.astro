@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'ja';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "ボックスに単語、名前、短いフレーズを入力または貼り付けます。",
+  "スタイルを選びます：ブロック、シェード、ハッシュ、アット、星、ドット、または好きな文字。",
+  "ASCIIアートはリアルタイムで更新されます。プレビューを確認しましょう。",
+  "「コピー」をクリック（または.txtをダウンロード）して、プロフィール、チャット、投稿、コードコメント、READMEなどに貼り付けます。"
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "コードブロック（バッククォート3つ）の中に貼ると、等幅フォントですべての行がそろいます。"
+  },
+  {
+    "title": "GitHub & README",
+    "body": "ASCIIバナーは、READMEやターミナルツール、コードファイルの冒頭コメントの先頭によく似合います。"
+  },
+  {
+    "title": "Reddit",
+    "body": "コードブロックに入れるか、各行の先頭に半角スペースを4つ付けると、アートが再整形されません。"
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "短い顔文字や小さなアートならどこでも使えます。大きなバナーは狭い画面で折り返すことがあるため、短い単語がおすすめです。"
+  }
+];
+const features = [
+  {
+    "label": "リアルタイムプレビュー：",
+    "body": "入力に合わせてアートが変わるので、コピー前に結果を確認できます。"
+  },
+  {
+    "label": "6つのスタイルと好きな文字：",
+    "body": "ブロック、シェード、ハッシュ、アット、星、ドットを切り替えたり、好きな文字を入力したりできます。"
+  },
+  {
+    "label": "コピーとダウンロード：",
+    "body": "ワンタップでコピー。プレーンな.txtファイルとして保存もできます。"
+  },
+  {
+    "label": "複数行に対応：",
+    "body": "Enterキーで次の単語を新しい行に入れられます。各行が独立したバナーになります。"
+  },
+  {
+    "label": "無料でプライベート：",
+    "body": "すべてブラウザ内で動作します。登録・アップロード・制限はありません。"
+  }
+];
+const faqs = [
+  {
+    "q": "テキストアートとは？",
+    "a": "テキストアート（ASCIIアート）は、#、@、*、スペースなど普通のキーボード文字で作った絵や大きな文字です。ただのテキストなので、ほとんどどこにでもコピペできます。"
+  },
+  {
+    "q": "貼り付けたらアートが崩れるのはなぜ？",
+    "a": "テキストアートには、すべての文字が同じ幅になる等幅フォントが必要です。プロポーショナルフォントでは行がずれます。コードブロックに貼るか、等幅フォントを選んでください。"
+  },
+  {
+    "q": "どの文字に対応していますか？",
+    "a": "A〜Zの英字（アクセント記号は除去）、0〜9の数字、! ? . , : - _ + / ( ) # とアポストロフィなどの一般的な記号です。小文字は大文字で表示され、その他の文字は「?」になります。日本語の大きな文字表示には対応していません。"
+  },
+  {
+    "q": "無料で使えますか？",
+    "a": "はい。登録も透かしも制限もありません。ツールはすべてブラウザ内で動作します。"
+  }
+];
+const tools = [
+  { name: 'フォントジェネレーター', url: 'https://aestheticfonts.in/ja/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/ja/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/ja/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/ja/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/ja/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">ASCIIアートを作ってどこにでもコピペ</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">テキストアート（ASCIIアート）は、文字・数字・記号で絵を描く方法です。画像ファイルではなく、絵のすべての行が普通のキーボード文字でできているため、チャット、プロフィール、掲示板、ターミナル、コードファイルなどに貼り付けられます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">この<strong class="font-semibold text-text">テキストアート作成ツール</strong>は、入力した単語を大きな文字に変換します。各文字は5行の小さなマス目に描かれ、塗りつぶしのマスは選んだ文字（ブロック、ハッシュ、アットマークなど）に、空のマスはスペースになります。結果はプレーンテキストなので、どのデバイスでも使えます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>「HI」を2つのスタイルで表示した例です：</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">テキストアートの作り方</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ここでのASCIIアート作成は数秒で終わります：</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">等幅フォントが重要な理由</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ASCIIアートは、コードエディタやターミナルのようにすべての文字が同じ幅になる等幅フォントでのみ正しく表示されます。通常のフォントではスペースが文字より細いため、行がずれて絵が崩れてしまいます。</p>
+      <p class="text-text-muted leading-[1.8]">プロポーショナルフォントの場所に貼る場合は、コードブロックの中に入れてください。Discord、Telegram、Reddit、GitHubでは、テキストの前後にバッククォートを3つ付けます。</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">テキストアートはどこで使える？</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">プレーンテキストが入力できる場所なら、テキストアートを表示できます。人気の使い道はこちらです：</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">テキストアート作成ツールの特長</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">きれいなASCIIアートのコツ</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">単語は短めに。5文字の単語は幅が約30文字で、ほとんどのスマホ画面に収まります。長いフレーズはEnterキーで1語ずつ行を分けましょう。</p>
+      <p class="text-text-muted leading-[1.8] mb-4">BlockとShadeはいちばんなめらかに見え、HashとAt signはクラシックなターミナル風になります。背景も見せたいときはDottedが向いています。</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">大きなバナーではなく、おしゃれな文字が欲しいですか？コピペできるUnicode文字スタイルは<a href="https://aestheticfonts.in/ja/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">フォントジェネレーター</a>をお試しください。</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">よくある質問</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">その他のツール</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

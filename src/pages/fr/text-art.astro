@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'fr';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "Tapez ou collez votre mot, votre prénom ou une courte phrase dans la zone.",
+  "Choisissez un style : bloc, ombré, dièse, arobase, étoile, pointillé ou votre propre caractère.",
+  "L’art ASCII se met à jour en direct. Vérifiez l’aperçu.",
+  "Cliquez sur « Copier » (ou téléchargez un fichier .txt) puis collez-le dans une bio, un chat, un post, un commentaire de code ou un README."
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "Collez-le dans un bloc de code (trois accents graves) pour que la police monospace garde toutes les lignes alignées."
+  },
+  {
+    "title": "GitHub & README",
+    "body": "Les bannières ASCII sont superbes en haut d’un README, d’un outil en terminal ou d’un en-tête de fichier de code."
+  },
+  {
+    "title": "Reddit",
+    "body": "Placez-le dans un bloc de code ou ajoutez quatre espaces devant chaque ligne pour éviter que le dessin soit reformaté."
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "Les kaomoji courts et les petits dessins passent partout. Les grandes bannières peuvent se couper sur petit écran : gardez des mots courts."
+  }
+];
+const features = [
+  {
+    "label": "Aperçu en direct :",
+    "body": "Le dessin change pendant que vous tapez, vous voyez le résultat avant de copier."
+  },
+  {
+    "label": "Six styles et votre propre caractère :",
+    "body": "Passez de bloc à ombré, dièse, arobase, étoile ou pointillé, ou tapez le caractère de votre choix."
+  },
+  {
+    "label": "Copier et télécharger :",
+    "body": "Un geste copie le dessin. Vous pouvez aussi l’enregistrer en fichier .txt."
+  },
+  {
+    "label": "Texte multiligne :",
+    "body": "Appuyez sur Entrée pour placer un autre mot sur une nouvelle ligne. Chaque ligne devient sa propre bannière."
+  },
+  {
+    "label": "Gratuit et privé :",
+    "body": "Tout fonctionne dans votre navigateur. Sans inscription, sans envoi de fichier et sans limite."
+  }
+];
+const faqs = [
+  {
+    "q": "Qu’est-ce que le text art ?",
+    "a": "Le text art (ou art ASCII) est un dessin ou un grand lettrage fait de caractères de clavier ordinaires comme #, @, * et des espaces. Comme c’est du simple texte, on peut le copier-coller presque partout."
+  },
+  {
+    "q": "Pourquoi mon text art est-il déformé après le collage ?",
+    "a": "Le text art demande une police monospace, où chaque caractère a la même largeur. Avec une police proportionnelle, les lignes se décalent. Collez-le dans un bloc de code ou choisissez une police monospace."
+  },
+  {
+    "q": "Quels caractères sont pris en charge ?",
+    "a": "Les lettres A à Z (les accents sont retirés), les chiffres 0 à 9 et la ponctuation courante comme ! ? . , : - _ + / ( ) # et l’apostrophe. Les minuscules apparaissent en majuscules. Les autres caractères deviennent un point d’interrogation."
+  },
+  {
+    "q": "Est-ce gratuit ?",
+    "a": "Oui. Pas d’inscription, pas de filigrane et pas de limite. L’outil fonctionne entièrement dans votre navigateur."
+  }
+];
+const tools = [
+  { name: 'Générateur de polices', url: 'https://aestheticfonts.in/fr/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/fr/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/fr/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/fr/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/fr/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="fr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Créez de l’art ASCII et copiez-collez-le partout</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Le text art, ou art ASCII, consiste à dessiner avec des lettres, des chiffres et des symboles. Au lieu d’un fichier image, chaque ligne du dessin est faite de caractères de clavier ordinaires : on peut donc le coller dans un chat, une bio, un forum, un terminal ou un fichier de code.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Ce <strong class="font-semibold text-text">générateur d’art ASCII</strong> transforme votre mot en grandes lettres. Chaque lettre est dessinée sur une petite grille de cinq lignes. Une case pleine est remplacée par le caractère de votre choix (un bloc, un dièse, un arobase…) et une case vide devient un espace. Le résultat étant du texte brut, il fonctionne sur tous les appareils.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Voici le mot « HI » dans deux styles différents :</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Comment créer du text art</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Créer de l’art ASCII ici ne prend que quelques secondes :</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Pourquoi la police monospace est essentielle</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">L’art ASCII n’est correct qu’avec une police monospace, où chaque caractère a la même largeur, comme dans un éditeur de code ou un terminal. Avec une police normale, l’espace est plus étroit qu’une lettre : les lignes se décalent et le dessin se déforme.</p>
+      <p class="text-text-muted leading-[1.8]">Si vous collez dans un endroit à police proportionnelle, placez l’art dans un bloc de code. Sur Discord, Telegram, Reddit et GitHub, on utilise trois accents graves avant et après le texte.</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Où utiliser le text art ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Partout où l’on peut saisir du texte brut, on peut afficher du text art. Voici quelques endroits populaires :</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fonctionnalités de notre générateur d’art ASCII</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Conseils pour un meilleur art ASCII</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Gardez des mots courts. Un mot de cinq lettres fait environ 30 caractères de large, ce qui tient sur la plupart des écrans de téléphone. Pour les phrases longues, appuyez sur Entrée et mettez chaque mot sur sa ligne.</p>
+      <p class="text-text-muted leading-[1.8] mb-4">Les styles Block et Shade sont les plus lisses, tandis que Hash et At sign donnent un rendu classique de terminal. Dotted est idéal quand on veut voir aussi l’arrière-plan.</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">Envie de lettres stylées plutôt que de grandes bannières ? Essayez le <a href="https://aestheticfonts.in/fr/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">générateur de polices</a> pour des styles de texte Unicode à copier-coller.</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Questions fréquentes</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Autres outils</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

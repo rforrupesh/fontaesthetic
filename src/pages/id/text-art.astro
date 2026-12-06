@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'id';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "Ketik atau tempel kata, nama, atau frasa pendek ke dalam kotak.",
+  "Pilih gaya: blok, bayangan, hash, at, bintang, titik-titik, atau karakter buatan Anda sendiri.",
+  "Seni ASCII diperbarui secara langsung. Periksa pratinjaunya.",
+  "Klik ‘Salin’ (atau unduh file .txt) lalu tempel ke bio, obrolan, postingan, komentar kode, atau README."
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "Tempel di dalam blok kode (tiga backtick) agar font monospace menjaga semua baris tetap sejajar."
+  },
+  {
+    "title": "GitHub & README",
+    "body": "Banner ASCII terlihat keren di bagian atas README, alat terminal, atau komentar header file kode."
+  },
+  {
+    "title": "Reddit",
+    "body": "Bungkus dalam blok kode atau beri empat spasi di depan tiap baris agar seni tidak diformat ulang."
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "Kaomoji pendek dan gambar kecil berfungsi di mana saja. Banner besar bisa terpotong di layar sempit, jadi gunakan kata pendek."
+  }
+];
+const features = [
+  {
+    "label": "Pratinjau langsung:",
+    "body": "Seni berubah saat Anda mengetik, jadi hasilnya terlihat sebelum disalin."
+  },
+  {
+    "label": "Enam gaya plus karakter sendiri:",
+    "body": "Beralih antara blok, bayangan, hash, at, bintang, dan titik-titik, atau ketik karakter apa pun."
+  },
+  {
+    "label": "Salin dan unduh:",
+    "body": "Satu ketukan menyalin seninya. Anda juga bisa menyimpannya sebagai file .txt biasa."
+  },
+  {
+    "label": "Teks multibaris:",
+    "body": "Tekan Enter untuk menaruh kata lain di baris baru. Setiap baris menjadi banner tersendiri."
+  },
+  {
+    "label": "Gratis dan privat:",
+    "body": "Semuanya berjalan di browser Anda. Tanpa daftar, tanpa unggah, tanpa batas."
+  }
+];
+const faqs = [
+  {
+    "q": "Apa itu seni teks?",
+    "a": "Seni teks (disebut juga seni ASCII) adalah gambar atau huruf besar yang dibuat dari karakter keyboard biasa seperti #, @, * dan spasi. Karena hanya teks, Anda bisa menyalin dan menempelnya hampir di mana saja."
+  },
+  {
+    "q": "Mengapa seni teks saya terlihat rusak setelah ditempel?",
+    "a": "Seni teks membutuhkan font monospace, di mana setiap karakter memiliki lebar sama. Pada font proporsional barisnya bergeser. Tempel di dalam blok kode atau pilih font monospace."
+  },
+  {
+    "q": "Karakter apa yang didukung?",
+    "a": "Huruf A sampai Z (aksen dihapus), angka 0 sampai 9, dan tanda baca umum seperti ! ? . , : - _ + / ( ) # serta apostrof. Huruf kecil ditampilkan sebagai kapital. Karakter lain tampil sebagai tanda tanya."
+  },
+  {
+    "q": "Apakah gratis?",
+    "a": "Ya. Tanpa pendaftaran, tanpa watermark, dan tanpa batas. Alat ini berjalan sepenuhnya di browser Anda."
+  }
+];
+const tools = [
+  { name: 'Generator Font', url: 'https://aestheticfonts.in/id/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/id/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/id/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/id/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/id/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Buat Seni ASCII dan Salin Tempel di Mana Saja</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Seni teks, juga disebut seni ASCII, adalah cara menggambar dengan huruf, angka, dan simbol. Alih-alih file gambar, setiap baris gambar terdiri dari karakter keyboard biasa, sehingga bisa ditempel ke obrolan, bio, forum, terminal, atau file kode.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><strong class="font-semibold text-text">Generator Seni Teks</strong> ini mengubah kata Anda menjadi huruf besar. Setiap huruf digambar pada kisi kecil lima baris. Sel yang terisi diganti dengan karakter pilihan Anda (blok, tanda pagar, at, dan sebagainya) dan sel kosong menjadi spasi. Karena hasilnya teks biasa, ia berfungsi di perangkat apa pun.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Berikut kata “HI” dalam dua gaya berbeda:</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Seni Teks</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Membuat seni ASCII di sini hanya butuh beberapa detik:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Mengapa Font Monospace Penting</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Seni ASCII hanya terlihat benar dengan font monospace, di mana setiap karakter memiliki lebar sama seperti di editor kode atau terminal. Pada font biasa spasi lebih sempit dari huruf, sehingga baris bergeser dan gambar rusak.</p>
+      <p class="text-text-muted leading-[1.8]">Jika Anda menempel di tempat yang memakai font proporsional, letakkan seni di dalam blok kode. Di Discord, Telegram, Reddit, dan GitHub ini dilakukan dengan tiga tanda backtick di atas dan di bawah teks.</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Seni Teks Bisa Digunakan?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Di mana pun yang menerima teks biasa bisa menampilkan seni teks. Beberapa tempat paling populer:</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fitur Generator Seni Teks Kami</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Tips untuk Seni ASCII yang Lebih Baik</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Gunakan kata pendek. Kata lima huruf lebarnya sekitar 30 karakter, muat di sebagian besar layar ponsel. Untuk frasa panjang, tekan Enter dan taruh setiap kata di barisnya sendiri.</p>
+      <p class="text-text-muted leading-[1.8] mb-4">Gaya Block dan Shade tampak paling halus, sedangkan Hash dan At sign memberi kesan terminal klasik. Dotted cocok jika Anda ingin latar belakang ikut terlihat.</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">Ingin huruf cantik, bukan banner besar? Coba <a href="https://aestheticfonts.in/id/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">Generator Font</a> untuk gaya teks Unicode yang bisa disalin dan ditempel.</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Pertanyaan yang Sering Diajukan</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Alat Lainnya</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

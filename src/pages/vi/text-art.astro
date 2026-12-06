@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'vi';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "Nhập hoặc dán từ, tên hay cụm từ ngắn vào ô.",
+  "Chọn kiểu: khối, bóng, hash, at, ngôi sao, chấm hoặc ký tự riêng của bạn.",
+  "ASCII art cập nhật trực tiếp. Hãy xem bản xem trước.",
+  "Nhấn ‘Sao chép’ (hoặc tải tệp .txt) rồi dán vào tiểu sử, tin nhắn, bài đăng, chú thích mã hoặc README."
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "Dán trong khối mã (ba dấu backtick) để phông monospace giữ mọi dòng thẳng hàng."
+  },
+  {
+    "title": "GitHub & README",
+    "body": "Banner ASCII trông tuyệt ở đầu README, công cụ terminal hoặc chú thích đầu tệp mã."
+  },
+  {
+    "title": "Reddit",
+    "body": "Đặt trong khối mã hoặc thêm bốn dấu cách trước mỗi dòng để hình không bị định dạng lại."
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "Kaomoji ngắn và hình nhỏ dùng được ở mọi nơi. Banner lớn có thể xuống dòng trên màn hình hẹp, nên hãy dùng từ ngắn."
+  }
+];
+const features = [
+  {
+    "label": "Xem trước trực tiếp:",
+    "body": "Hình thay đổi khi bạn gõ nên thấy kết quả trước khi sao chép."
+  },
+  {
+    "label": "Sáu kiểu và ký tự riêng:",
+    "body": "Chuyển giữa khối, bóng, hash, at, ngôi sao và chấm, hoặc gõ ký tự bất kỳ."
+  },
+  {
+    "label": "Sao chép và tải về:",
+    "body": "Một lần chạm là sao chép được. Bạn cũng có thể lưu thành tệp .txt thuần."
+  },
+  {
+    "label": "Văn bản nhiều dòng:",
+    "body": "Nhấn Enter để đặt từ khác xuống dòng mới. Mỗi dòng trở thành một banner riêng."
+  },
+  {
+    "label": "Miễn phí và riêng tư:",
+    "body": "Mọi thứ chạy trong trình duyệt. Không đăng ký, không tải lên, không giới hạn."
+  }
+];
+const faqs = [
+  {
+    "q": "Chữ nghệ thuật là gì?",
+    "a": "Chữ nghệ thuật (còn gọi là ASCII art) là hình vẽ hoặc chữ lớn tạo từ ký tự bàn phím thông thường như #, @, * và khoảng trắng. Vì chỉ là văn bản nên bạn có thể sao chép và dán gần như ở mọi nơi."
+  },
+  {
+    "q": "Vì sao sau khi dán hình bị hỏng?",
+    "a": "Chữ nghệ thuật cần phông monospace, nơi mọi ký tự có cùng độ rộng. Với phông tỉ lệ, các dòng bị lệch. Hãy dán vào khối mã hoặc chọn phông monospace."
+  },
+  {
+    "q": "Hỗ trợ những ký tự nào?",
+    "a": "Chữ A đến Z (dấu được loại bỏ), số 0 đến 9 và dấu câu phổ biến như ! ? . , : - _ + / ( ) # cùng dấu nháy đơn. Chữ thường hiển thị thành chữ hoa. Ký tự khác hiện thành dấu hỏi."
+  },
+  {
+    "q": "Có miễn phí không?",
+    "a": "Có. Không cần đăng ký, không hình mờ và không giới hạn. Công cụ chạy hoàn toàn trong trình duyệt của bạn."
+  }
+];
+const tools = [
+  { name: 'Tạo phông chữ', url: 'https://aestheticfonts.in/vi/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/vi/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/vi/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/vi/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/vi/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Tạo ASCII art và sao chép dán ở mọi nơi</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Chữ nghệ thuật, hay ASCII art, là cách vẽ bằng chữ cái, số và ký hiệu. Thay vì một tệp ảnh, mỗi dòng của hình được tạo từ các ký tự bàn phím thông thường, nên có thể dán vào cuộc trò chuyện, tiểu sử, diễn đàn, terminal hoặc tệp mã.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><strong class="font-semibold text-text">Công cụ tạo chữ nghệ thuật</strong> này biến từ của bạn thành chữ lớn. Mỗi chữ được vẽ trên lưới nhỏ gồm năm dòng. Ô đầy được thay bằng ký tự bạn chọn (khối, dấu thăng, dấu @…) và ô trống trở thành khoảng trắng. Vì kết quả là văn bản thuần nên dùng được trên mọi thiết bị.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Đây là từ “HI” ở hai kiểu khác nhau:</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cách tạo chữ nghệ thuật</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Tạo ASCII art ở đây chỉ mất vài giây:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Vì sao phông monospace quan trọng</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ASCII art chỉ hiển thị đúng với phông monospace, nơi mọi ký tự có cùng độ rộng, như trong trình soạn mã hoặc terminal. Với phông thường, dấu cách hẹp hơn chữ cái nên các dòng bị lệch và hình bị hỏng.</p>
+      <p class="text-text-muted leading-[1.8]">Nếu dán vào nơi dùng phông tỉ lệ, hãy đặt hình trong khối mã. Trên Discord, Telegram, Reddit và GitHub, bạn dùng ba dấu backtick ở trên và dưới đoạn văn bản.</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Có thể dùng chữ nghệ thuật ở đâu?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Bất kỳ nơi nào nhận văn bản thuần đều hiển thị được chữ nghệ thuật. Một số nơi phổ biến:</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Tính năng của công cụ tạo chữ nghệ thuật</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Mẹo để ASCII art đẹp hơn</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Hãy dùng từ ngắn. Một từ năm chữ rộng khoảng 30 ký tự, vừa với hầu hết màn hình điện thoại. Với cụm từ dài, nhấn Enter và đặt mỗi từ trên một dòng.</p>
+      <p class="text-text-muted leading-[1.8] mb-4">Kiểu Block và Shade mượt nhất, còn Hash và At sign mang cảm giác terminal cổ điển. Dotted phù hợp khi bạn muốn thấy cả nền.</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">Muốn chữ cách điệu thay vì banner lớn? Hãy thử <a href="https://aestheticfonts.in/vi/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">công cụ tạo phông chữ</a> để có các kiểu chữ Unicode sao chép và dán được.</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Câu hỏi thường gặp</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Công cụ khác</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

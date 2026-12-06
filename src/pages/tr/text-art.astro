@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'tr';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "Kelimenizi, adınızı veya kısa bir ifadeyi kutuya yazın ya da yapıştırın.",
+  "Bir stil seçin: blok, gölge, diyez, at işareti, yıldız, noktalı veya kendi karakteriniz.",
+  "ASCII sanatı canlı olarak güncellenir. Önizlemeye bakın.",
+  "‘Kopyala’ya tıklayın (veya .txt dosyası indirin) ve biyografiye, sohbete, gönderiye, kod yorumuna ya da README’ye yapıştırın."
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "Sabit genişlikli yazı tipi tüm satırları hizalı tutsun diye kod bloğuna (üç ters tırnak) yapıştırın."
+  },
+  {
+    "title": "GitHub & README",
+    "body": "ASCII afişleri README’nin, terminal aracının veya kod dosyası başlık yorumunun üstünde harika görünür."
+  },
+  {
+    "title": "Reddit",
+    "body": "Sanatın yeniden biçimlenmemesi için kod bloğuna koyun veya her satırın başına dört boşluk ekleyin."
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "Kısa kaomoji ve küçük çizimler her yerde çalışır. Büyük afişler dar ekranlarda satır kırabilir, bu yüzden kelimeleri kısa tutun."
+  }
+];
+const features = [
+  {
+    "label": "Canlı önizleme:",
+    "body": "Yazdıkça sanat değişir, kopyalamadan önce sonucu görürsünüz."
+  },
+  {
+    "label": "Altı stil ve kendi karakteriniz:",
+    "body": "Blok, gölge, diyez, at işareti, yıldız ve noktalı arasında geçiş yapın veya istediğiniz karakteri yazın."
+  },
+  {
+    "label": "Kopyala ve indir:",
+    "body": "Tek dokunuşla sanatı kopyalayın. Düz .txt dosyası olarak da kaydedebilirsiniz."
+  },
+  {
+    "label": "Çok satırlı metin:",
+    "body": "Başka bir kelimeyi yeni satıra koymak için Enter’a basın. Her satır kendi afişi olur."
+  },
+  {
+    "label": "Ücretsiz ve gizli:",
+    "body": "Her şey tarayıcınızda çalışır. Kayıt, yükleme ve sınır yok."
+  }
+];
+const faqs = [
+  {
+    "q": "Metin sanatı nedir?",
+    "a": "Metin sanatı (ASCII sanatı), #, @, * ve boşluk gibi sıradan klavye karakterlerinden yapılan resim veya büyük yazıdır. Sadece metin olduğu için neredeyse her yere kopyalayıp yapıştırabilirsiniz."
+  },
+  {
+    "q": "Metin sanatım yapıştırınca neden bozuk görünüyor?",
+    "a": "Metin sanatı, her karakterin aynı genişlikte olduğu sabit genişlikli yazı tipi ister. Orantılı yazı tipinde satırlar kayar. Kod bloğuna yapıştırın veya sabit genişlikli bir yazı tipi seçin."
+  },
+  {
+    "q": "Hangi karakterler destekleniyor?",
+    "a": "A–Z harfleri (aksanlar kaldırılır), 0–9 rakamları ve ! ? . , : - _ + / ( ) # ile kesme işareti gibi yaygın noktalama işaretleri. Küçük harfler büyük gösterilir. Diğer karakterler soru işareti olur."
+  },
+  {
+    "q": "Kullanımı ücretsiz mi?",
+    "a": "Evet. Kayıt, filigran ve sınır yok. Araç tamamen tarayıcınızda çalışır."
+  }
+];
+const tools = [
+  { name: 'Yazı Tipi Oluşturucu', url: 'https://aestheticfonts.in/tr/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/tr/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/tr/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/tr/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/tr/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">ASCII Sanatı Oluşturun ve Her Yere Kopyalayıp Yapıştırın</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Metin sanatı, diğer adıyla ASCII sanatı, harfler, rakamlar ve sembollerle çizim yapma yöntemidir. Bir resim dosyası yerine çizimin her satırı sıradan klavye karakterlerinden oluşur; bu yüzden sohbete, biyografiye, foruma, terminale veya kod dosyasına yapıştırılabilir.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Bu <strong class="font-semibold text-text">Metin Sanatı Oluşturucu</strong> kelimenizi büyük harflere dönüştürür. Her harf beş satırlık küçük bir ızgara üzerine çizilir. Dolu hücre seçtiğiniz karakterle (blok, diyez, at işareti vb.) değiştirilir, boş hücre ise boşluk olur. Sonuç düz metin olduğu için her cihazda çalışır.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>“HI” kelimesi iki farklı stilde:</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Metin Sanatı Nasıl Yapılır</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Burada ASCII sanatı yapmak birkaç saniye sürer:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Sabit Genişlikli Yazı Tipi Neden Önemli</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ASCII sanatı yalnızca her karakterin aynı genişlikte olduğu sabit genişlikli (monospace) yazı tipinde doğru görünür; kod editörleri ve terminaller gibi. Normal yazı tipinde boşluk harften dardır, satırlar kayar ve çizim bozulur.</p>
+      <p class="text-text-muted leading-[1.8]">Orantılı yazı tipi kullanan bir yere yapıştırıyorsanız sanatı kod bloğunun içine koyun. Discord, Telegram, Reddit ve GitHub’da bu, metnin üstüne ve altına üç ters tırnak koyarak yapılır.</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Metin Sanatını Nerelerde Kullanabilirsiniz?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Düz metin kabul eden her yer metin sanatını gösterebilir. En popüler yerlerden bazıları:</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Metin Sanatı Oluşturucumuzun Özellikleri</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Daha İyi ASCII Sanatı İçin İpuçları</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Kelimeleri kısa tutun. Beş harfli bir kelime yaklaşık 30 karakter genişliğindedir ve çoğu telefon ekranına sığar. Uzun ifadeler için Enter’a basıp her kelimeyi ayrı satıra yazın.</p>
+      <p class="text-text-muted leading-[1.8] mb-4">Block ve Shade stilleri en pürüzsüz görünür, Hash ve At sign ise klasik terminal havası verir. Arka planın da görünmesini istediğinizde Dotted iyi çalışır.</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">Büyük afişler yerine süslü harfler mi istiyorsunuz? Kopyalayıp yapıştırabileceğiniz Unicode metin stilleri için <a href="https://aestheticfonts.in/tr/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">Yazı Tipi Oluşturucu</a>’yu deneyin.</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Sık Sorulan Sorular</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Diğer Araçlar</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>

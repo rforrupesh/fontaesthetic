@@ -1,0 +1,193 @@
+---
+import TextArtPage from '../../components/TextArtPage.astro';
+import { renderLine } from '../../lib/textArt';
+import { boldText } from '../../lib/boldText';
+import { symbolsText } from '../../lib/symbolsText';
+import { glitchText } from '../../lib/glitchText';
+import { zalgoText } from '../../lib/zalgoText';
+
+const lang = 'th';
+const samples = [
+  { label: 'Block -', text: renderLine('HI', '█', ' ') },
+  { label: 'Hash -', text: renderLine('HI', '#', ' ') },
+];
+const steps = [
+  "พิมพ์หรือวางคำ ชื่อ หรือวลีสั้นๆ ลงในช่อง",
+  "เลือกสไตล์ เช่น บล็อก เงา แฮช แอท ดาว จุด หรืออักขระของคุณเอง",
+  "ศิลปะ ASCII จะอัปเดตแบบสด ดูตัวอย่างได้เลย",
+  "กด ‘คัดลอก’ (หรือดาวน์โหลดไฟล์ .txt) แล้ววางในไบโอ แชท โพสต์ คอมเมนต์โค้ด หรือ README"
+];
+const platforms = [
+  {
+    "title": "Discord & Telegram",
+    "body": "วางในบล็อกโค้ด (backtick สามตัว) เพื่อให้ฟอนต์ monospace จัดทุกแถวให้ตรงกัน"
+  },
+  {
+    "title": "GitHub & README",
+    "body": "แบนเนอร์ ASCII สวยมากที่ส่วนบนของ README เครื่องมือเทอร์มินัล หรือคอมเมนต์หัวไฟล์โค้ด"
+  },
+  {
+    "title": "Reddit",
+    "body": "ใส่ในบล็อกโค้ดหรือเว้นวรรคสี่ครั้งหน้าทุกบรรทัด เพื่อไม่ให้ภาพถูกจัดรูปแบบใหม่"
+  },
+  {
+    "title": "WhatsApp & Messages",
+    "body": "คาโอโมจิสั้นๆ และภาพเล็กๆ ใช้ได้ทุกที่ แบนเนอร์ใหญ่อาจขึ้นบรรทัดใหม่บนจอแคบ ควรใช้คำสั้นๆ"
+  }
+];
+const features = [
+  {
+    "label": "ดูตัวอย่างแบบสด:",
+    "body": "ภาพเปลี่ยนตามที่พิมพ์ จึงเห็นผลลัพธ์ก่อนคัดลอก"
+  },
+  {
+    "label": "หกสไตล์และอักขระของคุณเอง:",
+    "body": "สลับระหว่างบล็อก เงา แฮช แอท ดาว และจุด หรือพิมพ์อักขระที่ชอบ"
+  },
+  {
+    "label": "คัดลอกและดาวน์โหลด:",
+    "body": "แตะเดียวก็คัดลอกได้ หรือบันทึกเป็นไฟล์ .txt ก็ได้"
+  },
+  {
+    "label": "ข้อความหลายบรรทัด:",
+    "body": "กด Enter เพื่อขึ้นบรรทัดใหม่ แต่ละบรรทัดจะเป็นแบนเนอร์ของตัวเอง"
+  },
+  {
+    "label": "ฟรีและเป็นส่วนตัว:",
+    "body": "ทำงานในเบราว์เซอร์ทั้งหมด ไม่ต้องสมัคร ไม่อัปโหลด ไม่จำกัด"
+  }
+];
+const faqs = [
+  {
+    "q": "Text Art คืออะไร",
+    "a": "Text Art (หรือศิลปะ ASCII) คือภาพหรือตัวอักษรขนาดใหญ่ที่สร้างจากอักขระบนคีย์บอร์ด เช่น #, @, * และช่องว่าง เพราะเป็นเพียงข้อความ จึงคัดลอกและวางได้เกือบทุกที่"
+  },
+  {
+    "q": "ทำไม Text Art เพี้ยนหลังวาง",
+    "a": "Text Art ต้องใช้ฟอนต์ monospace ที่ทุกอักขระกว้างเท่ากัน หากแอปใช้ฟอนต์ปกติ แถวจะเหลื่อมกัน ให้วางในบล็อกโค้ดหรือเลือกฟอนต์ monospace"
+  },
+  {
+    "q": "รองรับอักขระอะไรบ้าง",
+    "a": "ตัวอักษร A ถึง Z (ตัดเครื่องหมายกำกับเสียงออก) ตัวเลข 0 ถึง 9 และเครื่องหมายทั่วไปเช่น ! ? . , : - _ + / ( ) # และอะพอสทรอฟี ตัวพิมพ์เล็กจะแสดงเป็นตัวพิมพ์ใหญ่ อักขระอื่นจะแสดงเป็นเครื่องหมายคำถาม อักษรไทยยังไม่รองรับในตัวอักษรใหญ่"
+  },
+  {
+    "q": "ใช้ฟรีไหม",
+    "a": "ใช้ฟรี ไม่ต้องสมัคร ไม่มีลายน้ำ ไม่จำกัด เครื่องมือทำงานในเบราว์เซอร์ทั้งหมด"
+  }
+];
+const tools = [
+  { name: 'ตัวสร้างฟอนต์', url: 'https://aestheticfonts.in/th/' },
+  { name: boldText(lang).nav, url: 'https://aestheticfonts.in/th/bold/' },
+  { name: symbolsText(lang).nav, url: 'https://aestheticfonts.in/th/symbols/' },
+  { name: glitchText(lang).nav, url: 'https://aestheticfonts.in/th/glitch-text/' },
+  { name: zalgoText(lang).nav, url: 'https://aestheticfonts.in/th/zalgo-text/' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<TextArtPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">สร้างศิลปะ ASCII แล้วคัดลอกไปวางได้ทุกที่</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Text Art หรือศิลปะ ASCII คือการวาดภาพด้วยตัวอักษร ตัวเลข และสัญลักษณ์ แทนที่จะเป็นไฟล์ภาพ ทุกบรรทัดของภาพสร้างจากอักขระบนคีย์บอร์ดทั่วไป จึงนำไปวางในแชท ไบโอ เว็บบอร์ด เทอร์มินัล หรือไฟล์โค้ดได้</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><strong class="font-semibold text-text">ตัวสร้าง Text Art</strong> นี้เปลี่ยนคำของคุณให้เป็นตัวอักษรขนาดใหญ่ แต่ละตัวอักษรวาดบนตารางห้าแถว ช่องที่เต็มจะถูกแทนด้วยอักขระที่คุณเลือก (บล็อก แฮช แอท ฯลฯ) ส่วนช่องว่างจะเป็นช่องว่าง เมื่อผลลัพธ์เป็นข้อความธรรมดา จึงใช้ได้กับทุกอุปกรณ์</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>ตัวอย่างคำว่า “HI” ในสองสไตล์:</em></p>
+      <div class="card p-5 flex flex-col gap-4 overflow-x-auto">
+        {samples.map((s) => (
+          <div>
+            <p class="text-sm text-text-muted mb-1">{s.label}</p>
+            <pre class="font-mono text-[.85rem] m-0 whitespace-pre" style="line-height:1.1" dir="ltr">{s.text}</pre>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">วิธีสร้าง Text Art</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">สร้างศิลปะ ASCII ที่นี่ใช้เวลาไม่กี่วินาที:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        {steps.map((s, i) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">{i + 1}.</span> <span class="text-text-muted">{s}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Monospace -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ทำไมต้องใช้ฟอนต์ monospace</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ศิลปะ ASCII จะดูถูกต้องเมื่อใช้ฟอนต์ monospace ซึ่งทุกอักขระกว้างเท่ากัน เหมือนในโปรแกรมแก้ไขโค้ดหรือเทอร์มินัล ในฟอนต์ปกติ ช่องว่างแคบกว่าตัวอักษร ทำให้แถวเหลื่อมกันและภาพเพี้ยน</p>
+      <p class="text-text-muted leading-[1.8]">หากวางในที่ที่ใช้ฟอนต์ปกติ ให้วางภาพในบล็อกโค้ด บน Discord, Telegram, Reddit และ GitHub ทำได้โดยใส่เครื่องหมาย backtick สามตัวก่อนและหลังข้อความ</p>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ Text Art ได้ที่ไหนบ้าง</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">ทุกที่ที่รับข้อความธรรมดาสามารถแสดง Text Art ได้ นี่คือที่ยอดนิยมบางส่วน:</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {platforms.map((p) => (
+          <div class="card p-5 transition-colors duration-150 hover:border-primary">
+            <h3 class="text-lg font-semibold mb-2">{p.title}</h3>
+            <p class="text-sm text-text-muted leading-[1.7]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">คุณสมบัติของตัวสร้าง Text Art</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        {features.map((w) => (
+          <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">{w.label}</strong> <span class="text-text-muted">{w.body}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">เคล็ดลับสร้างศิลปะ ASCII ให้ดีขึ้น</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ใช้คำสั้นๆ คำห้าตัวอักษรกว้างราว 30 อักขระ พอดีกับหน้าจอมือถือส่วนใหญ่ สำหรับวลียาว ให้กด Enter แล้วใส่ทีละคำในแต่ละบรรทัด</p>
+      <p class="text-text-muted leading-[1.8] mb-4">สไตล์ Block และ Shade ดูเนียนที่สุด ส่วน Hash และ At sign ให้ความรู้สึกเทอร์มินัลคลาสสิก Dotted เหมาะเมื่อต้องการให้เห็นพื้นหลังด้วย</p>
+      <blockquote class="border-l-4 border-primary pl-4 text-text-muted leading-[1.8]">ต้องการตัวอักษรสวยๆ แทนแบนเนอร์ใหญ่? ลอง<a href="https://aestheticfonts.in/th/" class="text-primary font-medium underline underline-offset-2 decoration-primary/40 rounded transition-colors duration-150 hover:no-underline hover:bg-primary/15 hover:text-primary-hover">ตัวสร้างฟอนต์</a>สำหรับสไตล์ข้อความ Unicode ที่คัดลอกและวางได้</blockquote>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">คำถามที่พบบ่อย</h2>
+      <div class="flex flex-col gap-3">
+        {faqs.map((f) => (
+          <details class="card px-5 py-3.5 group">
+            <summary class="cursor-pointer font-semibold text-[.98rem] list-none flex items-center justify-between gap-3">
+              <span>{f.q}</span><span class="text-text-muted transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-text-muted leading-[1.7] mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">เครื่องมืออื่นๆ</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        {tools.map((tool) => (
+          <li>
+            <a
+              href={tool.url}
+              class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+            >
+              {tool.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</TextArtPage>
