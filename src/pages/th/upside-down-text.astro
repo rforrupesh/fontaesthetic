@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">พลิก กลับด้าน และทำให้ข้อความกลับหัว</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">ตัวแปลงนี้พลิกข้อความให้กลับหัว เขียนย้อนหลัง หรือทำทั้งสองอย่างพร้อมกัน พิมพ์หรือวางอะไรก็ได้ ผลลัพธ์จะอัปเดตทันทีที่พิมพ์และพร้อมให้คัดลอก</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>ระบบจะเปลี่ยนตัวอักษรเป็นอักขระ Unicode ที่ดูเหมือนถูกหมุน ผลลัพธ์จึงเป็นข้อความจริง ไม่ใช่รูปภาพ นี่คือ “Hello World” กับแต่ละเอฟเฟกต์:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">กลับหัว -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">ย้อนหลัง -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">ทั้งสองอย่าง -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">วิธีพลิกข้อความให้กลับหัว</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">พิมพ์ข้อความ เลือกเอฟเฟกต์ แล้วคัดลอกผลลัพธ์:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">พิมพ์หรือวางข้อความในช่องด้านบนสุด</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">ติ๊ก “กลับหัว” เพื่อพลิกทุกตัวอักษร ติ๊ก “ย้อนหลัง” เพื่อกลับลำดับ หรือติ๊กทั้งสองเพื่อให้ข้อความอ่านถูกต้องเมื่อหมุนหน้าจอ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">ผลลัพธ์อัปเดตขณะที่คุณพิมพ์</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">คลิก “คัดลอก” แล้ววางที่ไหนก็ได้</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">แต่ละเอฟเฟกต์ทำอะไร</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">เปิดหรือปิดแต่ละเอฟเฟกต์แยกกันได้:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">กลับหัว:</strong> <span class="text-text-muted">เปลี่ยนแต่ละอักขระเป็นตัวที่หน้าตาคล้ายถูกหมุน 180° Hello กลายเป็น Hǝllo แต่ลำดับยังเหมือนเดิม</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ย้อนหลัง:</strong> <span class="text-text-muted">กลับลำดับของอักขระ Hello จึงกลายเป็น olleH ตัวอักษรเองไม่เปลี่ยน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ทั้งสองอย่าง:</strong> <span class="text-text-muted">พลิกทุกอักขระและกลับลำดับ Hello จึงกลายเป็น ollǝH หมุนหน้าจอกลับหัวแล้วจะอ่านได้ว่า Hello</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ข้อความกลับหัวได้ที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">ทุกที่ที่รับข้อความปกติก็รับข้อความกลับหัวได้ เพราะประกอบด้วยอักขระ Unicode ส่วนความสวยของตัวอักษรขึ้นอยู่กับฟอนต์</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">วางลงในข้อความ สถานะ หรือชื่อเล่นในเซิร์ฟเวอร์</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">พลิกแคปชัน คอมเมนต์ หรือบรรทัดหนึ่งในไบโอ</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">มักใช้ได้ในแคปชันและไบโอ</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ส่งในแชตเหมือนข้อความอื่น ๆ ระบบส่งเป็นข้อความธรรมดา</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">ฟีเจอร์ของตัวสร้างข้อความกลับหัว</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">สองเอฟเฟกต์:</strong> <span class="text-text-muted">พลิกอักขระ กลับลำดับ หรือรวมทั้งสองอย่าง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ผลลัพธ์สด:</strong> <span class="text-text-muted">ข้อความแปลงทันทีที่พิมพ์ พร้อมนับจำนวนอักขระ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">คัดลอกคลิกเดียว:</strong> <span class="text-text-muted">คัดลอกผลลัพธ์แล้ววางได้ทุกที่</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">หลายบรรทัด:</strong> <span class="text-text-muted">คงการขึ้นบรรทัดใหม่ไว้ และแปลงแต่ละบรรทัดแยกกัน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ฟรีและเป็นส่วนตัว:</strong> <span class="text-text-muted">ทำงานในเบราว์เซอร์ ไม่ต้องสมัครสมาชิก</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ควรรู้</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ไม่ใช่ทุกอักขระที่มีคู่แฝดกลับหัว ตัวอักษรอย่าง o, s, x, z และเลข 0 กับ 8 เมื่อหมุนแล้วหน้าตาเหมือนเดิม จึงไม่เปลี่ยน ตัวอักษรที่มีเครื่องหมายกำกับและอักษรที่ไม่ใช่ละตินจะไม่ถูกเปลี่ยน ส่วนเอฟเฟกต์ย้อนหลังใช้ได้กับทุกข้อความ</p>
+      <p class="text-text-muted leading-[1.8]">อักขระที่ถูกพลิกมาจากตัวอักษรชุดอื่น บางฟอนต์จึงแสดงเป็นกล่อง และโปรแกรมอ่านหน้าจออาจอ่านเป็นสัญลักษณ์ที่ไม่เกี่ยวกัน ตรวจผลลัพธ์ก่อนโพสต์ และเก็บข้อมูลสำคัญไว้เป็นข้อความปกติ</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">เครื่องมืออื่น ๆ</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('th', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างฟอนต์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความ Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความกลิตช์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความตัวเขียน</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

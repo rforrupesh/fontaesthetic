@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Lật, đảo ngược và xoay chữ lộn ngược</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Trình chuyển đổi này lật ngược văn bản, viết ngược lại, hoặc làm cả hai cùng lúc. Nhập hoặc dán bất cứ gì, kết quả cập nhật khi bạn gõ và sẵn sàng để sao chép.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Nó thay chữ cái bằng các ký tự Unicode trông như bị xoay, nên kết quả là văn bản thật chứ không phải hình ảnh. Đây là “Hello World” với từng hiệu ứng:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Lộn ngược -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Viết ngược -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Cả hai -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cách lật ngược văn bản</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Nhập chữ của bạn, chọn hiệu ứng rồi sao chép kết quả:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Nhập hoặc dán văn bản vào ô ở trên cùng.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Đánh dấu “Lộn ngược” để lật từng chữ, “Viết ngược” để đảo thứ tự, hoặc cả hai để văn bản đọc đúng khi bạn xoay màn hình.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Kết quả cập nhật khi bạn gõ.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Nhấp “Sao chép” rồi dán ở bất cứ đâu.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Mỗi hiệu ứng làm gì</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Bạn có thể bật tắt riêng từng hiệu ứng:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Lộn ngược:</strong> <span class="text-text-muted">Thay mỗi ký tự bằng một ký tự giống như bị xoay 180°. Hello thành Hǝllo, nhưng thứ tự vẫn giữ nguyên.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Viết ngược:</strong> <span class="text-text-muted">Đảo thứ tự các ký tự, nên Hello thành olleH. Bản thân các chữ không đổi.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Cả hai:</strong> <span class="text-text-muted">Lật từng ký tự và đảo thứ tự, nên Hello thành ollǝH. Xoay màn hình ngược lại là đọc được Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dùng chữ lộn ngược ở đâu</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Nơi nào nhận văn bản thường thì cũng nhận chữ lộn ngược, vì nó gồm các ký tự Unicode. Phông chữ quyết định độ gọn của nó.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Dán vào tin nhắn, trạng thái hoặc biệt danh máy chủ.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Lật một chú thích, bình luận hoặc một dòng trong tiểu sử.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Thường dùng được trong chú thích và tiểu sử.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Gửi trong cuộc trò chuyện như tin nhắn khác; nó được truyền đi như văn bản thường.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Tính năng của trình tạo chữ lộn ngược</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Hai hiệu ứng:</strong> <span class="text-text-muted">Lật ký tự, đảo thứ tự hoặc kết hợp cả hai.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kết quả trực tiếp:</strong> <span class="text-text-muted">Văn bản chuyển đổi khi bạn gõ, kèm số ký tự.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Sao chép một cú nhấp:</strong> <span class="text-text-muted">Sao chép kết quả và dán ở đâu cũng được.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Nhiều dòng:</strong> <span class="text-text-muted">Ngắt dòng được giữ nguyên và mỗi dòng được chuyển đổi riêng.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Miễn phí và riêng tư:</strong> <span class="text-text-muted">Mọi thứ chạy trong trình duyệt, không cần đăng ký.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cần biết</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Không phải ký tự nào cũng có bản lộn ngược. Các chữ như o, s, x, z và chữ số 0, 8 trông y nguyên khi xoay nên được giữ nguyên. Chữ có dấu và chữ không phải Latin không bị đổi, còn hiệu ứng viết ngược dùng được với mọi văn bản.</p>
+      <p class="text-text-muted leading-[1.8]">Các ký tự bị lật đến từ bảng chữ cái khác, nên một số phông chữ hiện ô vuông và trình đọc màn hình có thể đọc chúng như những ký hiệu không liên quan. Hãy kiểm tra kết quả trước khi đăng và để thông tin quan trọng ở dạng văn bản thường.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Công cụ khác</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('vi', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo phông chữ</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ glitch</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ thư pháp</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

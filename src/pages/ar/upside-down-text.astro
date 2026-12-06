@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="ar">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">اقلب النص واعكسه وحوّله رأسًا على عقب</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">يقلب هذا المحوّل نصك رأسًا على عقب أو يكتبه بالعكس أو يفعل الاثنين معًا. اكتب أو الصق أي شيء وتتحدّث النتيجة أثناء الكتابة وتصبح جاهزة للنسخ.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>يستبدل الحروف برموز Unicode تبدو مقلوبة، لذا فالنتيجة نص حقيقي وليست صورة. إليك «Hello World» مع كل تأثير:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">القلب -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">العكس -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">الاثنان -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">كيف تقلب النص رأسًا على عقب</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">اكتب كلماتك واختر تأثيرًا ثم انسخ النتيجة:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">اكتب نصك أو الصقه في المربع العلوي.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">فعّل «القلب» لقلب كل حرف، و«العكس» لعكس الترتيب، أو الاثنين معًا ليُقرأ النص صحيحًا عند تدوير الشاشة.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">تتحدّث النتيجة أثناء الكتابة.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">انقر «نسخ» والصقها في أي مكان.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ماذا يفعل كل تأثير</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">يمكنك تشغيل التأثيرين وإيقافهما كلٌّ على حدة:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">القلب:</strong> <span class="text-text-muted">يستبدل كل رمز برمز مشابه يبدو مقلوبًا بزاوية 180°. تتحول Hello إلى Hǝllo لكن الترتيب يبقى كما هو.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">العكس:</strong> <span class="text-text-muted">يعكس ترتيب الرموز فتتحول Hello إلى olleH. أما الحروف نفسها فلا تتغير.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">الاثنان معًا:</strong> <span class="text-text-muted">يقلب كل رمز ويعكس الترتيب فتتحول Hello إلى ollǝH. أدِر الشاشة رأسًا على عقب فتُقرأ Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">أين تستخدم النص المقلوب</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">أي مكان يقبل النص العادي يقبل النص المقلوب لأنه مكوَّن من رموز Unicode. والخط هو الذي يحدد مدى وضوحه.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">الصقه في رسالة أو حالة أو اسم مستعار في خادم.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">اقلب تعليقًا توضيحيًا أو تعليقًا أو سطرًا من النبذة التعريفية.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">يعمل غالبًا في التعليقات التوضيحية والنبذات.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">أرسله في المحادثة كأي رسالة أخرى، فهو يُنقل كنص عادي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">ميزات مولّد النص المقلوب</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">تأثيران:</strong> <span class="text-text-muted">اقلب الرموز أو اعكس الترتيب أو اجمع بينهما.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">نتيجة مباشرة:</strong> <span class="text-text-muted">يتحوّل النص أثناء الكتابة مع عدّاد للأحرف.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">نسخ بنقرة واحدة:</strong> <span class="text-text-muted">انسخ النتيجة والصقها في أي مكان.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">عدة أسطر:</strong> <span class="text-text-muted">تُحفظ فواصل الأسطر ويُحوَّل كل سطر على حدة.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">مجاني وخاص:</strong> <span class="text-text-muted">يعمل كل شيء في متصفحك دون تسجيل.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">معلومات مفيدة</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ليس لكل رمز نظير مقلوب. حروف مثل o وs وx وz والرقمان 0 و8 تبدو متطابقة عند تدويرها فتبقى كما هي. وتبقى الحروف ذات العلامات والحروف غير اللاتينية دون تغيير، بينما يعمل تأثير العكس مع أي نص.</p>
+      <p class="text-text-muted leading-[1.8]">تأتي الرموز المقلوبة من أبجديات أخرى، لذا تعرض بعض الخطوط مربعات وقد تقرؤها قارئات الشاشة كرموز غير مترابطة. راجع النتيجة قبل النشر واترك المعلومات المهمة بنص عادي.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">أدوات أخرى</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('ar', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد الخطوط</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد نص Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد نص غليتش</a>
+        </li>
+        <li>
+          <a href={getPath('ar', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">مولّد النص المائل المنمّق</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

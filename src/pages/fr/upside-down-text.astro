@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="fr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Retourner, inverser et mettre du texte la tête en bas</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Ce convertisseur met votre texte la tête en bas, l’écrit à reculons, ou fait les deux à la fois. Tapez ou collez ce que vous voulez : le résultat se met à jour pendant que vous écrivez, prêt à copier.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Il remplace les lettres par des caractères Unicode qui paraissent tournés, donc le résultat est du vrai texte et non une image. Voici « Hello World » avec chaque effet :</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Tête en bas -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">À reculons -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Les deux -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Comment retourner un texte</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Tapez vos mots, choisissez un effet et copiez le résultat :</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Tapez ou collez votre texte dans la zone en haut.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Cochez « Tête en bas » pour retourner chaque lettre, « À reculons » pour inverser l’ordre, ou les deux pour un texte qui se lit correctement quand on retourne l’écran.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Le résultat se met à jour pendant que vous tapez.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Cliquez sur « Copier » et collez-le où vous voulez.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Ce que fait chaque effet</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Vous pouvez activer et désactiver les deux effets séparément :</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Tête en bas :</strong> <span class="text-text-muted">Remplace chaque caractère par un sosie qui semble tourné de 180°. Hello devient Hǝllo, mais l’ordre reste le même.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">À reculons :</strong> <span class="text-text-muted">Inverse l’ordre des caractères : Hello devient olleH. Les lettres elles-mêmes ne changent pas.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Les deux ensemble :</strong> <span class="text-text-muted">Retourne chaque caractère et inverse l’ordre : Hello devient ollǝH. Retournez l’écran et on lit Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Où utiliser le texte à l’envers</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Tout ce qui accepte du texte normal accepte le texte à l’envers, car il est composé de caractères Unicode. C’est la police qui décide de la netteté du rendu.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Collez-le dans un message, un statut ou un pseudo de serveur.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Retournez une légende, un commentaire ou une ligne de votre bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Fonctionne souvent dans les légendes et les bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Envoyez-le dans une discussion comme n’importe quel message : il voyage en texte simple.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fonctionnalités de notre générateur de texte à l’envers</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Deux effets :</strong> <span class="text-text-muted">Retournez les caractères, inversez l’ordre, ou combinez les deux.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Résultat en direct :</strong> <span class="text-text-muted">Le texte se convertit pendant que vous tapez, avec un nombre de caractères.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Copie en un clic :</strong> <span class="text-text-muted">Copiez le résultat et collez-le où vous voulez.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Plusieurs lignes :</strong> <span class="text-text-muted">Les retours à la ligne sont conservés, chaque ligne est convertie séparément.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratuit et privé :</strong> <span class="text-text-muted">Tout se passe dans votre navigateur, sans inscription.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bon à savoir</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Tous les caractères n’ont pas de jumeau à l’envers. Des lettres comme o, s, x et z, et les chiffres 0 et 8, paraissent identiques une fois tournés : ils restent donc tels quels. Les lettres accentuées et non latines ne changent pas, alors que l’effet à reculons marche avec n’importe quel texte.</p>
+      <p class="text-text-muted leading-[1.8]">Les caractères retournés viennent d’autres alphabets : quelques polices affichent des carrés à la place, et les lecteurs d’écran peuvent les lire comme des symboles sans rapport. Vérifiez le résultat avant de publier et gardez les informations importantes en texte normal.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Autres outils</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('fr', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de polices</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte glitch</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte cursif</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

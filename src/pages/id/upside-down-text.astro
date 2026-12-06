@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Balik, Putar, dan Jadikan Teks Terbalik</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Konverter ini membalik teksmu ke bawah, menulisnya mundur, atau melakukan keduanya sekaligus. Ketik atau tempel apa saja dan hasilnya berubah saat kamu mengetik, siap disalin.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Huruf diganti dengan karakter Unicode yang tampak terputar, jadi hasilnya teks asli, bukan gambar. Berikut “Hello World” dengan tiap efek:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Terbalik -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Mundur -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Keduanya -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cara Membalik Teks</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Ketik katamu, pilih efek, lalu salin hasilnya:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Ketik atau tempel teksmu di kotak paling atas.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Centang “Terbalik” untuk membalik setiap huruf, “Mundur” untuk membalik urutan, atau keduanya agar teks terbaca benar saat layar diputar.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Hasilnya berubah saat kamu mengetik.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klik “Salin” lalu tempel di mana saja.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Apa yang Dilakukan Tiap Efek</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Kedua efek bisa dinyalakan dan dimatikan sendiri-sendiri:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Terbalik:</strong> <span class="text-text-muted">Mengganti setiap karakter dengan yang mirip dan tampak terputar 180°. Hello menjadi Hǝllo, tetapi urutannya tetap.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Mundur:</strong> <span class="text-text-muted">Membalik urutan karakter, jadi Hello menjadi olleH. Hurufnya sendiri tidak berubah.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Keduanya:</strong> <span class="text-text-muted">Membalik setiap karakter sekaligus urutannya, jadi Hello menjadi ollǝH. Putar layarmu dan terbaca Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Teks Terbalik Bisa Dipakai</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Semua tempat yang menerima teks biasa juga menerima teks terbalik, karena terdiri dari karakter Unicode. Font menentukan seberapa rapi tampilannya.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Tempel ke pesan, status, atau nama panggilan server.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Balik keterangan, komentar, atau satu baris di bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sering berfungsi di keterangan dan bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Kirim di obrolan seperti pesan lain; terkirim sebagai teks biasa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fitur Generator Teks Terbalik Kami</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Dua efek:</strong> <span class="text-text-muted">Balik karakter, balik urutan, atau gabungkan keduanya.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Hasil langsung:</strong> <span class="text-text-muted">Teks diubah saat kamu mengetik, lengkap dengan jumlah karakter.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Salin sekali klik:</strong> <span class="text-text-muted">Salin hasilnya dan tempel di mana saja.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Banyak baris:</strong> <span class="text-text-muted">Pemisah baris dipertahankan dan tiap baris diubah sendiri-sendiri.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratis dan privat:</strong> <span class="text-text-muted">Semua berjalan di browsermu, tanpa daftar.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Perlu Diketahui</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Tidak semua karakter punya kembaran terbalik. Huruf seperti o, s, x, dan z, serta angka 0 dan 8, tampak sama saat diputar, jadi tidak berubah. Huruf beraksen dan non-Latin dibiarkan, sedangkan efek mundur bekerja untuk teks apa pun.</p>
+      <p class="text-text-muted leading-[1.8]">Karakter yang dibalik berasal dari alfabet lain, jadi beberapa font menampilkan kotak dan pembaca layar bisa membacanya sebagai simbol tak berkaitan. Periksa hasilnya sebelum memposting dan simpan informasi penting dalam teks biasa.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Alat Lainnya</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('id', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Font</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Glitch</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Kursif</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

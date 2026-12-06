@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="de">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Text drehen, umkehren und auf den Kopf stellen</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Dieser Konverter stellt deinen Text auf den Kopf, schreibt ihn rückwärts oder macht beides zugleich. Tippe oder füge beliebigen Text ein, das Ergebnis aktualisiert sich beim Tippen und ist sofort kopierbereit.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Er ersetzt Buchstaben durch Unicode-Zeichen, die gedreht aussehen, das Ergebnis ist also echter Text und kein Bild. Hier steht „Hello World“ mit jedem Effekt:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Kopfüber -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Rückwärts -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Beides -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">So stellst du Text auf den Kopf</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Gib deine Wörter ein, wähle einen Effekt und kopiere das Ergebnis:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Gib deinen Text oben in das Feld ein oder füge ihn ein.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Setze ein Häkchen bei „Kopfüber“, um jeden Buchstaben zu drehen, bei „Rückwärts“, um die Reihenfolge umzukehren, oder bei beidem, damit der Text richtig lesbar ist, wenn du den Bildschirm drehst.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Das Ergebnis aktualisiert sich beim Tippen.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klicke auf „Kopieren“ und füge es ein, wo du willst.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Was jeder Effekt macht</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Du kannst beide Effekte einzeln ein- und ausschalten:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kopfüber:</strong> <span class="text-text-muted">Ersetzt jedes Zeichen durch ein Ebenbild, das um 180° gedreht aussieht. Aus Hello wird Hǝllo, die Reihenfolge bleibt aber gleich.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Rückwärts:</strong> <span class="text-text-muted">Kehrt die Reihenfolge der Zeichen um, aus Hello wird olleH. Die Buchstaben selbst bleiben unverändert.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Beides zusammen:</strong> <span class="text-text-muted">Dreht jedes Zeichen und kehrt die Reihenfolge um, aus Hello wird ollǝH. Drehst du den Bildschirm, liest du Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Wo du kopfstehenden Text nutzen kannst</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Alles, was normalen Text annimmt, nimmt auch kopfstehenden Text an, weil er aus Unicode-Zeichen besteht. Die Schriftart entscheidet, wie sauber er aussieht.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Füge ihn in eine Nachricht, einen Status oder einen Server-Spitznamen ein.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Dreh eine Beschreibung, einen Kommentar oder eine Zeile deiner Bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Funktioniert oft in Beschreibungen und Bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Schick ihn im Chat wie jede andere Nachricht, er wird als normaler Text übertragen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Funktionen unseres Generators für Text auf dem Kopf</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Zwei Effekte:</strong> <span class="text-text-muted">Zeichen drehen, Reihenfolge umkehren oder beides kombinieren.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Live-Ergebnis:</strong> <span class="text-text-muted">Der Text wird beim Tippen umgewandelt, samt Zeichenzahl.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kopieren mit einem Klick:</strong> <span class="text-text-muted">Ergebnis kopieren und überall einfügen.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Mehrere Zeilen:</strong> <span class="text-text-muted">Zeilenumbrüche bleiben erhalten, jede Zeile wird einzeln umgewandelt.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kostenlos und privat:</strong> <span class="text-text-muted">Alles läuft im Browser, ohne Anmeldung.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Gut zu wissen</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Nicht jedes Zeichen hat einen kopfstehenden Zwilling. Buchstaben wie o, s, x und z sowie die Ziffern 0 und 8 sehen gedreht gleich aus und bleiben deshalb unverändert. Buchstaben mit Akzent und nicht lateinische Schriften bleiben ebenfalls wie sie sind, der Rückwärts-Effekt funktioniert dagegen mit jedem Text.</p>
+      <p class="text-text-muted leading-[1.8]">Die gedrehten Zeichen stammen aus anderen Alphabeten, deshalb zeigen manche Schriftarten Kästchen, und Screenreader lesen sie womöglich als zusammenhanglose Symbole. Prüfe das Ergebnis vor dem Posten und schreibe wichtige Informationen in normalem Text.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Weitere Tools</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('de', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Schriftgenerator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo-Text-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch-Text-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Schreibschrift-Generator</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

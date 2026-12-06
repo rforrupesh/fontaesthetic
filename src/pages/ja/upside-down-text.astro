@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">テキストを反転・逆順・上下逆さに</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">このコンバーターは、テキストを上下逆さにしたり、逆順にしたり、その両方を一度に行ったりできます。好きな文字を入力または貼り付けると、入力しながら結果が更新され、すぐコピーできます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>文字を回転したように見えるUnicode文字に置き換えるので、結果は画像ではなく本物のテキストです。「Hello World」に各効果を適用した例です。</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">上下逆さ -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">逆順 -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">両方 -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">テキストを上下逆さにする方法</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">文字を入力し、効果を選んで、結果をコピーします。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">一番上の欄にテキストを入力または貼り付けます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">「上下逆さ」にチェックすると各文字が反転し、「逆順」にチェックすると順番が逆になります。両方チェックすると、画面を回したときに正しく読めるテキストになります。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">入力するたびに結果が更新されます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">「コピー」をクリックして、好きな場所に貼り付けます。</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">各効果の働き</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">2つの効果は別々にオン・オフできます。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">上下逆さ：</strong> <span class="text-text-muted">各文字を180°回転したように見える似た文字に置き換えます。HelloはHǝlloになりますが、順番は変わりません。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">逆順：</strong> <span class="text-text-muted">文字の順番を逆にするので、HelloはolleHになります。文字そのものは変わりません。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">両方：</strong> <span class="text-text-muted">各文字を反転して順番も逆にするので、HelloはollǝHになります。画面を逆さにするとHelloと読めます。</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">上下逆さテキストはどこで使える？</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">通常のテキストを受け付ける場所なら、上下逆さテキストも使えます。Unicode文字でできているためです。きれいに見えるかどうかはフォント次第です。</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">メッセージ、ステータス、サーバーのニックネームに貼り付けられます。</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">キャプション、コメント、プロフィールの一行を反転できます。</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">キャプションやプロフィールで使えることが多いです。</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">他のメッセージと同じようにチャットで送れます。普通のテキストとして届きます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">上下逆さテキストジェネレーターの機能</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">2つの効果：</strong> <span class="text-text-muted">文字を反転、順番を逆順、またはその両方を組み合わせられます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">リアルタイム表示：</strong> <span class="text-text-muted">入力するたびに変換され、文字数も表示されます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ワンクリックでコピー：</strong> <span class="text-text-muted">結果をコピーしてどこにでも貼り付けられます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">複数行対応：</strong> <span class="text-text-muted">改行は保持され、各行が個別に変換されます。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">無料でプライベート：</strong> <span class="text-text-muted">ブラウザ内で動作し、登録は不要です。</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">知っておきたいこと</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">すべての文字に上下逆さの対応文字があるわけではありません。o、s、x、zなどの文字や数字の0と8は、回転しても同じ見た目なのでそのままです。アクセント付きの文字やラテン文字以外は変わりませんが、逆順効果はどんなテキストでも使えます。</p>
+      <p class="text-text-muted leading-[1.8]">反転された文字は別の文字体系のものなので、フォントによっては四角で表示されたり、スクリーンリーダーが関係のない記号として読み上げたりすることがあります。投稿前に結果を確認し、重要な情報は通常のテキストで残しましょう。</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">その他のツール</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('ja', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">フォントジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgoテキストジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">グリッチテキストジェネレーター</a>
+        </li>
+        <li>
+          <a href={getPath('ja', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">筆記体テキストジェネレーター</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

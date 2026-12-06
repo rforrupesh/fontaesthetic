@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Yazıyı Çevir, Tersten Yaz ve Baş Aşağı Yap</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Bu dönüştürücü yazını baş aşağı çevirir, tersten yazar ya da ikisini birden yapar. İstediğin metni yaz veya yapıştır; sonuç yazdıkça güncellenir ve kopyalamaya hazır olur.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Harfleri dönmüş gibi görünen Unicode karakterleriyle değiştirir, yani sonuç resim değil gerçek metindir. İşte her efektle “Hello World”:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Baş aşağı -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Tersten -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">İkisi birden -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Yazı Nasıl Baş Aşağı Çevrilir</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Sözcüklerini yaz, bir efekt seç ve sonucu kopyala:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Metnini en üstteki kutuya yaz ya da yapıştır.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Her harfi çevirmek için “Baş aşağı”, sırayı ters çevirmek için “Tersten” kutusunu işaretle; ikisi birden ekranı çevirdiğinde doğru okunan yazı verir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Sonuç yazdıkça güncellenir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">“Kopyala” düğmesine tıkla ve istediğin yere yapıştır.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Her Efekt Ne Yapar</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">İki efekti ayrı ayrı açıp kapatabilirsin:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Baş aşağı:</strong> <span class="text-text-muted">Her karakteri 180° dönmüş gibi görünen benzeriyle değiştirir. Hello, Hǝllo olur ama sıra aynı kalır.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Tersten:</strong> <span class="text-text-muted">Karakterlerin sırasını ters çevirir, Hello olleH olur. Harflerin kendisi değişmez.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">İkisi birden:</strong> <span class="text-text-muted">Her karakteri çevirir ve sırayı tersine çevirir, Hello ollǝH olur. Ekranı ters çevirirsen Hello diye okunur.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Baş Aşağı Yazı Nerede Kullanılır</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Normal metin kabul eden her yer baş aşağı yazıyı da kabul eder, çünkü Unicode karakterlerinden oluşur. Ne kadar temiz görüneceğine yazı tipi karar verir.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Bir mesaja, duruma ya da sunucu takma adına yapıştır.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Bir açıklamayı, yorumu ya da biyografi satırını çevir.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Açıklamalarda ve biyografilerde çoğunlukla çalışır.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sohbette diğer mesajlar gibi gönder; düz metin olarak iletilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Baş Aşağı Yazı Oluşturucumuzun Özellikleri</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">İki efekt:</strong> <span class="text-text-muted">Karakterleri çevir, sırayı ters çevir ya da ikisini birleştir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Canlı sonuç:</strong> <span class="text-text-muted">Yazdıkça metin dönüşür, karakter sayısı da görünür.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Tek tıkla kopyalama:</strong> <span class="text-text-muted">Sonucu kopyala ve istediğin yere yapıştır.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Birden çok satır:</strong> <span class="text-text-muted">Satır sonları korunur ve her satır ayrı dönüştürülür.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Ücretsiz ve gizli:</strong> <span class="text-text-muted">Her şey tarayıcında çalışır, üyelik gerekmez.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bilmekte Fayda Var</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Her karakterin baş aşağı bir ikizi yoktur. o, s, x, z gibi harfler ile 0 ve 8 rakamları çevrilince aynı görünür, bu yüzden olduğu gibi kalır. Aksanlı ve Latin olmayan harfler değişmez; tersten efekti ise her metinle çalışır.</p>
+      <p class="text-text-muted leading-[1.8]">Çevrilen karakterler başka alfabelerden gelir; bu yüzden bazı yazı tiplerinde kutucuk görünebilir ve ekran okuyucular bunları alakasız semboller olarak okuyabilir. Paylaşmadan önce sonucu kontrol et, önemli bilgileri normal yazıyla bırak.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Diğer Araçlar</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('tr', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo Yazı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch Yazı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">El Yazısı Oluşturucu</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

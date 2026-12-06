@@ -1,0 +1,96 @@
+---
+// Upside down tool: type text, tick the effects, copy the result. Runs fully in the browser.
+// UI text comes from src/lib/upsideDownText.ts.
+import { upsideDownText } from '../lib/upsideDownText';
+
+interface Props { lang: string; }
+const T = upsideDownText(Astro.props.lang);
+const i18n = { copied: T.copied, copy: T.copy, chars: T.chars };
+---
+
+<section class="ud-root py-8 pb-6" data-i18n={JSON.stringify(i18n)}>
+  <div class="wrap">
+    <div class="max-w-[700px] mx-auto">
+      <div class="card p-3">
+        <div class="flex items-baseline justify-between gap-3 mb-2">
+          <label for="ud-input" class="block text-sm font-semibold">{T.label}</label>
+          <span id="ud-count" class="text-xs text-text-muted shrink-0">{T.chars.replace('{n}', '0')}</span>
+        </div>
+        <textarea
+          id="ud-input"
+          rows="4"
+          dir="auto"
+          placeholder={T.placeholder}
+          class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
+        ></textarea>
+
+        <fieldset class="mt-3 border-0 p-0 m-0">
+          <legend class="text-sm font-semibold mb-2 p-0">{T.effects}</legend>
+          <div class="flex flex-col gap-2 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="ud-backwards" checked /> {T.backwards}</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="ud-upside" checked /> {T.upside}</label>
+          </div>
+        </fieldset>
+
+        <button type="button" id="ud-clear" class="btn ud-ghost min-h-[40px] mt-3">{T.clear}</button>
+      </div>
+
+      <h2 class="text-lg font-semibold mt-6 mb-3">{T.result}</h2>
+      <div class="card flex items-start justify-between gap-4 px-3.5 py-3">
+        <div id="ud-out" class="min-w-0 min-h-[3rem] break-words text-[1.15rem] leading-[1.9] py-1 whitespace-pre-wrap" dir="auto"></div>
+        <button type="button" id="ud-copy" class="btn shrink-0 min-w-[84px] min-h-[44px] justify-center">{T.copy}</button>
+      </div>
+
+      <p class="text-text-muted text-xs mt-4">{T.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ud-ghost { background: var(--color-surface-2); color: var(--color-text); border: 1px solid var(--color-border); }
+  .ud-ghost:hover { background: var(--color-surface-2); border-color: var(--color-primary); }
+</style>
+
+<script>
+  import { convertUpsideDown } from '../lib/upsideDown';
+
+  const root = document.querySelector<HTMLElement>('.ud-root')!;
+  const i18n = JSON.parse(root.dataset.i18n || '{}');
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = $<HTMLTextAreaElement>('ud-input');
+  const out = $('ud-out');
+
+  function render(): void {
+    out.textContent = convertUpsideDown(input.value, {
+      backwards: $<HTMLInputElement>('ud-backwards').checked,
+      upside: $<HTMLInputElement>('ud-upside').checked,
+    });
+    $('ud-count').textContent = i18n.chars.replace('{n}', String(Array.from(input.value).length));
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  $('ud-copy').addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const text = out.textContent || '';
+    if (!text || !(await copy(text))) return;
+    btn.textContent = i18n.copied;
+    setTimeout(() => (btn.textContent = i18n.copy), 1500);
+  });
+  $('ud-clear').addEventListener('click', () => { input.value = ''; input.focus(); render(); });
+  root.querySelectorAll('#ud-input, input[type="checkbox"]').forEach((el) => el.addEventListener('input', render));
+
+  render();
+</script>

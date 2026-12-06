@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../../components/UpsideDownPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<UpsideDownPage lang="pt">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Vire, inverta e coloque o texto de cabeça para baixo</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Este conversor vira seu texto de cabeça para baixo, escreve de trás para frente ou faz as duas coisas ao mesmo tempo. Digite ou cole o que quiser e o resultado se atualiza enquanto você escreve, pronto para copiar.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Ele troca as letras por caracteres Unicode que parecem girados, então o resultado é texto de verdade e não uma imagem. Veja “Hello World” com cada efeito:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">De cabeça para baixo -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">De trás para frente -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Os dois -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Como virar o texto de cabeça para baixo</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Digite suas palavras, escolha um efeito e copie o resultado:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Digite ou cole seu texto na caixa de cima.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Marque “De cabeça para baixo” para virar cada letra, “De trás para frente” para inverter a ordem, ou os dois para um texto que se lê certo quando você gira a tela.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">O resultado se atualiza enquanto você digita.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Clique em “Copiar” e cole onde quiser.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">O que cada efeito faz</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Você pode ligar e desligar os dois efeitos separadamente:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">De cabeça para baixo:</strong> <span class="text-text-muted">Troca cada caractere por um parecido que aparece girado 180°. Hello vira Hǝllo, mas a ordem continua a mesma.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">De trás para frente:</strong> <span class="text-text-muted">Inverte a ordem dos caracteres, então Hello vira olleH. As letras em si não mudam.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Os dois juntos:</strong> <span class="text-text-muted">Vira cada caractere e inverte a ordem, então Hello vira ollǝH. Gire a tela e dá para ler Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Onde usar texto de cabeça para baixo</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Qualquer lugar que aceite texto normal aceita texto de cabeça para baixo, porque ele é feito de caracteres Unicode. A fonte decide o quanto ele fica limpo.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Cole em uma mensagem, em um status ou em um apelido de servidor.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Vire uma legenda, um comentário ou uma linha da bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Costuma funcionar em legendas e bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Envie em um chat como qualquer outra mensagem; ele viaja como texto simples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Recursos do nosso gerador de texto de cabeça para baixo</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Dois efeitos:</strong> <span class="text-text-muted">Vire os caracteres, inverta a ordem ou combine os dois.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Resultado ao vivo:</strong> <span class="text-text-muted">O texto é convertido enquanto você digita, com contagem de caracteres.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Cópia com um clique:</strong> <span class="text-text-muted">Copie o resultado e cole onde quiser.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Várias linhas:</strong> <span class="text-text-muted">As quebras de linha são mantidas e cada linha é convertida separadamente.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Grátis e privado:</strong> <span class="text-text-muted">Tudo roda no navegador, sem cadastro.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bom saber</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Nem todo caractere tem um gêmeo de cabeça para baixo. Letras como o, s, x e z, e os dígitos 0 e 8, ficam iguais quando giradas, então permanecem como estão. Letras acentuadas e não latinas não mudam, enquanto o efeito de trás para frente funciona com qualquer texto.</p>
+      <p class="text-text-muted leading-[1.8]">Os caracteres virados vêm de outros alfabetos, então algumas fontes mostram quadradinhos e leitores de tela podem lê-los como símbolos sem relação. Confira o resultado antes de postar e deixe informações importantes em texto normal.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Outras ferramentas</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('pt', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Gerador de fontes</a>
+        </li>
+        <li>
+          <a href={getPath('pt', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Gerador de texto Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('pt', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Gerador de texto glitch</a>
+        </li>
+        <li>
+          <a href={getPath('pt', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Gerador de texto cursivo</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>

@@ -1,0 +1,105 @@
+---
+import UpsideDownPage from '../components/UpsideDownPage.astro';
+import { getPath } from '../i18n';
+---
+
+<UpsideDownPage lang="en">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Flip, Reverse and Turn Text Upside Down</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">This converter turns your text upside down, writes it backwards, or does both at once. Type or paste anything and the result updates as you type, ready to copy.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>It swaps letters for Unicode characters that look rotated, so the result is real text and not an image. Here is “Hello World” with each effect:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Upside down -</span> <span class="text-[1.05rem]">Hǝllo Moɹlp</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Backwards -</span> <span class="text-[1.05rem]">dlroW olleH</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Both -</span> <span class="text-[1.05rem]">plɹoM ollǝH</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">How to Flip Text Upside Down</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Type your words, choose an effect and copy the result:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Type or paste your text into the box at the top.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Tick “Upside down” to flip every letter, “Backwards” to reverse the order, or both for text that reads correctly when you turn your screen around.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">The result updates as you type.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Click “Copy” and paste it anywhere.</span></li>
+      </ol>
+    </section>
+
+    <!-- Effects -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">What Each Effect Does</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">You can switch the two effects on and off separately:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Upside down:</strong> <span class="text-text-muted">Swaps each character for a look-alike that appears rotated by 180°. Hello becomes Hǝllo, but the order stays the same.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Backwards:</strong> <span class="text-text-muted">Reverses the order of the characters, so Hello becomes olleH. The letters themselves are not changed.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Both together:</strong> <span class="text-text-muted">Flips every character and reverses the order, so Hello becomes ollǝH. Turn your screen upside down and it reads as Hello.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Where to Use Upside Down Text</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Anything that accepts normal text accepts upside down text, because it is made of Unicode characters. The font decides how clean it looks.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Paste it into a message, a status or a server nickname.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Flip a caption, a comment or a line in your bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Often works in captions and bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Send it in a chat like any other message; it travels as plain text.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Features of our Upside Down Text Generator</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Two effects:</strong> <span class="text-text-muted">Flip the characters, reverse the order, or combine both.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Live result:</strong> <span class="text-text-muted">The text converts as you type, with a character count.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">One-click copy:</strong> <span class="text-text-muted">Copy the result and paste it anywhere.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Multiple lines:</strong> <span class="text-text-muted">Line breaks are kept, and each line is converted on its own.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Free and private:</strong> <span class="text-text-muted">Everything runs in your browser, with no sign-up.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Good to Know</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Not every character has an upside down twin. Letters such as o, s, x and z, and the digits 0 and 8, look the same when rotated, so they stay as they are. Accented and non-Latin letters are left unchanged, while the backwards effect works with any text.</p>
+      <p class="text-text-muted leading-[1.8]">The flipped characters come from other alphabets, so a few fonts show boxes instead, and screen readers may read them as unrelated symbols. Check the result before you post it, and keep important information in normal text.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Other Tools</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('en', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo Text Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch Text Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Cursive Text Generator</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</UpsideDownPage>
