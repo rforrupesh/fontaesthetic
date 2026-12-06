@@ -7,8 +7,8 @@ import { textArtText } from '../lib/textArtText';
 
 interface Props { lang: string; }
 const T = textArtText(Astro.props.lang);
-const first = TEXT_ART_STYLES[0];
-const initial = renderText(T.sample, first.fill, first.empty);
+const rows = TEXT_ART_STYLES.map((s) => ({ ...s, out: renderText(T.sample, s.fill, s.empty) }));
+const customOut = renderText(T.sample, '♥', ' ');
 const i18n = { copy: T.copy, copied: T.copied, sample: T.sample };
 ---
 
@@ -25,36 +25,43 @@ const i18n = { copy: T.copy, copied: T.copied, sample: T.sample };
           placeholder={T.placeholder}
           class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
         >{T.sample}</textarea>
-
-        <p class="text-sm font-semibold mt-4 mb-2">{T.style}</p>
-        <div id="ta-styles" class="flex flex-wrap gap-2" role="group" aria-label={T.style}>
-          {TEXT_ART_STYLES.map((s, i) => (
-            <button type="button" class="ta-pill" data-style={s.id} data-fill={s.fill} data-empty={s.empty} aria-pressed={i === 0 ? 'true' : 'false'}>
-              {s.name} <span class="ta-pill-char" aria-hidden="true">{s.fill}</span>
-            </button>
-          ))}
-          <button type="button" class="ta-pill" data-style="custom" aria-pressed="false">{T.custom}</button>
-          <input
-            id="ta-custom"
-            type="text"
-            maxlength="2"
-            value="♥"
-            aria-label={T.customAria}
-            class="hidden w-14 text-center bg-surface-2 border border-border rounded-md text-text text-[1rem] px-2 py-1.5"
-          />
-        </div>
       </div>
 
-      <div class="flex items-center justify-between gap-3 mt-6 mb-3">
-        <h2 class="text-lg font-semibold">{T.output}</h2>
-        <div class="flex gap-2">
-          <button type="button" class="btn min-h-[44px] min-w-[84px] justify-center" id="ta-copy">{T.copy}</button>
-          <button type="button" class="ta-ghost btn min-h-[44px] justify-center" id="ta-download">{T.download}</button>
-        </div>
-      </div>
-      <div class="card p-4 overflow-x-auto">
-        <pre id="ta-out" class="font-mono text-[.8rem] m-0 whitespace-pre text-text" style="line-height:1.1" aria-live="polite" dir="ltr">{initial}</pre>
-      </div>
+      <h2 class="text-lg font-semibold mt-6 mb-3">{T.output}</h2>
+      <ul id="ta-list" class="list-none m-0 p-0 flex flex-col gap-2.5" aria-live="polite">
+        {rows.map((r) => (
+          <li class="card p-3.5" data-style={r.id} data-fill={r.fill} data-empty={r.empty}>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span class="text-[.72rem] uppercase tracking-wide text-text-muted">{r.name} <span class="font-mono normal-case opacity-70">{r.fill}</span></span>
+              <div class="flex gap-2">
+                <button type="button" class="btn shrink-0 min-h-[44px] min-w-[84px] justify-center" data-role="copy">{T.copy}</button>
+                <button type="button" class="ta-ghost btn shrink-0 min-h-[44px] justify-center" data-role="download">.txt</button>
+              </div>
+            </div>
+            <pre class="font-mono text-[.8rem] m-0 whitespace-pre overflow-x-auto" style="line-height:1.1" dir="ltr" data-role="out">{r.out}</pre>
+          </li>
+        ))}
+        <li class="card p-3.5" data-style="custom" data-fill="♥" data-empty=" ">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span class="flex items-center gap-2 text-[.72rem] uppercase tracking-wide text-text-muted">
+              {T.custom}
+              <input
+                id="ta-custom"
+                type="text"
+                maxlength="2"
+                value="♥"
+                aria-label={T.customAria}
+                class="w-14 text-center bg-surface-2 border border-border rounded-md text-text text-[1rem] px-2 py-1 normal-case"
+              />
+            </span>
+            <div class="flex gap-2">
+              <button type="button" class="btn shrink-0 min-h-[44px] min-w-[84px] justify-center" data-role="copy">{T.copy}</button>
+              <button type="button" class="ta-ghost btn shrink-0 min-h-[44px] justify-center" data-role="download">.txt</button>
+            </div>
+          </div>
+          <pre class="font-mono text-[.8rem] m-0 whitespace-pre overflow-x-auto" style="line-height:1.1" dir="ltr" data-role="out">{customOut}</pre>
+        </li>
+      </ul>
       <p class="text-text-muted text-xs mt-3">{T.note}</p>
 
       <h2 class="text-lg font-semibold mt-10 mb-3">{T.faces}</h2>
@@ -94,18 +101,6 @@ const i18n = { copy: T.copy, copied: T.copied, sample: T.sample };
 </section>
 
 <style>
-  .ta-pill {
-    display: inline-flex; align-items: center; gap: .4rem;
-    min-height: 40px; padding: .4rem .85rem;
-    border: 1px solid var(--color-border); border-radius: 999px;
-    background: var(--color-surface-2); color: var(--color-text);
-    font-size: .85rem; font-weight: 500; cursor: pointer;
-    transition: border-color .15s, color .15s;
-  }
-  .ta-pill:hover { border-color: var(--color-primary); }
-  .ta-pill[aria-pressed='true'] { border-color: var(--color-primary); color: var(--color-primary); font-weight: 600; }
-  .ta-pill:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-  .ta-pill-char { font-family: ui-monospace, monospace; opacity: .7; }
   .ta-ghost { background: var(--color-surface-2); color: var(--color-text); border: 1px solid var(--color-border); }
   .ta-ghost:hover { background: var(--color-surface-2); border-color: var(--color-primary); }
 </style>
@@ -116,16 +111,17 @@ const i18n = { copy: T.copy, copied: T.copied, sample: T.sample };
   const root = document.querySelector<HTMLElement>('.ta-root')!;
   const i18n = JSON.parse(root.dataset.i18n || '{}');
   const input = document.getElementById('ta-input') as HTMLTextAreaElement;
-  const out = document.getElementById('ta-out')!;
   const custom = document.getElementById('ta-custom') as HTMLInputElement;
-  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.ta-pill'));
-  let fill = '█';
-  let empty = ' ';
-  let isCustom = false;
+  const list = document.getElementById('ta-list')!;
 
+  // Every style is shown at once and re-renders on each keystroke.
   function render(): void {
-    const f = isCustom ? Array.from(custom.value.trim())[0] || '█' : fill;
-    out.textContent = renderText(input.value, f, isCustom ? ' ' : empty);
+    list.querySelectorAll<HTMLElement>('[data-style]').forEach((row) => {
+      const isCustom = row.dataset.style === 'custom';
+      const fill = isCustom ? Array.from(custom.value.trim())[0] || '█' : row.dataset.fill!;
+      const empty = isCustom ? ' ' : row.dataset.empty!;
+      row.querySelector('[data-role="out"]')!.textContent = renderText(input.value, fill, empty);
+    });
   }
 
   async function copy(text: string): Promise<boolean> {
@@ -148,33 +144,28 @@ const i18n = { copy: T.copy, copied: T.copied, sample: T.sample };
     setTimeout(() => (btn.textContent = i18n.copy), 1500);
   }
 
-  pills.forEach((p) =>
-    p.addEventListener('click', () => {
-      isCustom = p.dataset.style === 'custom';
-      if (!isCustom) { fill = p.dataset.fill!; empty = p.dataset.empty!; }
-      pills.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
-      custom.classList.toggle('hidden', !isCustom);
-      if (isCustom) custom.focus();
-      render();
-    }),
-  );
-  custom.addEventListener('input', render);
-  input.addEventListener('input', render);
-
-  document.getElementById('ta-copy')!.addEventListener('click', (e) => flash(e.currentTarget as HTMLElement, out.textContent || ''));
-
-  document.getElementById('ta-download')!.addEventListener('click', () => {
-    const blob = new Blob([out.textContent || ''], { type: 'text/plain;charset=utf-8' });
+  function download(text: string): void {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
     a.download = 'text-art.txt';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  list.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-role="copy"], [data-role="download"]');
+    if (!btn) return;
+    const text = btn.closest('[data-style]')!.querySelector('[data-role="out"]')!.textContent || '';
+    if (btn.dataset.role === 'download') download(text);
+    else flash(btn, text);
   });
 
+  input.addEventListener('input', render);
+  custom.addEventListener('input', render);
+
   // Ready-made gallery: each button copies the [data-text] element in its own card.
-  document.querySelectorAll<HTMLElement>('.ta-gallery').forEach((list) =>
-    list.addEventListener('click', (e) => {
+  document.querySelectorAll<HTMLElement>('.ta-gallery').forEach((g) =>
+    g.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-copy]');
       if (!btn) return;
       flash(btn, btn.closest('li')!.querySelector<HTMLElement>('[data-text]')!.textContent || '');
