@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Metninizi Balon Harflere Çevirin</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Bu oluşturucu metninizi aynı anda beş stilde balon harflere çevirir: daire, dolu daire, kare, dolu kare ve parantez. İstediğinizi yazın veya yapıştırın; her stil siz yazdıkça güncellenir ve kopyalamaya hazır olur.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Normal harfleri balon gibi görünen Unicode karakterlerle değiştirir, bu yüzden sonuç görsel değil gerçek metindir. İşte her stilde “Hello World”:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Balon -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Dolu Balon -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Kare Balon -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Dolu Kare -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Parantezli Balon -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Balon Yazı Nasıl Yapılır</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Kelimelerinizi yazın, bir stil seçin ve kopyalayın:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Metninizi en üstteki kutuya yazın veya yapıştırın.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Kutunun altında gösterilen beş balon stiline göz atın.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Sonuçlar siz yazdıkça güncellenir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Beğendiğiniz stilin yanındaki “Kopyala” düğmesine tıklayın ve istediğiniz yere yapıştırın.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Beş Balon Stili</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Her stilin kendine özgü bir görünümü var. İstediğiniz kadarını kopyalayabilirsiniz:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Balon:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">İnce çizgili daire içinde harfler, klasik balon görünümü.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Dolu Balon:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Harfin içi boş bırakılmış koyu dolu daireler. Yalnızca büyük harf vardır, küçük harfler büyük harfe dönüşür.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kare Balon:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">İnce karelerin içinde harfler. Yalnızca büyük harf vardır ve rakam yoktur.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Dolu Kare:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Koyu dolu karelerde içi boş harfler. Yalnızca büyük harf vardır ve rakam yoktur.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Parantezli Balon:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Yuvarlak parantez içinde harfler. Küçük ve büyük harfler ile 1’den 9’a kadar rakamlar vardır.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Balon Yazı Nerede Kullanılır</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Normal metin kabul eden her yer balon yazıyı da kabul eder, çünkü Unicode karakterlerden oluşur. Ne kadar temiz görüneceğine yazı tipi karar verir.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Bir mesaja, duruma veya sunucu takma adına yapıştırın.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Açıklamada, yorumda veya biyografide kullanın.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Açıklamalarda ve biyografilerde çoğunlukla çalışır.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sohbette diğer mesajlar gibi gönderin; düz metin olarak iletilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Balon Yazı Oluşturucumuzun Özellikleri</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Beş stil:</strong> <span class="text-text-muted">Daire, dolu daire, kare, dolu kare ve parantezli balonlar.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Canlı sonuç:</strong> <span class="text-text-muted">Metin siz yazdıkça dönüşür ve karakter sayısı gösterilir.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Tek tıkla kopyalama:</strong> <span class="text-text-muted">Herhangi bir stili kopyalayın ve istediğiniz yere yapıştırın.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Birden çok satır:</strong> <span class="text-text-muted">Satır sonları korunur ve her satır ayrı ayrı dönüştürülür.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Ücretsiz ve gizli:</strong> <span class="text-text-muted">Her şey tarayıcınızda çalışır, kayıt gerekmez.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bilmekte Fayda Var</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Yalnızca A’dan Z’ye harfler ve bazı stillerde rakamlar dönüştürülür. Boşluklar, noktalama işaretleri, aksanlı harfler ve Latin olmayan harfler olduğu gibi kalır. Dolu daire, kare ve dolu kare stillerinde yalnızca büyük harf bulunur, bu yüzden küçük harfler büyük harf olarak görünür.</p>
+      <p class="text-text-muted leading-[1.8]">Balon karakterler sembol bloklarından gelir, bu yüzden bazı yazı tipleri kutucuk gösterebilir ve ekran okuyucular bunları alakasız semboller olarak okuyabilir. Bazı cihazlarda dolu stiller renkli emoji olarak da görünür. Paylaşmadan önce sonucu kontrol edin ve önemli bilgileri normal metinde tutun.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Diğer Araçlar</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('tr', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo Yazı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch Yazı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">El Yazısı Oluşturucu</a>
+        </li>
+        <li>
+          <a href={getPath('tr', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Ters Yazı</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

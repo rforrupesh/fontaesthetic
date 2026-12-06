@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="fr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Transformez votre texte en lettres bulle</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Ce générateur transforme votre texte en lettres bulle dans cinq styles à la fois : cercles, cercles pleins, carrés, carrés pleins et parenthèses. Tapez ou collez ce que vous voulez et chaque style se met à jour pendant la saisie, prêt à copier.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Il remplace les lettres normales par des caractères Unicode en forme de bulle, donc le résultat est du vrai texte et non une image. Voici « Hello World » dans chaque style :</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bulle -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bulle pleine -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bulle carrée -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Carré plein -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bulle entre parenthèses -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Comment créer du texte bulle</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Tapez vos mots, choisissez un style et copiez-le :</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Tapez ou collez votre texte dans la zone du haut.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Parcourez les cinq styles de bulle affichés sous la zone.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Les résultats se mettent à jour pendant la saisie.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Cliquez sur « Copier » à côté du style qui vous plaît et collez-le où vous voulez.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Les cinq styles de bulle</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Chaque style a son propre aspect. Vous pouvez en copier autant que vous voulez :</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bulle:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Lettres entourées d’un cercle au trait fin, le style bulle classique.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bulle pleine:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Cercles pleins sombres avec la lettre évidée. Majuscules uniquement, les minuscules deviennent donc des majuscules.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bulle carrée:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Lettres dans de fins carrés. Majuscules uniquement, sans chiffres.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Carré plein:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Lettres évidées dans des carrés pleins sombres. Majuscules uniquement, sans chiffres.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bulle entre parenthèses:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Lettres entre parenthèses. Minuscules et majuscules, avec les chiffres de 1 à 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Où utiliser le texte bulle</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Tout ce qui accepte du texte normal accepte le texte bulle, car il est fait de caractères Unicode. La police décide de sa netteté.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Collez-le dans un message, un statut ou un pseudo de serveur.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Utilisez-le dans une légende, un commentaire ou votre bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Fonctionne souvent dans les légendes et les bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Envoyez-le dans une discussion comme n’importe quel message ; il voyage en texte normal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fonctionnalités de notre générateur de texte bulle</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Cinq styles :</strong> <span class="text-text-muted">Bulles en cercle, cercle plein, carré, carré plein et parenthèses.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Résultat en direct :</strong> <span class="text-text-muted">Le texte est converti pendant la saisie, avec un compteur de caractères.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Copie en un clic :</strong> <span class="text-text-muted">Copiez n’importe quel style et collez-le où vous voulez.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Plusieurs lignes :</strong> <span class="text-text-muted">Les retours à la ligne sont conservés et chaque ligne est convertie séparément.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratuit et privé :</strong> <span class="text-text-muted">Tout fonctionne dans votre navigateur, sans inscription.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bon à savoir</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Seules les lettres de A à Z et, dans certains styles, les chiffres sont converties. Les espaces, la ponctuation, les lettres accentuées et non latines restent inchangés. Les styles cercle plein, carré et carré plein n’ont que des majuscules, donc les minuscules s’affichent en majuscules.</p>
+      <p class="text-text-muted leading-[1.8]">Les caractères bulle viennent de blocs de symboles, donc certaines polices affichent des carrés et les lecteurs d’écran peuvent les lire comme des symboles sans rapport. Sur certains appareils, les styles pleins apparaissent aussi comme des emojis colorés. Vérifiez le résultat avant de publier et gardez les informations importantes en texte normal.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Autres outils</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('fr', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de polices</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte glitch</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Générateur de texte cursif</a>
+        </li>
+        <li>
+          <a href={getPath('fr', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Texte à l’envers</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

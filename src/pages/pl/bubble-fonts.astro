@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="pl">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Zamień tekst w litery bąbelkowe</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Ten generator zamienia tekst w litery bąbelkowe w pięciu stylach naraz: kółka, pełne kółka, kwadraty, pełne kwadraty i nawiasy. Wpisz lub wklej cokolwiek, a każdy styl aktualizuje się podczas pisania, gotowy do skopiowania.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Zwykłe litery są zastępowane znakami Unicode wyglądającymi jak bąbelki, więc wynik to prawdziwy tekst, a nie obraz. Oto „Hello World” w każdym stylu:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bąbelek -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Pełny bąbelek -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Kwadratowy bąbelek -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Pełny kwadrat -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bąbelek w nawiasach -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Jak zrobić tekst bąbelkowy</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Wpisz słowa, wybierz styl i skopiuj go:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Wpisz lub wklej tekst w polu u góry.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Zobacz pięć stylów bąbelkowych pod polem.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Wyniki aktualizują się podczas pisania.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Kliknij „Kopiuj” przy wybranym stylu i wklej go gdziekolwiek.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Pięć stylów bąbelkowych</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Każdy styl wygląda inaczej. Możesz skopiować dowolną liczbę:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bąbelek:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Litery w kółku z cienkim obrysem, klasyczny wygląd bąbelkowy.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Pełny bąbelek:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Ciemne pełne kółka z wyciętą literą. Tylko wielkie litery, więc małe zmieniają się w wielkie.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kwadratowy bąbelek:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Litery w cienkich kwadratach. Tylko wielkie litery i brak cyfr.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Pełny kwadrat:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Litery wycięte w ciemnych pełnych kwadratach. Tylko wielkie litery i brak cyfr.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bąbelek w nawiasach:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Litery w nawiasach okrągłych. Są małe i wielkie litery oraz cyfry od 1 do 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Gdzie używać tekstu bąbelkowego</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Wszędzie tam, gdzie można wpisać zwykły tekst, można wpisać tekst bąbelkowy, bo składa się ze znaków Unicode. O tym, jak czysto wygląda, decyduje czcionka.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Wklej go do wiadomości, statusu lub pseudonimu na serwerze.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Użyj go w opisie, komentarzu lub bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Często działa w opisach i bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Wyślij go na czacie jak każdą wiadomość; jest przesyłany jako zwykły tekst.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Funkcje naszego generatora czcionki bąbelkowej</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Pięć stylów:</strong> <span class="text-text-muted">Bąbelki w kółku, pełnym kółku, kwadracie, pełnym kwadracie i nawiasach.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Wynik na żywo:</strong> <span class="text-text-muted">Tekst zamienia się podczas pisania, z licznikiem znaków.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kopiowanie jednym kliknięciem:</strong> <span class="text-text-muted">Skopiuj dowolny styl i wklej go gdziekolwiek.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Wiele wierszy:</strong> <span class="text-text-muted">Podziały wierszy są zachowane, a każdy wiersz jest zamieniany osobno.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Za darmo i prywatnie:</strong> <span class="text-text-muted">Wszystko działa w przeglądarce, bez rejestracji.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Warto wiedzieć</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Zamieniane są tylko litery od A do Z oraz, w niektórych stylach, cyfry. Spacje, interpunkcja, litery z akcentami i znaki spoza alfabetu łacińskiego pozostają bez zmian. Style pełnego kółka, kwadratu i pełnego kwadratu mają tylko wielkie litery, więc małe są pokazywane jako wielkie.</p>
+      <p class="text-text-muted leading-[1.8]">Znaki bąbelkowe pochodzą z bloków symboli, więc niektóre czcionki pokazują kwadraciki, a czytniki ekranu mogą czytać je jako niepowiązane symbole. Na niektórych urządzeniach pełne style wyglądają też jak kolorowe emoji. Sprawdź wynik przed publikacją, a ważne informacje zostaw zwykłym tekstem.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Inne narzędzia</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('pl', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator czcionek</a>
+        </li>
+        <li>
+          <a href={getPath('pl', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator tekstu Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('pl', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator tekstu glitch</a>
+        </li>
+        <li>
+          <a href={getPath('pl', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator tekstu pisanego</a>
+        </li>
+        <li>
+          <a href={getPath('pl', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Tekst do góry nogami</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

@@ -1,0 +1,92 @@
+---
+// Bubble fonts tool: type text, see every bubble style at once, copy the one you like. Runs fully in the browser.
+// UI text comes from src/lib/bubbleFontsText.ts.
+import { bubbleFontsText } from '../lib/bubbleFontsText';
+
+interface Props { lang: string; }
+const T = bubbleFontsText(Astro.props.lang);
+const i18n = { copied: T.copied, copy: T.copy, chars: T.chars };
+---
+
+<section class="bf-root py-8 pb-6" data-i18n={JSON.stringify(i18n)}>
+  <div class="wrap">
+    <div class="max-w-[700px] mx-auto">
+      <div class="card p-3">
+        <div class="flex items-baseline justify-between gap-3 mb-2">
+          <label for="bf-input" class="block text-sm font-semibold">{T.label}</label>
+          <span id="bf-count" class="text-xs text-text-muted shrink-0">{T.chars.replace('{n}', '0')}</span>
+        </div>
+        <textarea
+          id="bf-input"
+          rows="3"
+          dir="auto"
+          placeholder={T.placeholder}
+          class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
+        ></textarea>
+        <button type="button" id="bf-clear" class="btn bf-ghost min-h-[40px] mt-3">{T.clear}</button>
+      </div>
+
+      <h2 class="text-lg font-semibold mt-6 mb-3">{T.result}</h2>
+      <div class="flex flex-col gap-3">
+        {T.styles.map((name, i) => (
+          <div class="card px-3.5 py-3">
+            <div class="text-xs font-semibold text-text-muted mb-1">{name}</div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="bf-out min-w-0 min-h-[2.4rem] break-words text-[1.15rem] leading-[1.9] py-1 whitespace-pre-wrap" data-style={i} dir="auto"></div>
+              <button type="button" class="bf-copy btn shrink-0 min-w-[84px] min-h-[44px] justify-center" data-style={i}>{T.copy}</button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-text-muted text-xs mt-4">{T.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bf-ghost { background: var(--color-surface-2); color: var(--color-text); border: 1px solid var(--color-border); }
+  .bf-ghost:hover { background: var(--color-surface-2); border-color: var(--color-primary); }
+</style>
+
+<script>
+  import { BUBBLE_STYLES, bubbleText } from '../lib/bubbleFonts';
+
+  const root = document.querySelector<HTMLElement>('.bf-root')!;
+  const i18n = JSON.parse(root.dataset.i18n || '{}');
+  const input = document.getElementById('bf-input') as HTMLTextAreaElement;
+  const count = document.getElementById('bf-count')!;
+  const outs = Array.from(root.querySelectorAll<HTMLElement>('.bf-out'));
+
+  function render(): void {
+    outs.forEach((el) => { el.textContent = bubbleText(input.value, BUBBLE_STYLES[Number(el.dataset.style)]); });
+    count.textContent = i18n.chars.replace('{n}', String(Array.from(input.value).length));
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('.bf-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = outs[Number(btn.dataset.style)].textContent || '';
+      if (!text || !(await copy(text))) return;
+      btn.textContent = i18n.copied;
+      setTimeout(() => (btn.textContent = i18n.copy), 1500);
+    });
+  });
+  document.getElementById('bf-clear')!.addEventListener('click', () => { input.value = ''; input.focus(); render(); });
+  input.addEventListener('input', render);
+
+  render();
+</script>

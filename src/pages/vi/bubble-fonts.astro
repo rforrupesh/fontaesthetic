@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Biến văn bản thành chữ bong bóng</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Công cụ này biến văn bản của bạn thành chữ bong bóng với năm kiểu cùng lúc: hình tròn, tròn đặc, vuông, vuông đặc và dấu ngoặc. Nhập hoặc dán bất kỳ nội dung nào, mỗi kiểu sẽ cập nhật khi bạn gõ và sẵn sàng để sao chép.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Công cụ thay chữ thường bằng các ký tự Unicode trông như bong bóng, nên kết quả là văn bản thật chứ không phải hình ảnh. Đây là “Hello World” ở từng kiểu:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bong bóng -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bong bóng đặc -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bong bóng vuông -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Vuông đặc -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bong bóng ngoặc -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cách tạo chữ bong bóng</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Nhập chữ, chọn kiểu và sao chép:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Nhập hoặc dán văn bản vào ô ở trên cùng.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Xem năm kiểu bong bóng hiển thị bên dưới ô nhập.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Kết quả cập nhật ngay khi bạn gõ.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Nhấp “Sao chép” bên cạnh kiểu bạn thích rồi dán vào bất cứ đâu.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Năm kiểu bong bóng</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Mỗi kiểu có một diện mạo riêng. Bạn có thể sao chép bao nhiêu tùy thích:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bong bóng:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Chữ trong vòng tròn nét mảnh, kiểu bong bóng cổ điển.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bong bóng đặc:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Hình tròn đặc màu tối với chữ khoét rỗng. Chỉ có chữ hoa, nên chữ thường sẽ thành chữ hoa.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bong bóng vuông:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Chữ trong ô vuông nét mảnh. Chỉ có chữ hoa và không có chữ số.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Vuông đặc:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Chữ khoét trong ô vuông đặc màu tối. Chỉ có chữ hoa và không có chữ số.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bong bóng ngoặc:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Chữ trong dấu ngoặc tròn. Có cả chữ thường lẫn chữ hoa, cùng các chữ số từ 1 đến 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dùng chữ bong bóng ở đâu</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Nơi nào nhận văn bản thường thì cũng nhận chữ bong bóng, vì nó được tạo từ các ký tự Unicode. Phông chữ quyết định mức độ gọn đẹp.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Dán vào tin nhắn, trạng thái hoặc biệt danh trong máy chủ.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Dùng trong chú thích, bình luận hoặc tiểu sử.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Thường hoạt động trong chú thích và tiểu sử.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Gửi trong cuộc trò chuyện như tin nhắn bình thường; nó được truyền đi dưới dạng văn bản thường.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Tính năng của công cụ tạo chữ bong bóng</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Năm kiểu:</strong> <span class="text-text-muted">Bong bóng tròn, tròn đặc, vuông, vuông đặc và dấu ngoặc.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kết quả trực tiếp:</strong> <span class="text-text-muted">Văn bản được chuyển đổi khi bạn gõ, kèm số ký tự.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Sao chép một cú nhấp:</strong> <span class="text-text-muted">Sao chép bất kỳ kiểu nào và dán vào bất cứ đâu.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Nhiều dòng:</strong> <span class="text-text-muted">Ngắt dòng được giữ nguyên và mỗi dòng được chuyển đổi riêng.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Miễn phí và riêng tư:</strong> <span class="text-text-muted">Mọi thứ chạy ngay trên trình duyệt, không cần đăng ký.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Nên biết</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Chỉ các chữ cái từ A đến Z và, ở một số kiểu, các chữ số được chuyển đổi. Dấu cách, dấu câu, chữ có dấu và chữ không thuộc Latin được giữ nguyên. Các kiểu tròn đặc, vuông và vuông đặc chỉ có chữ hoa, nên chữ thường sẽ hiện thành chữ hoa.</p>
+      <p class="text-text-muted leading-[1.8]">Các ký tự bong bóng đến từ những khối ký hiệu, nên một số phông chữ hiện ô vuông và trình đọc màn hình có thể đọc chúng như các ký hiệu không liên quan. Trên một số thiết bị, các kiểu đặc còn hiện thành biểu tượng cảm xúc có màu. Hãy kiểm tra kết quả trước khi đăng và để thông tin quan trọng ở dạng văn bản thường.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Công cụ khác</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('vi', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo phông chữ</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ glitch</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ thư pháp</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Chữ lộn ngược</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

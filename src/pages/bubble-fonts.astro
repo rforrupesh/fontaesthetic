@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../components/BubbleFontsPage.astro';
+import { getPath } from '../i18n';
+---
+
+<BubbleFontsPage lang="en">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Turn Your Text into Bubble Letters</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">This generator turns your text into bubble letters in five styles at once: circles, filled circles, squares, filled squares and parentheses. Type or paste anything and every style updates as you type, ready to copy.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>It swaps normal letters for Unicode characters that look like bubbles, so the result is real text and not an image. Here is “Hello World” in each style:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bubble -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Filled Bubble -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Squared Bubble -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Filled Squared -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Parenthesis Bubble -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">How to Make Bubble Text</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Type your words, pick a style and copy it:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Type or paste your text into the box at the top.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Look through the five bubble styles shown below the box.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">The results update as you type.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Click “Copy” next to the style you like and paste it anywhere.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">The Five Bubble Styles</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Each style has its own look. You can copy as many as you want:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Circled letters with a thin outline, the classic bubble look.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Filled Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Solid dark circles with the letter cut out. Capital letters only, so lowercase turns into capitals.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Squared Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Letters inside thin square boxes. Capitals only, and there are no digits.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Filled Squared:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Letters cut out of solid dark squares. Capitals only, and there are no digits.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Parenthesis Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Letters wrapped in round brackets. It has lowercase and capitals, plus digits 1 to 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Where to Use Bubble Text</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Anything that accepts normal text accepts bubble text, because it is made of Unicode characters. The font decides how clean it looks.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Paste it into a message, a status or a server nickname.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Use it in a caption, a comment or your bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Often works in captions and bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Send it in a chat like any other message; it travels as plain text.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Features of our Bubble Font Generator</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Five styles:</strong> <span class="text-text-muted">Circle, filled circle, squared, filled squared and parenthesis bubbles.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Live result:</strong> <span class="text-text-muted">The text converts as you type, with a character count.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">One-click copy:</strong> <span class="text-text-muted">Copy any style and paste it anywhere.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Multiple lines:</strong> <span class="text-text-muted">Line breaks are kept, and each line is converted on its own.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Free and private:</strong> <span class="text-text-muted">Everything runs in your browser, with no sign-up.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Good to Know</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Only the letters A to Z and, in some styles, the digits are converted. Spaces, punctuation, accented letters and non-Latin letters stay as they are. The filled circle, squared and filled squared styles only have capital letters, so lowercase is shown as capitals.</p>
+      <p class="text-text-muted leading-[1.8]">The bubble characters come from symbol blocks, so some fonts show boxes instead and screen readers may read them as unrelated symbols. On some devices the filled styles also appear as colored emoji. Check the result before you post it, and keep important information in normal text.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Other Tools</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('en', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Font Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo Text Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch Text Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Cursive Text Generator</a>
+        </li>
+        <li>
+          <a href={getPath('en', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Upside Down Text</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

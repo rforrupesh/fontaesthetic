@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="it">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Trasforma il testo in lettere a bolla</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Questo generatore trasforma il testo in lettere a bolla in cinque stili contemporaneamente: cerchi, cerchi pieni, quadrati, quadrati pieni e parentesi. Scrivi o incolla ciò che vuoi e ogni stile si aggiorna mentre digiti, pronto da copiare.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Sostituisce le lettere normali con caratteri Unicode a forma di bolla, quindi il risultato è testo vero e non un’immagine. Ecco «Hello World» in ogni stile:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bolla -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bolla piena -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bolla quadrata -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Quadrato pieno -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bolla con parentesi -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Come creare il testo a bolle</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Scrivi le parole, scegli uno stile e copialo:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Scrivi o incolla il testo nella casella in alto.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Guarda i cinque stili a bolla mostrati sotto la casella.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">I risultati si aggiornano mentre scrivi.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Fai clic su «Copia» accanto allo stile che preferisci e incollalo dove vuoi.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">I cinque stili a bolla</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Ogni stile ha un aspetto diverso. Puoi copiarne quanti vuoi:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bolla:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Lettere dentro un cerchio dal contorno sottile, il classico stile a bolla.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bolla piena:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Cerchi scuri pieni con la lettera in negativo. Solo maiuscole, quindi le minuscole diventano maiuscole.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bolla quadrata:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Lettere dentro sottili riquadri. Solo maiuscole e nessun numero.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Quadrato pieno:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Lettere in negativo dentro quadrati scuri pieni. Solo maiuscole e nessun numero.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bolla con parentesi:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Lettere tra parentesi tonde. Ha minuscole e maiuscole, più i numeri da 1 a 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dove usare il testo a bolle</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Qualsiasi posto che accetti testo normale accetta anche il testo a bolle, perché è fatto di caratteri Unicode. Il font decide quanto appare pulito.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Incollalo in un messaggio, in uno stato o in un nickname del server.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Usalo in una didascalia, un commento o nella bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Spesso funziona in didascalie e bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Invialo in una chat come qualsiasi messaggio; viaggia come testo normale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Funzioni del nostro generatore di testo a bolle</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Cinque stili:</strong> <span class="text-text-muted">Bolle a cerchio, cerchio pieno, quadrato, quadrato pieno e parentesi.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Risultato in tempo reale:</strong> <span class="text-text-muted">Il testo si converte mentre scrivi, con il conteggio dei caratteri.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Copia con un clic:</strong> <span class="text-text-muted">Copia qualsiasi stile e incollalo dove vuoi.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Più righe:</strong> <span class="text-text-muted">Le interruzioni di riga vengono mantenute e ogni riga si converte separatamente.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratuito e privato:</strong> <span class="text-text-muted">Tutto funziona nel tuo browser, senza registrazione.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Da sapere</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Vengono convertite solo le lettere dalla A alla Z e, in alcuni stili, i numeri. Spazi, punteggiatura, lettere accentate e non latine restano invariati. Gli stili cerchio pieno, quadrato e quadrato pieno hanno solo maiuscole, quindi le minuscole appaiono come maiuscole.</p>
+      <p class="text-text-muted leading-[1.8]">I caratteri a bolla provengono da blocchi di simboli, quindi alcuni font mostrano dei riquadri e gli screen reader possono leggerli come simboli senza relazione. Su alcuni dispositivi gli stili pieni appaiono anche come emoji colorate. Controlla il risultato prima di pubblicare e lascia le informazioni importanti in testo normale.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Altri strumenti</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('it', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generatore di font</a>
+        </li>
+        <li>
+          <a href={getPath('it', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generatore di testo Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('it', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generatore di testo glitch</a>
+        </li>
+        <li>
+          <a href={getPath('it', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generatore di testo corsivo</a>
+        </li>
+        <li>
+          <a href={getPath('it', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Testo capovolto</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

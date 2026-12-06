@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="de">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Verwandle deinen Text in Blasenbuchstaben</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Dieser Generator macht aus deinem Text gleich fünf Arten von Blasenbuchstaben: Kreise, gefüllte Kreise, Quadrate, gefüllte Quadrate und Klammern. Tippe oder füge etwas ein, und jeder Stil aktualisiert sich beim Tippen, bereit zum Kopieren.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Normale Buchstaben werden durch Unicode-Zeichen ersetzt, die wie Blasen aussehen. Das Ergebnis ist also echter Text und kein Bild. Hier ist „Hello World“ in jedem Stil:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Bubble -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Gefüllte Bubble -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Quadrat-Bubble -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Gefülltes Quadrat -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Klammer-Bubble -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">So erstellst du Bubble-Text</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Text eingeben, Stil wählen und kopieren:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Tippe oder füge deinen Text in das Feld oben ein.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Sieh dir die fünf Bubble-Stile unter dem Feld an.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Die Ergebnisse aktualisieren sich beim Tippen.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klicke neben dem gewünschten Stil auf „Kopieren“ und füge den Text überall ein.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Die fünf Bubble-Stile</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Jeder Stil sieht anders aus. Du kannst beliebig viele kopieren:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Eingekreiste Buchstaben mit dünner Linie, der klassische Bubble-Look.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gefüllte Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Dunkle, gefüllte Kreise mit ausgesparten Buchstaben. Nur Großbuchstaben, Kleinbuchstaben werden zu Großbuchstaben.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Quadrat-Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Buchstaben in dünnen Quadraten. Nur Großbuchstaben und keine Ziffern.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gefülltes Quadrat:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Buchstaben, die aus dunklen Quadraten ausgespart sind. Nur Großbuchstaben und keine Ziffern.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Klammer-Bubble:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Buchstaben in runden Klammern. Mit Klein- und Großbuchstaben sowie den Ziffern 1 bis 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Wo du Bubble-Text verwenden kannst</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Überall, wo normaler Text erlaubt ist, funktioniert auch Bubble-Text, weil er aus Unicode-Zeichen besteht. Die Schrift entscheidet, wie sauber er aussieht.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Füge ihn in eine Nachricht, einen Status oder einen Server-Spitznamen ein.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Nutze ihn in einer Beschreibung, einem Kommentar oder deiner Bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Funktioniert oft in Beschreibungen und Bios.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sende ihn im Chat wie jede andere Nachricht; er wird als normaler Text übertragen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Funktionen unseres Bubble-Schrift-Generators</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Fünf Stile:</strong> <span class="text-text-muted">Kreis-, gefüllte Kreis-, Quadrat-, gefüllte Quadrat- und Klammer-Bubbles.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Live-Ergebnis:</strong> <span class="text-text-muted">Der Text wird beim Tippen umgewandelt, mit Zeichenzähler.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kopieren mit einem Klick:</strong> <span class="text-text-muted">Jeden Stil kopieren und überall einfügen.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Mehrere Zeilen:</strong> <span class="text-text-muted">Zeilenumbrüche bleiben erhalten, und jede Zeile wird einzeln umgewandelt.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kostenlos und privat:</strong> <span class="text-text-muted">Alles läuft in deinem Browser, ohne Anmeldung.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Gut zu wissen</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Nur die Buchstaben A bis Z und in manchen Stilen die Ziffern werden umgewandelt. Leerzeichen, Satzzeichen, Buchstaben mit Akzent und nicht lateinische Buchstaben bleiben unverändert. Gefüllter Kreis, Quadrat und gefülltes Quadrat kennen nur Großbuchstaben, daher erscheinen Kleinbuchstaben als Großbuchstaben.</p>
+      <p class="text-text-muted leading-[1.8]">Die Bubble-Zeichen stammen aus Symbolblöcken, daher zeigen manche Schriften Kästchen an und Screenreader lesen sie womöglich als unzusammenhängende Symbole. Auf manchen Geräten erscheinen die gefüllten Stile außerdem als farbige Emojis. Prüfe das Ergebnis vor dem Posten und lass wichtige Informationen in normalem Text.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Weitere Tools</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('de', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Schriftgenerator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Zalgo-Text-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch-Text-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Schreibschrift-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Text auf dem Kopf</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Ubah Teksmu Jadi Huruf Gelembung</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Generator ini mengubah teksmu menjadi huruf gelembung dalam lima gaya sekaligus: lingkaran, lingkaran penuh, persegi, persegi penuh, dan tanda kurung. Ketik atau tempel apa saja dan setiap gaya diperbarui saat kamu mengetik, siap disalin.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Huruf biasa diganti dengan karakter Unicode berbentuk gelembung, jadi hasilnya teks asli dan bukan gambar. Ini “Hello World” dalam setiap gaya:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Gelembung -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Gelembung Penuh -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Gelembung Persegi -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Persegi Penuh -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Gelembung Kurung -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Teks Gelembung</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Ketik katamu, pilih gaya, lalu salin:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Ketik atau tempel teksmu ke kotak di atas.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Lihat lima gaya gelembung yang tampil di bawah kotak.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Hasilnya diperbarui saat kamu mengetik.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klik “Salin” di samping gaya yang kamu suka lalu tempel di mana saja.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Lima Gaya Gelembung</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Setiap gaya punya tampilan sendiri. Kamu boleh menyalin sebanyak yang kamu mau:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gelembung:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">Huruf di dalam lingkaran bergaris tipis, tampilan gelembung klasik.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gelembung Penuh:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">Lingkaran gelap penuh dengan huruf berlubang. Hanya huruf kapital, jadi huruf kecil berubah jadi kapital.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gelembung Persegi:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">Huruf di dalam kotak persegi tipis. Hanya huruf kapital dan tanpa angka.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Persegi Penuh:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">Huruf berlubang di dalam persegi gelap penuh. Hanya huruf kapital dan tanpa angka.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gelembung Kurung:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">Huruf di dalam tanda kurung. Ada huruf kecil dan kapital, plus angka 1 sampai 9.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Teks Gelembung Bisa Dipakai</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Semua tempat yang menerima teks biasa juga menerima teks gelembung, karena terbuat dari karakter Unicode. Font menentukan seberapa rapi tampilannya.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Tempel di pesan, status, atau nama panggilan server.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Pakai di keterangan, komentar, atau bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sering berfungsi di keterangan dan bio.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Kirim di obrolan seperti pesan biasa; terkirim sebagai teks biasa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fitur Generator Font Gelembung Kami</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Lima gaya:</strong> <span class="text-text-muted">Gelembung lingkaran, lingkaran penuh, persegi, persegi penuh, dan kurung.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Hasil langsung:</strong> <span class="text-text-muted">Teks diubah saat kamu mengetik, lengkap dengan jumlah karakter.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Salin sekali klik:</strong> <span class="text-text-muted">Salin gaya apa pun dan tempel di mana saja.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Banyak baris:</strong> <span class="text-text-muted">Pemisah baris dipertahankan dan setiap baris diubah sendiri-sendiri.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratis dan privat:</strong> <span class="text-text-muted">Semuanya berjalan di browser tanpa perlu daftar.</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Perlu Diketahui</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Hanya huruf A sampai Z dan, di beberapa gaya, angka yang diubah. Spasi, tanda baca, huruf beraksen, dan huruf non-Latin tetap seperti semula. Gaya lingkaran penuh, persegi, dan persegi penuh hanya punya huruf kapital, jadi huruf kecil tampil sebagai kapital.</p>
+      <p class="text-text-muted leading-[1.8]">Karakter gelembung berasal dari blok simbol, sehingga beberapa font menampilkan kotak kosong dan pembaca layar mungkin membacanya sebagai simbol yang tidak berhubungan. Di beberapa perangkat, gaya penuh juga tampil sebagai emoji berwarna. Periksa hasilnya sebelum memposting dan tulis informasi penting dengan teks biasa.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Alat Lainnya</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('id', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Font</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Glitch</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Kursif</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Teks Terbalik</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>

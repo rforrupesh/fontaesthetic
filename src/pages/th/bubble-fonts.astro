@@ -1,0 +1,112 @@
+---
+import BubbleFontsPage from '../../components/BubbleFontsPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<BubbleFontsPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">เปลี่ยนข้อความของคุณเป็นตัวอักษรบับเบิล</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">ตัวสร้างนี้เปลี่ยนข้อความของคุณเป็นตัวอักษรบับเบิลพร้อมกันห้าสไตล์ ได้แก่ วงกลม วงกลมทึบ สี่เหลี่ยม สี่เหลี่ยมทึบ และวงเล็บ พิมพ์หรือวางอะไรก็ได้ ทุกสไตล์จะอัปเดตทันทีที่คุณพิมพ์และพร้อมให้คัดลอก</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>ระบบจะแทนที่ตัวอักษรปกติด้วยอักขระ Unicode ที่หน้าตาเหมือนบับเบิล ผลลัพธ์จึงเป็นข้อความจริงไม่ใช่รูปภาพ นี่คือ “Hello World” ในแต่ละสไตล์</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">บับเบิล -</span> <span class="text-[1.05rem]">Ⓗⓔⓛⓛⓞ Ⓦⓞⓡⓛⓓ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">บับเบิลทึบ -</span> <span class="text-[1.05rem]">🅗🅔🅛🅛🅞 🅦🅞🅡🅛🅓</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">บับเบิลสี่เหลี่ยม -</span> <span class="text-[1.05rem]">🄷🄴🄻🄻🄾 🅆🄾🅁🄻🄳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">สี่เหลี่ยมทึบ -</span> <span class="text-[1.05rem]">🅷🅴🅻🅻🅾 🆆🅾🆁🅻🅳</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">บับเบิลวงเล็บ -</span> <span class="text-[1.05rem]">🄗⒠⒧⒧⒪ 🄦⒪⒭⒧⒟</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">วิธีสร้างข้อความบับเบิล</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">พิมพ์คำของคุณ เลือกสไตล์ แล้วคัดลอก</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">พิมพ์หรือวางข้อความลงในช่องด้านบน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">ดูห้าสไตล์บับเบิลที่แสดงอยู่ใต้ช่อง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">ผลลัพธ์จะอัปเดตทันทีที่คุณพิมพ์</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">คลิก “คัดลอก” ข้างสไตล์ที่ชอบ แล้ววางที่ไหนก็ได้</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ห้าสไตล์บับเบิล</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">แต่ละสไตล์มีลักษณะเฉพาะ คุณคัดลอกกี่สไตล์ก็ได้</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">บับเบิล:</strong> <span class="text-[1.05rem]" dir="ltr">Ⓗⓔⓛⓛⓞ</span> <span class="text-text-muted">ตัวอักษรในวงกลมเส้นบาง ลุคบับเบิลแบบคลาสสิก</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">บับเบิลทึบ:</strong> <span class="text-[1.05rem]" dir="ltr">🅗🅔🅛🅛🅞</span> <span class="text-text-muted">วงกลมทึบสีเข้มที่เจาะเป็นตัวอักษร มีเฉพาะตัวพิมพ์ใหญ่ ตัวพิมพ์เล็กจึงกลายเป็นตัวพิมพ์ใหญ่</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">บับเบิลสี่เหลี่ยม:</strong> <span class="text-[1.05rem]" dir="ltr">🄷🄴🄻🄻🄾</span> <span class="text-text-muted">ตัวอักษรในกรอบสี่เหลี่ยมเส้นบาง มีเฉพาะตัวพิมพ์ใหญ่และไม่มีตัวเลข</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">สี่เหลี่ยมทึบ:</strong> <span class="text-[1.05rem]" dir="ltr">🅷🅴🅻🅻🅾</span> <span class="text-text-muted">ตัวอักษรที่เจาะในสี่เหลี่ยมทึบสีเข้ม มีเฉพาะตัวพิมพ์ใหญ่และไม่มีตัวเลข</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">บับเบิลวงเล็บ:</strong> <span class="text-[1.05rem]" dir="ltr">🄗⒠⒧⒧⒪</span> <span class="text-text-muted">ตัวอักษรในวงเล็บกลม มีทั้งตัวพิมพ์เล็กและใหญ่ รวมถึงตัวเลข 1 ถึง 9</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ข้อความบับเบิลได้ที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">ที่ใดที่รับข้อความปกติ ก็รับข้อความบับเบิลได้ เพราะประกอบด้วยอักขระ Unicode ฟอนต์เป็นตัวกำหนดว่าจะดูสะอาดแค่ไหน</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">วางในข้อความ สถานะ หรือชื่อเล่นในเซิร์ฟเวอร์</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ใช้ในแคปชัน คอมเมนต์ หรือประวัติโดยย่อ</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Instagram</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">มักใช้ได้ในแคปชันและประวัติโดยย่อ</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">WhatsApp</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ส่งในแชตเหมือนข้อความทั่วไป ข้อความจะถูกส่งเป็นข้อความธรรมดา</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">คุณสมบัติของตัวสร้างฟอนต์บับเบิล</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ห้าสไตล์:</strong> <span class="text-text-muted">บับเบิลวงกลม วงกลมทึบ สี่เหลี่ยม สี่เหลี่ยมทึบ และวงเล็บ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ผลลัพธ์สด:</strong> <span class="text-text-muted">ข้อความถูกแปลงทันทีที่พิมพ์ พร้อมจำนวนอักขระ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">คัดลอกคลิกเดียว:</strong> <span class="text-text-muted">คัดลอกได้ทุกสไตล์แล้ววางที่ไหนก็ได้</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">หลายบรรทัด:</strong> <span class="text-text-muted">การขึ้นบรรทัดใหม่ยังอยู่ และแต่ละบรรทัดถูกแปลงแยกกัน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ฟรีและเป็นส่วนตัว:</strong> <span class="text-text-muted">ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่ต้องสมัครสมาชิก</span></li>
+      </ul>
+    </section>
+
+    <!-- Good to know -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ควรรู้</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ระบบแปลงเฉพาะตัวอักษร A ถึง Z และในบางสไตล์จะแปลงตัวเลขด้วย ช่องว่าง เครื่องหมายวรรคตอน ตัวอักษรมีเครื่องหมายกำกับ และตัวอักษรที่ไม่ใช่ละตินจะไม่เปลี่ยน สไตล์วงกลมทึบ สี่เหลี่ยม และสี่เหลี่ยมทึบมีเฉพาะตัวพิมพ์ใหญ่ ตัวพิมพ์เล็กจึงแสดงเป็นตัวพิมพ์ใหญ่</p>
+      <p class="text-text-muted leading-[1.8]">อักขระบับเบิลมาจากบล็อกสัญลักษณ์ ฟอนต์บางตัวจึงแสดงเป็นกล่องสี่เหลี่ยม และโปรแกรมอ่านหน้าจออาจอ่านเป็นสัญลักษณ์ที่ไม่เกี่ยวข้องกัน บนบางอุปกรณ์สไตล์ทึบอาจแสดงเป็นอีโมจิสีด้วย ตรวจสอบผลลัพธ์ก่อนโพสต์ และเก็บข้อมูลสำคัญไว้เป็นข้อความธรรมดา</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">เครื่องมืออื่น</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('th', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างฟอนต์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/zalgo-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความ Zalgo</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความกลิตช์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความตัวเขียน</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/upside-down-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ข้อความกลับหัว</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BubbleFontsPage>
