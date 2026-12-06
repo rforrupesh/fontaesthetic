@@ -1,0 +1,108 @@
+---
+import ZalgoPage from '../../components/ZalgoPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<ZalgoPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">คัดลอกและวางข้อความ Zalgo</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">ข้อความ Zalgo คือข้อความธรรมดาที่มีเครื่องหมาย Unicode ตัวเล็ก ๆ ซ้อนทับอยู่บนทุกตัวอักษร ทำให้ดูเสียหาย กลิตช์ หรือต้องคำสาป มีที่มาจากมีมสยองขวัญปี 2004 และยังใช้กับแคปชันขนลุก ชื่อผู้ใช้สุดหลอน และมุกมืด ๆ</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>เครื่องหมายเหล่านี้เป็นอักขระ Unicode จริง ไม่ใช่รูปภาพหรือฟอนต์ ผลลัพธ์จึงคัดลอกไปวางในแชต คอมเมนต์ โพสต์ และไบโอส่วนใหญ่ได้ นี่คือตัวอย่างที่เครื่องมือสร้างได้:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Faint Zalgo -</span> <span class="text-[1.05rem]">Z̘̈à̟l̺̓g͈͗o͈͗ t̥͋e̯̾x̝͑t̳ͥ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Jittery Zalgo -</span> <span class="text-[1.05rem]">Z̡͎̮̄a̵̠͗̀l͓̔ͫ͜ǵ͔̃̚o͎ͣ͘ ţ̼̬̊e̹͐̈͞x̹̐͘t͓̒̏͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Extreme Zalgo -</span> <span class="text-[1.05rem]">Z̴̡͓̜͙̜̣̪̜̼̺͙̜̥͚̏ͦ̌ͭ͊͛͋ḁ̵̟̭̫͔̺̻̞̝̞̈͑ͩ͆́ͧ̉̈́̆͂͘͞l̷̪̩͖̳̤͖͉͉̺͙̦̬͔̮̈ͧͨͦͧͩ͋̆ͥ͗̈̿̽̚͜͜ǵ̜̼͙̰̼̠̤̝̭̫̭̺̃̓ͨ̐̊̾̆͑ͪ̂́̋͝o̮̻̜̯͓̱̹̞̳̲͕̼̯ͦ̆ͦ̏̿̃̊̽͘̕̚͟ ţ̨̭̫͈̫̦͔̱̟̺̮͇͔͔̉̾͌ͯͮ̐͑̍ͪe̴̗̮̟͖̲͕̥̩̰͍̻̫̘̭̓̒̾͒ͨ̋̎̌͌͞͠x̧̝͉͙͍̳͇͇͎̬̻͖͙͈́̓̅͗ͥͩ̓̈̅̌ͦ͘t̷̶̠̖̫̝̤̬̹̦͙̗̗̹̲͋ͨ́̄ͦ̅̂͂͗̍̌͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Corrupted -</span> <span class="text-[1.05rem]">Ƶ̶̱a̷̯l̸ǥ̷o̴ ŧ̶̺ex̵̭t</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Stroked letters -</span> <span class="text-[1.05rem]">Ƶⱥłǥø ŧɇxŧ</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">วิธีสร้างข้อความ Zalgo</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">พิมพ์ข้อความลงในตัวสร้าง แล้วเลือกว่าจะให้ดูต้องคำสาปแค่ไหน:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">พิมพ์หรือวางข้อความในช่องด้านบนสุด</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">เลือกสไตล์สำเร็จรูป หรือใช้แถวแรกเพื่อปรับความเข้มและเครื่องหมายด้านบน ตรงกลาง และด้านล่าง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">กด “สุ่มเครื่องหมายใหม่” หากต้องการผลสุ่มใหม่ด้วยการตั้งค่าเดิม</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">คลิก “คัดลอก” แล้ววางข้อความตรงไหนก็ได้ที่ต้องการ</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">สไตล์ Zalgo ที่คัดลอกได้</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">สไตล์มีตั้งแต่แทบอ่านออกไปจนถึงจมหายทั้งหมด:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">เบา:</strong> <span class="text-text-muted">Faint Zalgo, Mild Zalgo และ Light glitch เพิ่มเครื่องหมายไม่กี่ตัวต่อตัวอักษร ข้อความจึงยังอ่านง่าย</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ปานกลาง:</strong> <span class="text-text-muted">Jittery, Restless, Wild, Frantic, Feral และ Manic Zalgo ซ้อนเครื่องหมายมากขึ้นทั้งด้านบนและด้านล่าง</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">หนัก:</strong> <span class="text-text-muted">Rabid, Deranged, Extreme และ Apocalyptic Zalgo, Creepy Pasta และ Heavy Zalgo ล้นไปทับบรรทัดรอบ ๆ</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ขีดฆ่าและตกแต่ง:</strong> <span class="text-text-muted">Corrupted, Glitch strikethrough, Stroked letters, Static Rite, Crossroads, Astermix, Aloha และ Kiss Off ใช้เส้นขีดและสัญลักษณ์แทนการซ้อนสูง ๆ</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ข้อความ Zalgo ได้ที่ไหนบ้าง</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">ข้อความ Zalgo ใช้ได้ทุกที่ที่รองรับข้อความ Unicode หน้าตาที่ได้ขึ้นอยู่กับแอป ฟอนต์ และอุปกรณ์</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">เหมาะกับข้อความและชื่อเล่น ข้อความจำกัดที่ 2,000 ตัวอักษร และ Zalgo แบบหนักกินโควตาเร็วมาก</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ใช้ในไบโอและแคปชันได้ เพื่อลุคหลอน ๆ แบบกลิตช์</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Tumblr</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">มักใช้ได้ในโพสต์ การตอบกลับ และคำอธิบายบล็อก</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">YouTube</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">ใช้ในคอมเมนต์และคำอธิบายช่องได้ แต่ควรสั้น ๆ เพื่อให้ยังอ่านออก</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">ฟีเจอร์ของตัวสร้างข้อความ Zalgo</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">24 สไตล์พร้อมกัน:</strong> <span class="text-text-muted">ทุกสไตล์อัปเดตสด ๆ ขณะที่คุณพิมพ์</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ปรับแต่งได้:</strong> <span class="text-text-muted">ตั้งความเข้มและเลือกเครื่องหมายด้านบน ตรงกลาง หรือด้านล่างตัวอักษร</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">นับจำนวนอักขระ:</strong> <span class="text-text-muted">แต่ละแถวแสดงความยาว เพื่อเทียบกับขีดจำกัดได้</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ลบ Zalgo:</strong> <span class="text-text-muted">วางข้อความต้องคำสาปลงในช่องล้างเพื่อได้ตัวอักษรปกติคืน</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ฟรีและเป็นส่วนตัว:</strong> <span class="text-text-muted">ทำงานในเบราว์เซอร์ ไม่ต้องสมัครสมาชิก</span></li>
+      </ul>
+    </section>
+
+    <!-- Before you post -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ก่อนโพสต์</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">ข้อความ Zalgo ประกอบด้วยอักขระเพิ่มเติม จึงไม่ใช่ตัวแทนของการจัดรูปแบบปกติ โปรแกรมอ่านหน้าจออาจอ่านทุกเครื่องหมายหรือข้ามคำนั้นไป และการค้นหามักไม่จับคู่กับข้อความธรรมดา ดังนั้นควรใช้กับวลีสั้น ๆ</p>
+      <p class="text-text-muted leading-[1.8]">สไตล์แบบหนักจะทับบรรทัดรอบ ๆ บางแอปลบเครื่องหมายออก และชื่อผู้ใช้หรืออีเมลมักต้องใช้อักขระมาตรฐาน ลองกับข้อความสั้น ๆ ก่อนโพสต์ข้อความยาว</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">เครื่องมืออื่น ๆ</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('th', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างฟอนต์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความกลิตช์</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความตัวเขียน</a>
+        </li>
+        <li>
+          <a href={getPath('th', '/bold/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">ตัวสร้างข้อความตัวหนา</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</ZalgoPage>

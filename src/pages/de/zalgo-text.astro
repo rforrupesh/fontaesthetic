@@ -1,0 +1,108 @@
+---
+import ZalgoPage from '../../components/ZalgoPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<ZalgoPage lang="de">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Zalgo-Text zum Kopieren und Einfügen</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Zalgo-Text ist normaler Text, auf dem über jedem Buchstaben ein Stapel winziger Unicode-Zeichen sitzt, sodass er kaputt, verbuggt oder verflucht aussieht. Er stammt aus einem Horror-Meme von 2004 und wird bis heute für gruselige Bildunterschriften, düstere Benutzernamen und schwarzen Humor genutzt.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Die Zeichen sind echte Unicode-Zeichen, kein Bild und keine Schriftart, daher lässt sich das Ergebnis in die meisten Chats, Kommentare, Beiträge und Bios kopieren und einfügen. Hier ein paar Beispiele, was der Generator erzeugt:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Faint Zalgo -</span> <span class="text-[1.05rem]">Z̘̈à̟l̺̓g͈͗o͈͗ t̥͋e̯̾x̝͑t̳ͥ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Jittery Zalgo -</span> <span class="text-[1.05rem]">Z̡͎̮̄a̵̠͗̀l͓̔ͫ͜ǵ͔̃̚o͎ͣ͘ ţ̼̬̊e̹͐̈͞x̹̐͘t͓̒̏͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Extreme Zalgo -</span> <span class="text-[1.05rem]">Z̴̡͓̜͙̜̣̪̜̼̺͙̜̥͚̏ͦ̌ͭ͊͛͋ḁ̵̟̭̫͔̺̻̞̝̞̈͑ͩ͆́ͧ̉̈́̆͂͘͞l̷̪̩͖̳̤͖͉͉̺͙̦̬͔̮̈ͧͨͦͧͩ͋̆ͥ͗̈̿̽̚͜͜ǵ̜̼͙̰̼̠̤̝̭̫̭̺̃̓ͨ̐̊̾̆͑ͪ̂́̋͝o̮̻̜̯͓̱̹̞̳̲͕̼̯ͦ̆ͦ̏̿̃̊̽͘̕̚͟ ţ̨̭̫͈̫̦͔̱̟̺̮͇͔͔̉̾͌ͯͮ̐͑̍ͪe̴̗̮̟͖̲͕̥̩̰͍̻̫̘̭̓̒̾͒ͨ̋̎̌͌͞͠x̧̝͉͙͍̳͇͇͎̬̻͖͙͈́̓̅͗ͥͩ̓̈̅̌ͦ͘t̷̶̠̖̫̝̤̬̹̦͙̗̗̹̲͋ͨ́̄ͦ̅̂͂͗̍̌͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Corrupted -</span> <span class="text-[1.05rem]">Ƶ̶̱a̷̯l̸ǥ̷o̴ ŧ̶̺ex̵̭t</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Stroked letters -</span> <span class="text-[1.05rem]">Ƶⱥłǥø ŧɇxŧ</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">So erstellst du Zalgo-Text</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Gib deine Wörter in den Generator ein und wähle, wie verflucht sie aussehen sollen:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Gib deinen Text oben in das Feld ein oder füge ihn ein.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Wähle einen fertigen Stil oder stelle in der ersten Zeile die Intensität und die Zeichen Darüber, Durch und Darunter ein.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Drücke „Neue Zufallszeichen“, wenn du mit denselben Einstellungen einen neuen Wurf möchtest.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klicke auf „Kopieren“ und füge den Text ein, wo du willst.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Zalgo-Stile zum Kopieren</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Die Stile reichen von fast lesbar bis völlig zugedeckt:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Leicht:</strong> <span class="text-text-muted">Faint Zalgo, Mild Zalgo und Light glitch setzen nur ein paar Zeichen pro Buchstabe, der Text bleibt gut lesbar.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Mittel:</strong> <span class="text-text-muted">Jittery, Restless, Wild, Frantic, Feral und Manic Zalgo stapeln mehr Zeichen über und unter die Buchstaben.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Stark:</strong> <span class="text-text-muted">Rabid, Deranged, Extreme und Apocalyptic Zalgo, Creepy Pasta und Heavy Zalgo laufen in die Zeilen darum herum.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Durchgestrichen und dekoriert:</strong> <span class="text-text-muted">Corrupted, Glitch strikethrough, Stroked letters, Static Rite, Crossroads, Astermix, Aloha und Kiss Off nutzen Striche und Symbole statt hoher Stapel.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Wo kannst du Zalgo-Text verwenden?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Zalgo-Text funktioniert überall, wo Unicode-Text erlaubt ist. Wie er aussieht, hängt von App, Schriftart und Gerät ab.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Gut für Nachrichten und Spitznamen. Nachrichten sind auf 2.000 Zeichen begrenzt, und starker Zalgo verbraucht sie schnell.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Funktioniert in Bios und Beschreibungen für einen verspukten, verbuggten Look.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Tumblr</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Funktioniert oft in Beiträgen, Antworten und Blog-Beschreibungen.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">YouTube</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Nutzbar in Kommentaren und Kanalbeschreibungen, aber halte ihn kurz, damit er lesbar bleibt.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Funktionen unseres Zalgo-Text-Generators</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">24 Stile gleichzeitig:</strong> <span class="text-text-muted">Jeder Stil aktualisiert sich live beim Tippen.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Einstellbar:</strong> <span class="text-text-muted">Stelle die Intensität ein und wähle Zeichen über, durch oder unter den Buchstaben.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Zeichenzahl:</strong> <span class="text-text-muted">Jede Zeile zeigt ihre Länge, damit du sie mit einem Limit vergleichen kannst.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Zalgo entfernen:</strong> <span class="text-text-muted">Füge verfluchten Text in den Bereinigen-Kasten ein, um normale Buchstaben zurückzubekommen.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Kostenlos und privat:</strong> <span class="text-text-muted">Läuft im Browser, ohne Anmeldung.</span></li>
+      </ul>
+    </section>
+
+    <!-- Before you post -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bevor du ihn postest</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Zalgo-Text besteht aus zusätzlichen Zeichen und ersetzt daher keine normale Formatierung. Screenreader lesen womöglich jedes Zeichen vor oder überspringen das Wort, und die Suche findet ihn meist nicht mit normalem Text. Bleib bei einer kurzen Wendung.</p>
+      <p class="text-text-muted leading-[1.8]">Starke Stile überdecken die Zeilen darum herum, manche Apps entfernen die Zeichen, und Benutzernamen oder E-Mail-Adressen erfordern meist Standardzeichen. Teste erst ein kurzes Stück, bevor du einen langen Text postest.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Weitere Tools</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('de', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Schriftgenerator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Glitch-Text-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Schreibschrift-Generator</a>
+        </li>
+        <li>
+          <a href={getPath('de', '/bold/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Fetter Text Generator</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</ZalgoPage>

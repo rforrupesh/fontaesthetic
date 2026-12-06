@@ -1,0 +1,108 @@
+---
+import ZalgoPage from '../../components/ZalgoPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<ZalgoPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Salin dan Tempel Teks Zalgo</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Teks Zalgo adalah teks biasa dengan tumpukan tanda Unicode kecil di setiap huruf, sehingga tampak rusak, glitch, atau terkutuk. Gayanya berasal dari meme horor tahun 2004 dan masih dipakai untuk keterangan seram, nama pengguna menyeramkan, dan lelucon gelap.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Tandanya adalah karakter Unicode asli, bukan gambar atau font, jadi hasilnya bisa disalin dan ditempel ke sebagian besar obrolan, komentar, postingan, dan bio. Berikut beberapa contoh hasil generator ini:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Faint Zalgo -</span> <span class="text-[1.05rem]">Z̘̈à̟l̺̓g͈͗o͈͗ t̥͋e̯̾x̝͑t̳ͥ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Jittery Zalgo -</span> <span class="text-[1.05rem]">Z̡͎̮̄a̵̠͗̀l͓̔ͫ͜ǵ͔̃̚o͎ͣ͘ ţ̼̬̊e̹͐̈͞x̹̐͘t͓̒̏͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Extreme Zalgo -</span> <span class="text-[1.05rem]">Z̴̡͓̜͙̜̣̪̜̼̺͙̜̥͚̏ͦ̌ͭ͊͛͋ḁ̵̟̭̫͔̺̻̞̝̞̈͑ͩ͆́ͧ̉̈́̆͂͘͞l̷̪̩͖̳̤͖͉͉̺͙̦̬͔̮̈ͧͨͦͧͩ͋̆ͥ͗̈̿̽̚͜͜ǵ̜̼͙̰̼̠̤̝̭̫̭̺̃̓ͨ̐̊̾̆͑ͪ̂́̋͝o̮̻̜̯͓̱̹̞̳̲͕̼̯ͦ̆ͦ̏̿̃̊̽͘̕̚͟ ţ̨̭̫͈̫̦͔̱̟̺̮͇͔͔̉̾͌ͯͮ̐͑̍ͪe̴̗̮̟͖̲͕̥̩̰͍̻̫̘̭̓̒̾͒ͨ̋̎̌͌͞͠x̧̝͉͙͍̳͇͇͎̬̻͖͙͈́̓̅͗ͥͩ̓̈̅̌ͦ͘t̷̶̠̖̫̝̤̬̹̦͙̗̗̹̲͋ͨ́̄ͦ̅̂͂͗̍̌͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Corrupted -</span> <span class="text-[1.05rem]">Ƶ̶̱a̷̯l̸ǥ̷o̴ ŧ̶̺ex̵̭t</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Stroked letters -</span> <span class="text-[1.05rem]">Ƶⱥłǥø ŧɇxŧ</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Teks Zalgo</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Ketik kata-katamu di generator, lalu pilih seberapa terkutuk tampilannya:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Ketik atau tempel teksmu di kotak paling atas.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Pilih gaya siap pakai, atau gunakan baris pertama dan atur intensitas serta tanda Atas, Tengah, dan Bawah.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Tekan “Tanda acak baru” jika ingin hasil acak yang berbeda dengan pengaturan yang sama.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Klik “Salin” lalu tempel teks di mana pun kamu mau.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Gaya Zalgo yang Bisa Disalin</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Gayanya mulai dari hampir terbaca sampai tertimbun sepenuhnya:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Ringan:</strong> <span class="text-text-muted">Faint Zalgo, Mild Zalgo, dan Light glitch menambahkan beberapa tanda per huruf, jadi teks tetap mudah dibaca.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Sedang:</strong> <span class="text-text-muted">Jittery, Restless, Wild, Frantic, Feral, dan Manic Zalgo menumpuk lebih banyak tanda di atas dan bawah.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Berat:</strong> <span class="text-text-muted">Rabid, Deranged, Extreme, dan Apocalyptic Zalgo, Creepy Pasta, serta Heavy Zalgo meluber ke baris di sekitarnya.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bergaris dan berhias:</strong> <span class="text-text-muted">Corrupted, Glitch strikethrough, Stroked letters, Static Rite, Crossroads, Astermix, Aloha, dan Kiss Off memakai garis dan simbol, bukan tumpukan tinggi.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Teks Zalgo Bisa Dipakai?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Teks Zalgo bisa dipakai di mana saja yang menerima teks Unicode. Tampilannya bergantung pada aplikasi, font, dan perangkat.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Cocok untuk pesan dan nama panggilan. Pesan dibatasi 2.000 karakter, dan Zalgo berat menghabiskannya dengan cepat.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Bisa dipakai di bio dan keterangan untuk tampilan angker dan penuh glitch.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Tumblr</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Sering berfungsi di postingan, balasan, dan deskripsi blog.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">YouTube</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Bisa dipakai di komentar dan deskripsi kanal, tetapi singkat saja agar tetap terbaca.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Fitur Generator Teks Zalgo Kami</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">24 gaya sekaligus:</strong> <span class="text-text-muted">Setiap gaya berubah langsung saat kamu mengetik.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Bisa diatur:</strong> <span class="text-text-muted">Atur intensitas dan pilih tanda di atas, tengah, atau bawah huruf.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Jumlah karakter:</strong> <span class="text-text-muted">Setiap baris menampilkan panjangnya, jadi bisa dibandingkan dengan batas.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Hapus Zalgo:</strong> <span class="text-text-muted">Tempel teks terkutuk ke pembersih untuk mendapatkan huruf biasa kembali.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gratis dan privat:</strong> <span class="text-text-muted">Berjalan di browsermu, tanpa daftar.</span></li>
+      </ul>
+    </section>
+
+    <!-- Before you post -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Sebelum Kamu Posting</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Teks Zalgo terdiri dari karakter tambahan, jadi tidak menggantikan format biasa. Pembaca layar mungkin membacakan setiap tanda atau melewati katanya, dan pencarian biasanya tidak mencocokkannya dengan teks biasa, jadi pakai untuk frasa pendek saja.</p>
+      <p class="text-text-muted leading-[1.8]">Gaya berat menimpa baris di sekitarnya, sebagian aplikasi menghapus tandanya, dan nama pengguna atau alamat email biasanya butuh karakter standar. Coba bagian pendek dulu sebelum memposting yang panjang.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Alat Lainnya</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('id', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Font</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Glitch</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Kursif</a>
+        </li>
+        <li>
+          <a href={getPath('id', '/bold/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Generator Teks Tebal</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</ZalgoPage>

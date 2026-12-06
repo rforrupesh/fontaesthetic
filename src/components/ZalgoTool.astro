@@ -1,0 +1,149 @@
+---
+// Zalgo tool: type text -> every style updates live with a Copy button and a character count.
+// A slider and three checkboxes drive the first row; the box at the bottom removes zalgo again.
+// Runs fully in the browser. UI text comes from src/lib/zalgoText.ts.
+import { ZALGO_STYLES, customZalgo } from '../lib/zalgo';
+import { zalgoText } from '../lib/zalgoText';
+
+interface Props { lang: string; }
+const T = zalgoText(Astro.props.lang);
+const SEED = 1;
+const defaults = { intensity: 5, above: true, through: true, below: true };
+const rows = [
+  { slug: 'custom', name: T.custom, out: customZalgo(defaults)(T.sample, SEED) },
+  ...ZALGO_STYLES.map((s) => ({ slug: s.slug, name: s.name, out: s.convert(T.sample, SEED) })),
+];
+const i18n = { copied: T.copied, copy: T.copy, sample: T.sample, chars: T.chars, seed: SEED };
+---
+
+<section class="zg-root py-8 pb-6" data-i18n={JSON.stringify(i18n)}>
+  <div class="wrap">
+    <div class="max-w-[700px] mx-auto">
+      <div class="card p-3">
+        <label for="zg-input" class="block text-sm font-semibold mb-2">{T.label}</label>
+        <textarea
+          id="zg-input"
+          rows="2"
+          dir="auto"
+          maxlength="300"
+          placeholder={T.placeholder}
+          class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
+        ></textarea>
+
+        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <label for="zg-intensity" class="flex items-center gap-3 text-sm font-semibold grow min-w-[220px]">
+            <span class="shrink-0">{T.intensity}: <output id="zg-level">{defaults.intensity}</output></span>
+            <input id="zg-intensity" type="range" min="1" max="15" value={defaults.intensity} class="w-full accent-[var(--color-primary)]" />
+          </label>
+          <div class="flex items-center gap-4 text-sm">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="zg-above" checked /> {T.above}</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="zg-through" checked /> {T.through}</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="zg-below" checked /> {T.below}</label>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button type="button" id="zg-reroll" class="btn min-h-[40px]">{T.reroll}</button>
+          <button type="button" id="zg-clear" class="btn zg-ghost min-h-[40px]">{T.clear}</button>
+        </div>
+      </div>
+
+      <h2 class="text-lg font-semibold mt-6 mb-3">{T.styles}</h2>
+      <ul id="zg-list" class="list-none m-0 p-0 flex flex-col gap-2.5">
+        {rows.map((r) => (
+          <li class="card flex items-center justify-between gap-4 px-3.5 py-3 overflow-hidden" data-slug={r.slug}>
+            <div class="min-w-0">
+              <div class="text-[.72rem] uppercase tracking-wide text-text-muted">
+                {r.name} <span class="normal-case tracking-normal">· <span data-role="len">{T.chars.replace('{n}', String(r.out.length))}</span></span>
+              </div>
+              <div class="break-words text-[1.15rem] leading-[2.2] py-2 whitespace-pre-wrap" dir="ltr" data-role="out">{r.out}</div>
+            </div>
+            <button type="button" class="btn shrink-0 min-w-[84px] min-h-[44px] justify-center" data-role="copy" aria-label={T.copyAria.replace('{style}', r.name)}>{T.copy}</button>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="text-lg font-semibold mt-8 mb-3">{T.removeTitle}</h2>
+      <div class="card p-3">
+        <label for="zg-dirty" class="block text-sm font-semibold mb-2">{T.removeLabel}</label>
+        <textarea
+          id="zg-dirty"
+          rows="2"
+          dir="auto"
+          placeholder={T.removePlaceholder}
+          class="w-full bg-surface-2 border border-border rounded-md text-text text-[1rem] p-2.5 resize-y font-sans"
+        ></textarea>
+        <div class="mt-3 flex items-center justify-between gap-4">
+          <div class="min-w-0 break-words text-[1.05rem] whitespace-pre-wrap" id="zg-clean" dir="auto" data-role="out"></div>
+          <button type="button" class="btn shrink-0 min-w-[84px] min-h-[44px] justify-center" data-role="copy" aria-label={T.removeTitle}>{T.copy}</button>
+        </div>
+      </div>
+
+      <p class="text-text-muted text-xs mt-4">{T.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .zg-ghost { background: var(--color-surface-2); color: var(--color-text); border: 1px solid var(--color-border); }
+  .zg-ghost:hover { background: var(--color-surface-2); border-color: var(--color-primary); }
+</style>
+
+<script>
+  import { ZALGO_STYLES, customZalgo, cleanZalgo } from '../lib/zalgo';
+
+  const root = document.querySelector<HTMLElement>('.zg-root')!;
+  const i18n = JSON.parse(root.dataset.i18n || '{}');
+  let seed: number = i18n.seed;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = $<HTMLTextAreaElement>('zg-input');
+  const level = $<HTMLInputElement>('zg-intensity');
+  const dirty = $<HTMLTextAreaElement>('zg-dirty');
+  const styleBySlug = new Map(ZALGO_STYLES.map((s) => [s.slug, s.convert]));
+
+  function render(): void {
+    const text = input.value.trim() || i18n.sample;
+    const custom = customZalgo({
+      intensity: Number(level.value),
+      above: $<HTMLInputElement>('zg-above').checked,
+      through: $<HTMLInputElement>('zg-through').checked,
+      below: $<HTMLInputElement>('zg-below').checked,
+    });
+    $('zg-level').textContent = level.value;
+    root.querySelectorAll<HTMLElement>('#zg-list [data-slug]').forEach((row) => {
+      const out = (styleBySlug.get(row.dataset.slug!) ?? custom)(text, seed);
+      row.querySelector('[data-role="out"]')!.textContent = out;
+      row.querySelector('[data-role="len"]')!.textContent = i18n.chars.replace('{n}', String(out.length));
+    });
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  root.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-role="copy"]');
+    if (!btn) return;
+    const out = btn.parentElement!.querySelector('[data-role="out"]')!.textContent || '';
+    if (!out || !(await copy(out))) return;
+    btn.textContent = i18n.copied;
+    setTimeout(() => (btn.textContent = i18n.copy), 1500);
+  });
+
+  $('zg-reroll').addEventListener('click', () => { seed = Math.floor(Math.random() * 2 ** 31); render(); });
+  $('zg-clear').addEventListener('click', () => { input.value = ''; input.focus(); render(); });
+  root.querySelectorAll('#zg-input, #zg-intensity, input[type="checkbox"]').forEach((el) => el.addEventListener('input', render));
+  dirty.addEventListener('input', () => { $('zg-clean').textContent = cleanZalgo(dirty.value); });
+
+  render();
+</script>

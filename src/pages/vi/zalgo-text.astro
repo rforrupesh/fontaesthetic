@@ -1,0 +1,108 @@
+---
+import ZalgoPage from '../../components/ZalgoPage.astro';
+import { getPath } from '../../i18n';
+---
+
+<ZalgoPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4 text-center">Sao chép và dán chữ Zalgo</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4">Chữ Zalgo là văn bản bình thường với một chồng dấu Unicode nhỏ xíu đặt lên mỗi chữ cái, khiến nó trông như bị hỏng, lỗi hoặc bị nguyền. Nó bắt nguồn từ một meme kinh dị năm 2004 và vẫn được dùng cho chú thích rùng rợn, tên người dùng ma quái và những câu đùa đen tối.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-4"><em>Các dấu là ký tự Unicode thật, không phải hình ảnh hay phông chữ, nên kết quả có thể sao chép và dán vào hầu hết cuộc trò chuyện, bình luận, bài đăng và tiểu sử. Dưới đây là vài ví dụ về những gì trình tạo tạo ra:</em></p>
+      <div class="card p-5 flex flex-col gap-3 overflow-hidden">
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Faint Zalgo -</span> <span class="text-[1.05rem]">Z̘̈à̟l̺̓g͈͗o͈͗ t̥͋e̯̾x̝͑t̳ͥ</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Jittery Zalgo -</span> <span class="text-[1.05rem]">Z̡͎̮̄a̵̠͗̀l͓̔ͫ͜ǵ͔̃̚o͎ͣ͘ ţ̼̬̊e̹͐̈͞x̹̐͘t͓̒̏͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Extreme Zalgo -</span> <span class="text-[1.05rem]">Z̴̡͓̜͙̜̣̪̜̼̺͙̜̥͚̏ͦ̌ͭ͊͛͋ḁ̵̟̭̫͔̺̻̞̝̞̈͑ͩ͆́ͧ̉̈́̆͂͘͞l̷̪̩͖̳̤͖͉͉̺͙̦̬͔̮̈ͧͨͦͧͩ͋̆ͥ͗̈̿̽̚͜͜ǵ̜̼͙̰̼̠̤̝̭̫̭̺̃̓ͨ̐̊̾̆͑ͪ̂́̋͝o̮̻̜̯͓̱̹̞̳̲͕̼̯ͦ̆ͦ̏̿̃̊̽͘̕̚͟ ţ̨̭̫͈̫̦͔̱̟̺̮͇͔͔̉̾͌ͯͮ̐͑̍ͪe̴̗̮̟͖̲͕̥̩̰͍̻̫̘̭̓̒̾͒ͨ̋̎̌͌͞͠x̧̝͉͙͍̳͇͇͎̬̻͖͙͈́̓̅͗ͥͩ̓̈̅̌ͦ͘t̷̶̠̖̫̝̤̬̹̦͙̗̗̹̲͋ͨ́̄ͦ̅̂͂͗̍̌͠</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Corrupted -</span> <span class="text-[1.05rem]">Ƶ̶̱a̷̯l̸ǥ̷o̴ ŧ̶̺ex̵̭t</span></p>
+        <p class="text-sm leading-[2.2] break-words" dir="ltr"><span class="text-text-muted">Stroked letters -</span> <span class="text-[1.05rem]">Ƶⱥłǥø ŧɇxŧ</span></p>
+      </div>
+    </header>
+
+    <!-- How to -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Cách tạo chữ Zalgo</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Nhập chữ của bạn vào trình tạo, rồi chọn mức "bị nguyền" mong muốn:</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span class="text-text-muted">Nhập hoặc dán văn bản vào ô ở trên cùng.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span class="text-text-muted">Chọn một kiểu có sẵn, hoặc dùng hàng đầu tiên và chỉnh cường độ cùng các dấu Phía trên, Xuyên qua, Phía dưới.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span class="text-text-muted">Nhấn “Dấu ngẫu nhiên mới” nếu muốn một lần ngẫu nhiên khác với cùng cài đặt.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span class="text-text-muted">Nhấp “Sao chép” rồi dán văn bản vào nơi bạn muốn.</span></li>
+      </ol>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Các kiểu Zalgo có thể sao chép</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Các kiểu đi từ gần như đọc được đến bị vùi lấp hoàn toàn:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Nhẹ:</strong> <span class="text-text-muted">Faint Zalgo, Mild Zalgo và Light glitch thêm vài dấu cho mỗi chữ, nên văn bản vẫn dễ đọc.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Vừa:</strong> <span class="text-text-muted">Jittery, Restless, Wild, Frantic, Feral và Manic Zalgo chồng nhiều dấu hơn ở phía trên và phía dưới.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Nặng:</strong> <span class="text-text-muted">Rabid, Deranged, Extreme và Apocalyptic Zalgo, Creepy Pasta và Heavy Zalgo tràn sang các dòng xung quanh.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gạch xuyên và trang trí:</strong> <span class="text-text-muted">Corrupted, Glitch strikethrough, Stroked letters, Static Rite, Crossroads, Astermix, Aloha và Kiss Off dùng nét gạch và ký hiệu thay vì chồng dấu cao.</span></li>
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dùng chữ Zalgo ở đâu?</h2>
+      <p class="text-text-muted leading-[1.8] mb-6">Chữ Zalgo hoạt động ở bất cứ nơi nào nhận văn bản Unicode. Hiển thị ra sao tùy ứng dụng, phông chữ và thiết bị.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Discord</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Hợp cho tin nhắn và biệt danh. Tin nhắn giới hạn 2.000 ký tự và Zalgo nặng dùng hết rất nhanh.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">TikTok</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Dùng được trong tiểu sử và chú thích để có vẻ ma ám, lỗi hỏng.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">Tumblr</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Thường dùng được trong bài đăng, phản hồi và mô tả blog.</p>
+        </div>
+        <div class="card p-5 transition-colors duration-150 hover:border-primary">
+          <h3 class="text-lg font-semibold mb-2">YouTube</h3>
+          <p class="text-sm text-text-muted leading-[1.7]">Có thể dùng trong bình luận và mô tả kênh, nhưng nên ngắn để còn đọc được.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-5">Tính năng của trình tạo chữ Zalgo</h2>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">24 kiểu cùng lúc:</strong> <span class="text-text-muted">Mỗi kiểu cập nhật trực tiếp khi bạn gõ.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Tùy chỉnh được:</strong> <span class="text-text-muted">Chỉnh cường độ và chọn dấu ở phía trên, xuyên qua hoặc phía dưới chữ.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Đếm ký tự:</strong> <span class="text-text-muted">Mỗi hàng hiển thị độ dài để bạn so với giới hạn.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Xóa Zalgo:</strong> <span class="text-text-muted">Dán chữ bị nguyền vào ô làm sạch để lấy lại chữ thường.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Miễn phí và riêng tư:</strong> <span class="text-text-muted">Chạy ngay trong trình duyệt, không cần đăng ký.</span></li>
+      </ul>
+    </section>
+
+    <!-- Before you post -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Trước khi đăng</h2>
+      <p class="text-text-muted leading-[1.8] mb-4">Chữ Zalgo gồm các ký tự phụ nên không thay thế định dạng thông thường. Trình đọc màn hình có thể đọc từng dấu hoặc bỏ qua từ đó, và tìm kiếm thường không khớp nó với chữ thường, vì vậy chỉ nên dùng cho một cụm ngắn.</p>
+      <p class="text-text-muted leading-[1.8]">Các kiểu nặng đè lên những dòng xung quanh, một số ứng dụng xóa các dấu, còn tên người dùng hay địa chỉ email thường cần ký tự chuẩn. Hãy thử một đoạn ngắn trước khi đăng đoạn dài.</p>
+    </section>
+
+    <!-- Other tools -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Công cụ khác</h2>
+      <ul class="flex flex-wrap gap-2.5 list-none p-0 m-0">
+        <li>
+          <a href={getPath('vi', '/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo phông chữ</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/glitch-text/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ glitch</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/cursive/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ thư pháp</a>
+        </li>
+        <li>
+          <a href={getPath('vi', '/bold/')} class="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors">Trình tạo chữ đậm</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</ZalgoPage>
