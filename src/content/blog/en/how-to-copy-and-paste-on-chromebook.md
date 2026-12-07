@@ -17,6 +17,8 @@ Need to save a paragraph from a website or move text into Google Docs? Your Chro
 
 **Choose the method that works best with your keyboard, mouse, or touchpad.**
 
+![How to Copy and Paste Text on Chromebook](/images/how-to-copy-and-paste-text-on-chromebook.gif)
+
 **Step 1. Select the text**
 
 Open a webpage and find the words you want to copy. Click and drag with your mouse to highlight the text. If you are using a touchpad, press and hold it while moving the cursor over the words.
@@ -34,6 +36,9 @@ If you want to paste text without its original formatting, use `Ctrl + Shift + V
 ## How to Copy Images and Videos on Chromebook
 
 Found a picture on a website that you want to add to a document? You can [copy pictures directly from Google Chrome](https://ittrainingcontent.iu.edu/training/docfr/files/pc/Google/inserting-images.html) and paste them into supported apps.
+
+![How to Copy Images and Videos on Chromebook](/images/how-to-copy-images-and-video-on-chromebook.gif)
+
 
 **Step 1. Find the pictures**
 
@@ -59,6 +64,9 @@ Open Google Docs or another supported app. Click inside your document and press 
 ## How to Copy Everything on a Webpage
 
 Need to copy an entire article instead of selecting each paragraph? The Select All shortcut can save time.
+
+![How to Copy Everything on Chromebook](/images/how-to-copy-everything-on-chromebook.gif)
+
 
 1. Open the webpage in Google Chrome.
 2. Click anywhere on the page.
