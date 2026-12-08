@@ -1,0 +1,82 @@
+---
+// Article for the Random Fonts page (th). Written by hand; the tool above it comes from RandomFontsPage.
+import RandomFontsPage from '../../components/RandomFontsPage.astro';
+---
+
+<RandomFontsPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">คัดลอกและวางฟอนต์สุ่ม</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">ฟอนต์สุ่มให้ทุกตัวอักษรมีสไตล์เป็นของตัวเอง ตัวหนึ่งเป็นสคริปต์ ตัวถัดไปเป็นฟองสบู่ แล้วเป็นตัวหนา ขีดคู่ หรือตัวอักษรหน้าตาคล้ายจากอักษรอื่น ชื่อของคุณจะกลายเป็นประมาณ яⓤ𝓅𝕖🅢𝗵</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">ทุกสไตล์สร้างจากอักขระ <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> จึงไม่ต้องติดตั้งอะไร วางผลลัพธ์ได้ทั้งในไบโอ ชื่อเล่น ชื่อผู้ใช้ แคปชัน และแชต</p>
+    </header>
+
+    <!-- Decorations to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">ตัวอักษรพร้อมการผสมแบบสุ่ม</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝑎b𝗰🄳ℯ🅕g𝒽𝕚ｊⓚ𝕝ｍ🄽ℴ𝘱🅀r🅂𝖙🅄𝘷𝘄𝚡у𝘻</p>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">AВ𝐶D𝑬F𝗚𝑯Ӏ🅙Ｋ𝔏М𝔑𝘖🄿🆀Ｒ𝕊𝒯🆄𝘝𝒲𝖃𝚈🅩</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">ชุดอักษรที่ใช้ในการผสม</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶 𝓪 ⓐ 𝕒 𝗮 𝘢 𝚊 𝐚 𝑎 𝔞 𝖆 🅐 🅰 🄰 ᴀ ａ α я</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ฟอนต์สุ่มคืออะไร</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ฟอนต์สุ่ม หรือเรียกว่าฟอนต์สุ่มหรือฟอนต์ความโกลาหล จะเปลี่ยนชุดอักษรในทุกตัวอักษร แทนที่จะใช้สไตล์เดียวทั้งคำ คุณจะได้งานแพตช์เวิร์กของสคริปต์ ตัวหนา ฟองสบู่ ตัวพิมพ์ใหญ่ขนาดเล็ก ตัวกว้างเต็ม และอื่นๆ</p>
+      <p class="text-text-muted leading-[1.8]">สิ่งนี้ไม่ใช่ไฟล์ฟอนต์จริง ตัวอักษรแต่ละตัวเป็นอักขระ Unicode แยกกัน จึงคัดลอกและวางได้ทุกที่ หากต้องการสไตล์เดียว ดู<a href="https://aestheticfonts.in/th/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">ข้อความตัวเขียน</a> <a href="https://aestheticfonts.in/th/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์ฟองสบู่</a> และ<a href="https://aestheticfonts.in/th/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์เท่ๆ</a></p>
+    </section>
+
+    <!-- How to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">วิธีใช้เครื่องมือสร้างฟอนต์สุ่ม</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">เครื่องมือทำงานในเบราว์เซอร์ของคุณ โดยเลือกชุดอักษร Unicode ที่ต่างกันสำหรับแต่ละตัวอักษร และอัปเดตทั้ง 12 สไตล์ขณะที่คุณพิมพ์ ผลลัพธ์จะคงเดิมขณะที่คุณพิมพ์ ข้อความจึงไม่กระโดดไปมา</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">ใส่ข้อความของคุณ:</strong> <span class="text-text-muted">พิมพ์ชื่อ คำ ชื่อเล่น หรือวลีสั้นๆ ลงในช่อง</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">เลือกสไตล์การผสม:</strong> <span class="text-text-muted">ลอง Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix และอื่นๆ</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">สุ่มใหม่:</strong> <span class="text-text-muted">กดสุ่มใหม่กี่ครั้งก็ได้จนกว่าทุกตัวอักษรจะถูกใจ</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">คัดลอกและวาง:</strong> <span class="text-text-muted">แตะคัดลอกข้างการผสมที่ชอบ แล้ววางในไบโอ ชื่อในเกม หรือข้อความ</span></span></li>
+      </ol>
+      <p class="text-text-muted leading-[1.8]">ไม่มีการอัปโหลดหรือบันทึกอะไรทั้งสิ้น การแปลงเกิดขึ้นบนอุปกรณ์ของคุณ จึงเร็วและเป็นส่วนตัว</p>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ฟอนต์สุ่มได้ที่ไหนบ้าง</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ฟอนต์สุ่มเหมาะกับทุกที่ที่ลุคขี้เล่น แปลกใหม่ หรือโกลาหลช่วยให้คุณโดดเด่น เหมาะกับข้อความสั้นๆ เช่น ชื่อและแคปชัน</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ชื่อเล่นในเกม:</strong> <span class="text-text-muted">สร้างแท็กที่ไม่มีใครมี ดู<a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ไอเดียชื่อผู้ใช้ Discord</a></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram และ TikTok:</strong> <span class="text-text-muted">ชื่อที่แสดงและไบโอสั้นๆ ลองดู<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ไอเดียฟอนต์สำหรับไบโอ</a></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat และ WhatsApp:</strong> <span class="text-text-muted">ชื่อและบรรทัดสถานะ ค้นหา<a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ไอเดียชื่อผู้ใช้ Snapchat</a></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">มีมและแคปชัน:</strong> <span class="text-text-muted">พาดหัวสั้นๆ เสียงดัง และมุกที่ต้องการลุคโกลาหล</span></li>
+      </ul>
+      <p class="text-text-muted leading-[1.8]">อยากได้อะไรที่สงบกว่านี้? ลอง<a href="https://aestheticfonts.in/th/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">ข้อความตัวเขียน</a> <a href="https://aestheticfonts.in/th/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์ฟองสบู่</a> หรือ<a href="https://aestheticfonts.in/th/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์เท่ๆ</a></p>
+    </section>
+
+    <!-- Readability -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ฟอนต์สุ่มอ่านง่ายและเข้าถึงได้หรือไม่</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ข้อความสุ่มอ่านยากกว่าสไตล์เดียว และบางตัวอักษรจากชุดอักษรอื่นอาจดูต่างจากที่คุณตั้งใจ โปรแกรมอ่านหน้าจอมักอ่านตัวอักษร Unicode ทีละตัวหรือข้ามไป ชื่ออาจไม่ถูกอ่านออกเสียงอย่างถูกต้อง</p>
+      <p class="text-text-muted leading-[1.8]">เก็บข้อมูลสำคัญ เช่น ช่องทางติดต่อ ลิงก์ และคำแนะนำ เป็นข้อความปกติ ใช้ฟอนต์สุ่มเฉพาะบรรทัดสั้นๆ ที่ขี้เล่น</p>
+    </section>
+
+    <!-- Usernames -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ใช้ฟอนต์สุ่มในชื่อผู้ใช้ได้ไหม</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ขึ้นอยู่กับแอป ชื่อที่แสดงและไบโอมักรับสัญลักษณ์ได้ แต่แฮนเดิลที่ไม่ซ้ำ ช่องค้นหา และช่องล็อกอินมักอนุญาตเฉพาะตัวอักษร ตัวเลข และเครื่องหมายไม่กี่ตัว</p>
+      <p class="text-text-muted leading-[1.8]">ตัวอักษรที่ตกแต่งแล้วค้นหาไม่ได้เหมือนตัวอักษรปกติ คนอาจหาคุณไม่เจอเมื่อพิมพ์ชื่อ ให้แฮนเดิลที่ค้นหาได้เป็นแบบเรียบง่าย แล้วตกแต่งเฉพาะชื่อที่แสดง</p>
+    </section>
+
+    <!-- Boxes -->
+    <section>
+      <h2 class="text-2xl font-bold mb-3">ทำไมตัวอักษรสุ่มบางตัวขึ้นเป็นกล่อง</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">กล่อง เครื่องหมายคำถาม หรือช่องว่างจะปรากฏเมื่ออุปกรณ์หรือแอปไม่มีฟอนต์ที่มีอักขระนั้น ตัวอักษรในกรอบ ในวงกลม และตัวอักษรสคริปต์หายากไม่มีในมือถือและเว็บไซต์รุ่นเก่าบางแห่ง และตัวอักษรสไตล์อีโมจิก็หน้าตาต่างกันในแต่ละระบบ</p>
+      <p class="text-text-muted leading-[1.8]">ถ้าตัวอักษรไหนแสดงผลเพี้ยน กดสุ่มใหม่เพื่อให้ได้การผสมอื่น หรือเปิดหน้านี้ในเบราว์เซอร์ที่ใหม่กว่า อ่านเพิ่มเติมเรื่อง<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">กล่องสี่เหลี่ยม glyph ที่หายไป หรือ tofu</a>ในคู่มือของเรา</p>
+    </section>
+  </article>
+</RandomFontsPage>

@@ -1,0 +1,82 @@
+---
+// Article for the Random Fonts page (fr). Written by hand; the tool above it comes from RandomFontsPage.
+import RandomFontsPage from '../../components/RandomFontsPage.astro';
+---
+
+<RandomFontsPage lang="fr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Copier-coller des polices aléatoires</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Une police aléatoire donne à chaque lettre son propre style : une lettre en script, la suivante en bulle, puis en gras, en double trait ou une lettre d’un autre alphabet qui lui ressemble. Votre prénom devient quelque chose comme яⓤ𝓅𝕖🅢𝗵.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Chaque style est fait de caractères <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, donc rien à installer. Collez le résultat dans vos bios, pseudos, légendes et discussions.</p>
+    </header>
+
+    <!-- Decorations to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alphabet avec un mélange aléatoire</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝑎b𝗰🄳ℯ🅕g𝒽𝕚ｊⓚ𝕝ｍ🄽ℴ𝘱🅀r🅂𝖙🅄𝘷𝘄𝚡у𝘻</p>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">AВ𝐶D𝑬F𝗚𝑯Ӏ🅙Ｋ𝔏М𝔑𝘖🄿🆀Ｒ𝕊𝒯🆄𝘝𝒲𝖃𝚈🅩</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alphabets utilisés dans les mélanges</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶 𝓪 ⓐ 𝕒 𝗮 𝘢 𝚊 𝐚 𝑎 𝔞 𝖆 🅐 🅰 🄰 ᴀ ａ α я</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Qu’est-ce qu’une police aléatoire ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Une police aléatoire, aussi appelée police aléatoire ou chaos, change d’alphabet à chaque lettre. Au lieu d’un seul style pour tout le mot, vous obtenez un patchwork de script, gras, bulles, petites capitales, pleine chasse et plus.</p>
+      <p class="text-text-muted leading-[1.8]">Ce n’est pas un vrai fichier de police. Chaque lettre est un caractère Unicode distinct, donc on peut la copier-coller partout. Pour un seul style, voyez le <a href="https://aestheticfonts.in/fr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texte cursif</a>, les <a href="https://aestheticfonts.in/fr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">polices bulles</a> et les <a href="https://aestheticfonts.in/fr/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
+    </section>
+
+    <!-- How to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Comment utiliser le générateur de polices aléatoires</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">L’outil fonctionne dans votre navigateur. Il choisit un alphabet Unicode différent pour chaque lettre et met à jour les 12 styles pendant la saisie. Le résultat reste identique tant que vous tapez, le texte ne saute donc pas.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Saisissez votre texte:</strong> <span class="text-text-muted">Tapez un prénom, un mot, un pseudo ou une courte phrase dans le champ.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Choisissez un style de mélange:</strong> <span class="text-text-muted">Essayez Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix et plus.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Mélangez:</strong> <span class="text-text-muted">Appuyez sur Mélanger autant de fois que vous voulez jusqu’à ce que chaque lettre vous plaise.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copiez et collez:</strong> <span class="text-text-muted">Appuyez sur Copier à côté de votre mélange préféré et collez-le dans votre bio, nom de jeu ou message.</span></span></li>
+      </ol>
+      <p class="text-text-muted leading-[1.8]">Rien n’est envoyé ni enregistré. La conversion se fait sur votre appareil, elle est donc rapide et privée.</p>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Où utiliser les polices aléatoires ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Les polices aléatoires conviennent partout où un look ludique, unique ou chaotique vous aide à vous démarquer. Elles marchent mieux sur du texte court comme les noms et les légendes.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Pseudos de jeu:</strong> <span class="text-text-muted">Créez un tag que personne d’autre n’a. Voir les <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">idées de pseudo Discord</a>.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram et TikTok:</strong> <span class="text-text-muted">Noms d’affichage et courtes bios. Parcourez les <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">idées de polices pour bio</a>.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat et WhatsApp:</strong> <span class="text-text-muted">Noms et lignes de statut. Trouvez des <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">idées de pseudo Snapchat</a>.</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Mèmes et légendes:</strong> <span class="text-text-muted">Titres courts et blagues qui demandent un look chaotique.</span></li>
+      </ul>
+      <p class="text-text-muted leading-[1.8]">Envie de quelque chose de plus calme ? Essayez le <a href="https://aestheticfonts.in/fr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texte cursif</a>, les <a href="https://aestheticfonts.in/fr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">polices bulles</a> ou les <a href="https://aestheticfonts.in/fr/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
+    </section>
+
+    <!-- Readability -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Les polices aléatoires sont-elles lisibles et accessibles ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Le texte aléatoire est plus difficile à lire qu’un style unique, et certaines lettres d’autres alphabets peuvent ressembler à autre chose que prévu. Les lecteurs d’écran lisent souvent les lettres Unicode une par une ou les ignorent : un nom peut ne pas être annoncé correctement.</p>
+      <p class="text-text-muted leading-[1.8]">Gardez les informations importantes, comme les coordonnées, les liens et les consignes, en texte normal. Réservez les polices aléatoires à de courtes lignes ludiques.</p>
+    </section>
+
+    <!-- Usernames -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Peut-on utiliser des polices aléatoires dans un pseudo ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Cela dépend de l’application. Les noms d’affichage et bios acceptent souvent les symboles, mais les identifiants uniques, champs de recherche et de connexion n’autorisent en général que lettres, chiffres et quelques signes.</p>
+      <p class="text-text-muted leading-[1.8]">Les lettres stylisées ne sont pas recherchées comme les normales : on risque de ne pas vous trouver. Gardez un identifiant simple et stylisez seulement le nom d’affichage.</p>
+    </section>
+
+    <!-- Boxes -->
+    <section>
+      <h2 class="text-2xl font-bold mb-3">Pourquoi certaines lettres aléatoires s’affichent-elles en carrés ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Un carré, un point d’interrogation ou un vide apparaît quand l’appareil ou l’application n’a pas de police avec ce caractère. Les lettres encadrées ou cerclées et certaines lettres script rares manquent sur d’anciens téléphones et sites, et les lettres de type emoji varient selon le système.</p>
+      <p class="text-text-muted leading-[1.8]">Si une lettre s’affiche mal, appuyez sur Mélanger pour une autre combinaison ou ouvrez la page dans un navigateur plus récent. Plus d’infos sur le <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">carré, glyphe manquant ou tofu</a> dans notre guide.</p>
+    </section>
+  </article>
+</RandomFontsPage>
