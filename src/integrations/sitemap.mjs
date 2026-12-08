@@ -10,7 +10,7 @@
 // Per Google: only <loc> and an ACCURATE <lastmod> are used (changefreq/priority
 // are ignored), so only those are written. Hreflang alternates are included.
 // Tag pages and 404 are noindex/excluded.
-import { writeFileSync, existsSync, statSync } from 'node:fs';
+import { writeFileSync, existsSync, statSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { lastCommitDate } from '../lib/gitDate.ts';
@@ -69,11 +69,25 @@ export default function sitemap({ site, locales, defaultLocale = 'en' }) {
         }
 
         // ---- lastmod -------------------------------------------------------
+        // URL slug comes from the frontmatter `slug:` (falls back to the filename), so the
+        // source file can't be guessed from the URL: map "<lang>/<slug>" -> markdown path.
+        const postFile = new Map();
+        for (const l of langs) {
+          const dirRel = `src/content/blog/${l}`;
+          const dirAbs = join(root, dirRel);
+          if (!existsSync(dirAbs)) continue;
+          for (const f of readdirSync(dirAbs)) {
+            if (!f.endsWith('.md')) continue;
+            const head = readFileSync(join(dirAbs, f), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+            const fm = head.match(/^slug:\s*["']?([^"'\r\n]+?)["']?\s*$/m)?.[1];
+            postFile.set(`${l}/${fm ?? f.replace(/\.md$/, '')}`, `${dirRel}/${f}`);
+          }
+        }
         const newestPostByLang = {};
         const newestPost = { d: undefined };
         for (const it of items) {
           if (it.type !== 'post') continue;
-          const d = fileDate(`src/content/blog/${it.lang}/${it.slug}.md`) ?? now;
+          const d = fileDate(postFile.get(`${it.lang}/${it.slug}`) ?? `src/content/blog/${it.lang}/${it.slug}.md`) ?? now;
           it.lastmod = d;
           if (!newestPostByLang[it.lang] || d > newestPostByLang[it.lang]) newestPostByLang[it.lang] = d;
           if (!newestPost.d || d > newestPost.d) newestPost.d = d;
