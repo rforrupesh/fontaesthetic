@@ -1,0 +1,81 @@
+---
+// Article for the Creepy Text page (ja). Written by hand; the tool above it comes from CreepyTextPage.
+import CreepyTextPage from '../../components/CreepyTextPage.astro';
+---
+
+<CreepyTextPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">不気味な文字をコピー＆ペースト</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">不気味テキストは、ふつうの言葉を暗くて不穏なものに変えます。ゴシックの文字、グリッチの記号、☠ ⛧ 🕸 などのシンボルで、名前やキャプション、メッセージにホラーの雰囲気を足せます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">どのスタイルも<a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>文字でできているので、インストールは不要です。プロフィール、ユーザー名、ハロウィンのキャプション、ゲーム名、チャットに貼り付けましょう。</p>
+    </header>
+
+    <!-- Decorations to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">コピーできる怖いシンボル</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">☠ ☠︎ ⛧ ⸸ † ✝ ⚰ ⚱ 🕸 🕷 🦇 👁 🩸 🔪 🪦 👻 💀 🎃 ☾ ☽</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">不気味なかっこと区切り線</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">༺ ༻ ▓▒░ ░▒▓ ︵‿︵ ⛧ ⸸ ✞ ⟅ ⟆ ꧁ ꧂ ‡ ≋ ҉ ·.·´¯`·.·</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">不気味テキストとは？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">不気味テキストは、怖く、呪われたように、またはグリッチしたように見える暗いテキストスタイルの集まりです。ゴシックや歪んだ文字に、ドクロ、コウモリ、クモ、血のしずく、十字架などの記号を組み合わせます。</p>
+      <p class="text-text-muted leading-[1.8]">本物のフォントファイルではありません。1文字ずつが別々のUnicode文字なので、コピー＆ペーストできます。重なって崩れた文字は<a href="https://aestheticfonts.in/ja/zalgo-text/" class="text-primary underline underline-offset-2 hover:no-underline">Zalgoテキスト</a>、ブラックレターは<a href="https://aestheticfonts.in/ja/gothic-font/" class="text-primary underline underline-offset-2 hover:no-underline">ゴシックフォント</a>をご覧ください。</p>
+    </section>
+
+    <!-- How to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">不気味テキストジェネレーターの使い方</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">このツールはブラウザ上で動作します。各文字を対応するUnicode文字に置き換え、ホラーの飾りや結合記号を加えて、入力しながらすべてのスタイルを更新します。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">テキストを入力:</strong> <span class="text-text-muted">名前、単語、キャプション、短いフレーズを入力欄に入力します。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">不気味なスタイルを選ぶ:</strong> <span class="text-text-muted">ゴシックのドクロ、したたる血、Zalgo、グリッチ、幽霊などを比べられます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">テキストをコピー:</strong> <span class="text-text-muted">選んだスタイルの横にあるコピーボタンをタップします。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">テキストを貼り付け:</strong> <span class="text-text-muted">プロフィール、ハロウィン投稿、ゲーム名、Discordサーバー、メッセージで使えます。</span></span></li>
+      </ol>
+      <p class="text-text-muted leading-[1.8]">何もアップロードも保存もされません。変換はお使いの端末で行われるので、速くて安心です。</p>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">不気味テキストはどこで使える？</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">暗さ、不気味さ、とがった雰囲気を足したい場所ならどこでも使えます。名前、タイトル、キャプションのような短い行に向いています。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ハロウィンとホラー投稿:</strong> <span class="text-text-muted">怖い雰囲気がほしいキャプション、物語のタイトル、イベント名。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ゲームとDiscord:</strong> <span class="text-text-muted">ニックネーム、クランタグ、サーバー名。<a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discordユーザー名のアイデア</a>もどうぞ。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">SnapchatとTikTok:</strong> <span class="text-text-muted">表示名と短いプロフィール。<a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchatユーザー名のアイデア</a>もチェック。</span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">物語と創作:</strong> <span class="text-text-muted">二次創作やロールプレイ用のタイトル、章の見出し、不気味なメモ。</span></li>
+      </ul>
+      <p class="text-text-muted leading-[1.8]">ほかのスタイルもお探しですか？<a href="https://aestheticfonts.in/ja/glitch-text/" class="text-primary underline underline-offset-2 hover:no-underline">グリッチテキスト</a>、<a href="https://aestheticfonts.in/ja/zalgo-text/" class="text-primary underline underline-offset-2 hover:no-underline">Zalgoテキスト</a>、<a href="https://aestheticfonts.in/ja/gothic-font/" class="text-primary underline underline-offset-2 hover:no-underline">ゴシックフォント</a>もお試しください。</p>
+    </section>
+
+    <!-- Readability -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">不気味テキストは読みやすく、アクセシブル？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Zalgoのような重いスタイルはとても読みにくく、上下の行に重なることもあります。スクリーンリーダーはUnicode文字を1文字ずつ読んだり飛ばしたりすることが多く、名前が正しく読み上げられない場合があります。</p>
+      <p class="text-text-muted leading-[1.8]">連絡先、リンク、案内などの大切な情報は通常のテキストのままにしてください。不気味スタイルは短い装飾用の行だけに使いましょう。</p>
+    </section>
+
+    <!-- Usernames -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ユーザー名に不気味テキストは使える？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">アプリによります。表示名やプロフィールは記号を受け付けることが多い一方、固有のハンドル名、検索欄、ログイン欄は英数字と一部の記号しか使えないことがよくあります。重なった結合記号を取り除くアプリもあります。</p>
+      <p class="text-text-muted leading-[1.8]">装飾した文字は通常の文字のように検索されないため、名前を入力しても見つけてもらえないことがあります。検索用のハンドル名はシンプルにして、表示名だけを装飾しましょう。</p>
+    </section>
+
+    <!-- Boxes -->
+    <section>
+      <h2 class="text-2xl font-bold mb-3">なぜ一部の記号が四角で表示されるの？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">端末やアプリにその記号を含むフォントがないと、四角、疑問符、空白が表示されます。⸸ や 🕸 のような珍しい文字は古いスマートフォンや一部のサイトで表示されず、絵文字の見た目もシステムごとに異なります。</p>
+      <p class="text-text-muted leading-[1.8]">スタイルが崩れる場合は、リストの別のスタイルを試すか、新しいブラウザでページを開いてください。<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">四角、欠けたグリフ、「豆腐」</a>については、ガイドで詳しく説明しています。</p>
+    </section>
+  </article>
+</CreepyTextPage>
