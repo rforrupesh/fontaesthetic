@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (ar). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "ما هي الخطوط اللطيفة؟", "answer": "هي أنماط نص مصنوعة من حروف ورموز Unicode تبدو ناعمة ومستديرة ومرحة. ليست خطوطًا مثبتة لذلك يمكن نسخها ولصقها."}, {"question": "كيف أنسخ النص اللطيف؟", "answer": "اكتب نصك واختر نمطًا ثم المس نسخ بجانبه. بعدها الصقه حيث تريد."}, {"question": "هل تعمل على إنستغرام وتيك توك؟", "answer": "نعم، في النبذات والأسماء والتعليقات والردود لأنها تقبل نص Unicode."}, {"question": "لماذا تظهر بعض الرموز كمربعات؟", "answer": "الجهاز لا يملك رمز ذلك الحرف. جرّب نمطًا أو تطبيقًا آخر."}, {"question": "هل المولّد مجاني؟", "answer": "نعم، مجاني بلا تسجيل ويعمل بالكامل في متصفحك."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="ar">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">خطوط لطيفة للنسخ واللصق</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">تحوّل الخطوط اللطيفة النص العادي إلى شيء ناعم ومرح: حروف مستديرة وقلوب صغيرة ووجوه أرانب ولمعان حول كلماتك. اكتب «cute fonts» لتحصل فورًا على شيء مثل ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">كل شيء مصنوع من رموز Unicode فلا حاجة لتثبيت أي شيء. وإن أردت مظهرًا أهدأ وأكثر حالمية فإن <a href="https://aestheticfonts.in/ar/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">مولّد الخطوط الجمالية</a> هو الصفحة الشقيقة لهذه الصفحة.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">رموز لطيفة وكاوموجي</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">أبجديات لطيفة</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ما الذي يجعل الخط لطيفًا؟</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">تأتي اللطافة من ثلاثة أشياء معًا: حروف مستديرة منخفضة التباين، وزينة صغيرة مثل القلوب والنجوم، ووجه أو حيوان يمنح شخصية. إن غاب أحدها ضعف التأثير.</p>
+      <p class="text-text-muted leading-[1.8]">لهذا نقرن كل أبجدية بزينة. وللحروف وحدها جرّب <a href="https://aestheticfonts.in/ar/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط الفقاعات</a> أو <a href="https://aestheticfonts.in/ar/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">النص المتصل</a> ثم عد إلى هنا لحزمة الكاواي الكاملة.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">العناصر الثلاثة للنص الكاواي</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">يمزج كل نمط هذه الأجزاء بطريقته، ويمكنك أيضًا دمجها يدويًا.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">حروف مستديرة:</strong> <span class="text-text-muted">الأبجديات المخطوطة والمحاطة بدوائر وذات الخط المزدوج والأحرف الكبيرة الصغيرة لها منحنيات ناعمة بلا زوائد حادة، وهذا يبدو ودودًا.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">رموز لطيفة:</strong> <span class="text-text-muted">القلوب والزهور والغيوم والأشرطة والنجوم تضيف لونًا بلا كلمات. مجموعة أكبر في <a href="https://aestheticfonts.in/ar/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">صفحة الرموز</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">وجوه كاوموجي:</strong> <span class="text-text-muted">الوجوه النصية اليابانية مثل ʕ•ᴥ•ʔ أو (◕‿◕✿) مصنوعة من علامات الترقيم وتمنح الرسالة مزاجًا فوريًا.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">شرح الأنماط اللطيفة</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ستة عشر نمطًا مجمّعة حسب الإحساس الذي تمنحه.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">أصدقاء الحيوانات</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny وCat Paws وTeddy Bear تضع وجه حيوان صغير أمام نصك.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">الحب والقلوب</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts وLovely Hug تستخدمان حروفًا عريضة و♡ لرسائل لشخص مميز.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">لمعان وأمنيات</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles وStar Wish وLittle Moon تضيف بريقًا ونجومًا وهلالًا.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">حلويات</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry وPink Ribbon وMilk Tea تجلب الفراولة والشريط وأجواء محل الحلوى.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">الطبيعة والهدوء</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud وFlower Bloom وButterfly خفيفة ورقيقة، رائعة للنبذات الهادئة.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">صغير ومرتب</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute يصغّر الحروف إلى حجم الرمز العلوي وHappy Face يضيف ابتسامة.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">كيف تصنع نصًا لطيفًا في أربع خطوات</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">تستغرق ثوانٍ وتعمل بالطريقة نفسها على الهاتف والحاسوب.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">اكتب نصك:</strong> <span class="text-text-muted">أضف اسمًا أو لقبًا أو جملة قصيرة. تبقى الأرقام وعلامات الترقيم كما هي.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">تصفح الأنماط:</strong> <span class="text-text-muted">تتحدث الأنماط الستة عشر مباشرة لتختار الأجواء.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">المس نسخ:</strong> <span class="text-text-muted">لمسة واحدة تنسخ النتيجة كاملة مع الزينة.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">الصقه في أي مكان:</strong> <span class="text-text-muted">في النبذة أو التعليق أو اسم المستخدم أو الرد أو الرسالة.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">أين تبدو الخطوط اللطيفة أجمل</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">النصوص القصيرة هي الأنسب لأن الزينة تأخذ مساحة.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">النبذات وأسماء الحسابات:</strong> <span class="text-text-muted">اقرن اسمًا كاوايًا بنبذة أنيقة من <a href="https://aestheticfonts.in/ar/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">صانع النبذة</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">تعليقات إنستغرام وتيك توك:</strong> <span class="text-text-muted">استخدم نمطًا واحدًا لكل منشور لتحصل على صفحة متناسقة. المزيد من الأفكار في <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط أنيقة لنبذات التواصل</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ديسكورد والألعاب:</strong> <span class="text-text-muted">ألقاب وعناوين خوادم وحالات تبرز في قائمة الأعضاء.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">البطاقات والملاحظات والملصقات:</strong> <span class="text-text-muted">رسائل أعياد الميلاد ومخططات الدراسة وبطاقات للأصدقاء.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">نصائح لنص أكثر لطافة</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">اجعله قصيرًا</h3><p class="text-text-muted text-sm leading-[1.7]">كلمتان أو ثلاث تبدو ألطف من جملة مليئة بالرموز.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">اختر زينة واحدة</h3><p class="text-text-muted text-sm leading-[1.7]">أرنب واحد أو قلب واحد أحلى من خمسة إيموجي مختلفة.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">تحقق من المربعات الفارغة</h3><p class="text-text-muted text-sm leading-[1.7]">إن ظهر رمز كمربع فالجهاز لا يملك ذلك الحرف. راجع <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">لماذا تظهر مربعات Unicode</a>. والنص الصغير جدًا يناسبه أيضًا <a href="https://aestheticfonts.in/ar/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">النص الصغير</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="ar" heading={"أسئلة شائعة عن الخطوط اللطيفة"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

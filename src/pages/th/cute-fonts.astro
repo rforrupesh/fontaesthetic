@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (th). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "ฟอนต์น่ารักคืออะไร?", "answer": "คือสไตล์ข้อความที่สร้างจากตัวอักษรและสัญลักษณ์ Unicode ที่ดูนุ่ม กลม และขี้เล่น ไม่ใช่ฟอนต์ที่ติดตั้ง จึงคัดลอกและวางได้"}, {"question": "คัดลอกข้อความน่ารักอย่างไร?", "answer": "พิมพ์ข้อความ เลือกสไตล์ แล้วแตะคัดลอกข้างๆ จากนั้นวางในที่ที่ต้องการ"}, {"question": "ใช้บน Instagram และ TikTok ได้ไหม?", "answer": "ได้ ทั้งในไบโอ ชื่อ แคปชัน และคอมเมนต์ เพราะรองรับข้อความ Unicode"}, {"question": "ทำไมบางสัญลักษณ์เป็นสี่เหลี่ยม?", "answer": "อุปกรณ์ไม่มีกลิฟของอักขระนั้น ลองสไตล์หรือแอปอื่น"}, {"question": "เครื่องมือนี้ฟรีหรือไม่?", "answer": "ฟรี ไม่ต้องสมัคร และทำงานทั้งหมดในเบราว์เซอร์ของคุณ"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">ฟอนต์น่ารักให้คัดลอกและวาง</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">ฟอนต์น่ารักเปลี่ยนข้อความธรรมดาให้นุ่มนวลและขี้เล่น ด้วยตัวอักษรโค้งมน หัวใจดวงเล็ก หน้ากระต่าย และประกายรอบคำของคุณ พิมพ์ “cute fonts” แล้วจะได้ผลลัพธ์ประมาณ ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ ทันที</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">ทุกอย่างสร้างจากอักขระ Unicode ไม่ต้องติดตั้งอะไร หากอยากได้บรรยากาศสงบและเหมือนฝันมากกว่า <a href="https://aestheticfonts.in/th/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">เครื่องมือสร้างฟอนต์ aesthetic</a> คือหน้าพี่น้องของหน้านี้</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">สัญลักษณ์น่ารักและคาโอโมจิ</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">ตัวอักษรน่ารัก</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">อะไรทำให้ฟอนต์น่ารัก?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ความน่ารักมาจากสามอย่างรวมกัน คือตัวอักษรกลมคอนทราสต์ต่ำ เครื่องประดับเล็กๆ เช่นหัวใจและดาว และใบหน้าหรือสัตว์ที่เพิ่มบุคลิก ถ้าขาดอย่างใดอย่างหนึ่ง ผลจะอ่อนลง</p>
+      <p class="text-text-muted leading-[1.8]">เราจึงจับคู่แต่ละอักษรกับเครื่องประดับ หากต้องการเฉพาะตัวอักษร ลอง<a href="https://aestheticfonts.in/th/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์บับเบิล</a>หรือ<a href="https://aestheticfonts.in/th/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">ตัวอักษรเขียนมือ</a> แล้วกลับมาเมื่ออยากได้คาวาอิเต็มรูปแบบ</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">สามส่วนประกอบของข้อความคาวาอิ</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">แต่ละสไตล์ผสมส่วนเหล่านี้ต่างกัน และคุณจะนำมารวมกันเองก็ได้</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ตัวอักษรโค้งมน:</strong> <span class="text-text-muted">อักษรสคริปต์ ในวงกลม เส้นคู่ และสมอลล์แคปส์มีเส้นโค้งนุ่มและไม่มีเชิงแหลม ดูเป็นมิตร</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">สัญลักษณ์น่ารัก:</strong> <span class="text-text-muted">หัวใจ ดอกไม้ เมฆ ริบบิ้น และดาว เพิ่มสีสันโดยไม่ต้องใช้คำ ดูชุดใหญ่กว่านี้ได้ที่<a href="https://aestheticfonts.in/th/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">หน้าสัญลักษณ์</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ใบหน้าคาโอโมจิ:</strong> <span class="text-text-muted">ใบหน้าข้อความแบบญี่ปุ่นเช่น ʕ•ᴥ•ʔ หรือ (◕‿◕✿) สร้างจากเครื่องหมายวรรคตอนและให้อารมณ์กับข้อความทันที</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">อธิบายสไตล์น่ารัก</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">สิบหกสไตล์ จัดกลุ่มตามความรู้สึกที่ให้</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">เพื่อนสัตว์</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws และ Teddy Bear ใส่หน้าสัตว์ตัวเล็กไว้หน้าข้อความ</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">รักและหัวใจ</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts และ Lovely Hug ใช้ตัวอักษรกว้างและ ♡ สำหรับข้อความถึงคนพิเศษ</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ประกายและคำอธิษฐาน</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish และ Little Moon เพิ่มประกาย ดาว และจันทร์เสี้ยว</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ของหวาน</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon และ Milk Tea นำสตรอว์เบอร์รี โบว์ และบรรยากาศร้านขนมมาให้</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ธรรมชาติและความสงบ</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom และ Butterfly เบาและอ่อนโยน เหมาะกับไบโอเงียบๆ</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">จิ๋วและเรียบร้อย</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute ย่อตัวอักษรเป็นตัวยก ส่วน Happy Face เพิ่มรอยยิ้ม</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">สร้างข้อความน่ารักใน 4 ขั้นตอน</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ใช้เวลาไม่กี่วินาที และทำงานเหมือนกันทั้งบนมือถือและคอมพิวเตอร์</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">พิมพ์ข้อความ:</strong> <span class="text-text-muted">ใส่ชื่อ ชื่อเล่น หรือประโยคสั้นๆ ตัวเลขและเครื่องหมายวรรคตอนจะไม่เปลี่ยน</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">ดูสไตล์ต่างๆ:</strong> <span class="text-text-muted">ทั้งสิบหกสไตล์อัปเดตทันที เลือกอารมณ์ที่ชอบได้เลย</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">แตะคัดลอก:</strong> <span class="text-text-muted">แตะครั้งเดียวคัดลอกผลลัพธ์ทั้งหมดพร้อมเครื่องประดับ</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">วางได้ทุกที่:</strong> <span class="text-text-muted">ในไบโอ แคปชัน ชื่อผู้ใช้ คอมเมนต์ หรือข้อความ</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ฟอนต์น่ารักเหมาะกับที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ข้อความสั้นเหมาะที่สุด เพราะเครื่องประดับใช้พื้นที่</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ไบโอและชื่อโปรไฟล์:</strong> <span class="text-text-muted">จับคู่ชื่อคาวาอิกับไบโอเรียบร้อยจาก<a href="https://aestheticfonts.in/th/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">ตัวสร้างไบโอ</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">แคปชัน Instagram และ TikTok:</strong> <span class="text-text-muted">ใช้หนึ่งสไตล์ต่อโพสต์เพื่อให้ฟีดสม่ำเสมอ ดูไอเดียเพิ่มใน<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์ไบโอโซเชียลสุดเก๋</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord และเกม:</strong> <span class="text-text-muted">ชื่อเล่น ชื่อเซิร์ฟเวอร์ และสถานะที่เด่นในรายชื่อสมาชิก</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">การ์ด โน้ต และสติกเกอร์:</strong> <span class="text-text-muted">การ์ดวันเกิด แพลนเนอร์อ่านหนังสือ และการ์ดถึงเพื่อน</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">เคล็ดลับให้ข้อความน่ารักขึ้น</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">สั้นเข้าไว้</h3><p class="text-text-muted text-sm leading-[1.7]">สองสามคำดูน่ารักกว่าประโยคยาวที่เต็มไปด้วยสัญลักษณ์</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">เลือกเครื่องประดับเดียว</h3><p class="text-text-muted text-sm leading-[1.7]">กระต่ายหรือหัวใจตัวเดียวหวานกว่าอีโมจิห้าแบบ</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ตรวจสอบช่องสี่เหลี่ยมว่าง</h3><p class="text-text-muted text-sm leading-[1.7]">ถ้าสัญลักษณ์แสดงเป็นสี่เหลี่ยม แปลว่าอุปกรณ์ไม่มีกลิฟนั้น ดู<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">ทำไมจึงเห็นกล่อง Unicode</a> ข้อความเล็กมากก็เข้ากับ<a href="https://aestheticfonts.in/th/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">ข้อความตัวเล็ก</a></p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="th" heading={"คำถามที่พบบ่อยเกี่ยวกับฟอนต์น่ารัก"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

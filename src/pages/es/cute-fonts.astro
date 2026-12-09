@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (es). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "¿Qué son las fuentes cute?", "answer": "Son estilos de texto hechos con letras y símbolos Unicode suaves, redondos y juguetones. No son fuentes instaladas, por eso se pueden copiar y pegar."}, {"question": "¿Cómo copio texto cute?", "answer": "Escribe tu texto, elige un estilo y pulsa Copiar. Luego pégalo donde lo necesites."}, {"question": "¿Funcionan en Instagram y TikTok?", "answer": "Sí, en biografías, nombres, descripciones y comentarios, porque aceptan texto Unicode."}, {"question": "¿Por qué algunos símbolos salen como cuadros?", "answer": "El dispositivo no tiene el glifo de ese carácter. Prueba otro estilo u otra app."}, {"question": "¿El generador es gratis?", "answer": "Sí, es gratis, sin registro y funciona por completo en tu navegador."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="es">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Fuentes cute para copiar y pegar</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Las fuentes cute convierten un texto normal en algo suave y juguetón: letras redondeadas, corazoncitos, caritas de conejo y destellos alrededor de tus palabras. Escribe «cute fonts» y obtendrás algo como ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ al instante.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Todo está hecho con caracteres Unicode, sin instalar nada. Si prefieres un aire más tranquilo y soñador, el <a href="https://aestheticfonts.in/es/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">generador de fuentes aesthetic</a> es la página hermana de esta.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Símbolos cute y kaomoji</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alfabetos cute</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">¿Qué hace que una fuente sea cute?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Lo cute sale de tres cosas juntas: letras redondas y de poco contraste, pequeñas decoraciones como corazones y estrellas, y una cara o animal que da personalidad. Si falta una, el efecto se debilita.</p>
+      <p class="text-text-muted leading-[1.8]">Por eso aquí cada alfabeto lleva una decoración. Para letras sueltas prueba las <a href="https://aestheticfonts.in/es/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fuentes burbuja</a> o el <a href="https://aestheticfonts.in/es/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texto cursivo</a>, y vuelve cuando quieras el paquete kawaii completo.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Los tres ingredientes del texto kawaii</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Cada estilo mezcla estas piezas a su manera, y también puedes combinarlas a mano.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Letras redondeadas:</strong> <span class="text-text-muted">Los alfabetos script, circulado, doble trazo y versalitas tienen curvas suaves y sin serifas duras, y eso se percibe como amable.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Símbolos cute:</strong> <span class="text-text-muted">Corazones, flores, nubes, lazos y estrellas aportan color sin palabras. Hay más en la <a href="https://aestheticfonts.in/es/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">página de símbolos</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Caras kaomoji:</strong> <span class="text-text-muted">Las caras japonesas como ʕ•ᴥ•ʔ o (◕‿◕✿) se hacen con signos de puntuación y dan un ánimo inmediato al mensaje.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Estilos cute explicados</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Dieciséis estilos agrupados por la sensación que transmiten.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Amigos animales</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws y Teddy Bear ponen una carita de animal delante del texto.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Amor y corazones</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts y Lovely Hug usan letras anchas y ♡ para mensajes a alguien especial.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Destellos y deseos</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish y Little Moon añaden brillos, estrellas y lunas.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Dulces</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon y Milk Tea traen fresa, lazo y aire de pastelería.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Naturaleza y calma</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom y Butterfly son suaves y ligeros, ideales para biografías tranquilas.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Pequeño y ordenado</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute reduce las letras a tamaño superíndice y Happy Face añade una sonrisa.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cómo hacer texto cute en cuatro pasos</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Lleva unos segundos y funciona igual en móvil y ordenador.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Escribe tu texto:</strong> <span class="text-text-muted">Añade un nombre, apodo o frase corta. Números y puntuación no cambian.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Mira los estilos:</strong> <span class="text-text-muted">Los dieciséis se actualizan en vivo para que elijas el ambiente.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Pulsa Copiar:</strong> <span class="text-text-muted">Un toque copia el resultado completo con sus decoraciones.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Pégalo donde quieras:</strong> <span class="text-text-muted">En una bio, descripción, usuario, comentario o mensaje.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dónde lucen mejor las fuentes cute</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Los textos cortos van mejor, porque las decoraciones ocupan espacio.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biografías y nombres de perfil:</strong> <span class="text-text-muted">Combina un nombre kawaii con una bio limpia del <a href="https://aestheticfonts.in/es/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">creador de bios</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Descripciones de Instagram y TikTok:</strong> <span class="text-text-muted">Usa un estilo por publicación para un feed coherente. Más ideas en <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fuentes con estilo para bios</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord y juegos:</strong> <span class="text-text-muted">Apodos, nombres de servidor y estados que destacan en la lista de miembros.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Tarjetas, notas y pegatinas:</strong> <span class="text-text-muted">Notas de cumpleaños, agendas de estudio y tarjetas para amigos.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Consejos para un texto más cute</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Que sea corto</h3><p class="text-text-muted text-sm leading-[1.7]">Dos o tres palabras quedan más cute que una frase llena de símbolos.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Elige una decoración</h3><p class="text-text-muted text-sm leading-[1.7]">Un solo conejo o corazón es más dulce que cinco emojis distintos.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Revisa los cuadros vacíos</h3><p class="text-text-muted text-sm leading-[1.7]">Si un símbolo sale como cuadro, el dispositivo no tiene ese glifo. Mira <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">por qué aparecen cuadros Unicode</a>. Los textos muy pequeños combinan con el <a href="https://aestheticfonts.in/es/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">texto pequeño</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="es" heading={"Preguntas frecuentes sobre fuentes cute"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

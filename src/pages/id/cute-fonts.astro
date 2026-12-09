@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (id). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Apa itu font imut?", "answer": "Gaya teks dari huruf dan simbol Unicode yang tampak lembut, bulat, dan ceria. Bukan font terinstal, jadi bisa disalin dan ditempel."}, {"question": "Bagaimana cara menyalin teks imut?", "answer": "Ketik teks, pilih gaya, lalu ketuk Salin di sebelahnya. Setelah itu tempel di tempat yang kamu mau."}, {"question": "Apakah bisa dipakai di Instagram dan TikTok?", "answer": "Bisa, di bio, nama, keterangan, dan komentar, karena platform menerima teks Unicode."}, {"question": "Mengapa beberapa simbol tampil sebagai kotak?", "answer": "Perangkat tidak punya glif untuk karakter itu. Coba gaya atau aplikasi lain."}, {"question": "Apakah generatornya gratis?", "answer": "Ya, gratis, tanpa daftar, dan berjalan sepenuhnya di browsermu."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Font Imut untuk Disalin dan Ditempel</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Font imut mengubah teks biasa jadi lembut dan ceria: huruf membulat, hati kecil, wajah kelinci, dan kilau di sekitar kata-katamu. Ketik “cute fonts” dan kamu langsung dapat sesuatu seperti ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Semuanya dibuat dari karakter Unicode, jadi tidak perlu instal apa pun. Untuk tampilan yang lebih tenang dan dreamy, <a href="https://aestheticfonts.in/id/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">generator font aesthetic</a> adalah halaman saudara dari halaman ini.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Simbol imut dan kaomoji</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alfabet imut</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Apa yang membuat font terlihat imut?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Rasa imut datang dari tiga hal sekaligus: huruf bulat berkontras rendah, hiasan kecil seperti hati dan bintang, serta wajah atau hewan yang memberi kepribadian. Kalau salah satu hilang, efeknya melemah.</p>
+      <p class="text-text-muted leading-[1.8]">Karena itu tiap alfabet di sini dipasangkan dengan hiasan. Untuk gaya huruf saja, coba <a href="https://aestheticfonts.in/id/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font gelembung</a> atau <a href="https://aestheticfonts.in/id/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">teks kursif</a>, lalu kembali untuk paket kawaii lengkap.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Tiga bahan dasar teks kawaii</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Setiap gaya memadukan bagian ini dengan cara berbeda, dan kamu juga bisa menggabungkannya sendiri.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Huruf membulat:</strong> <span class="text-text-muted">Alfabet script, berlingkaran, garis ganda, dan small caps punya lengkung lembut tanpa serif tajam, sehingga terasa ramah.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Simbol imut:</strong> <span class="text-text-muted">Hati, bunga, awan, pita, dan bintang menambah warna tanpa kata. Koleksi lebih banyak ada di <a href="https://aestheticfonts.in/id/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">halaman simbol</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Wajah kaomoji:</strong> <span class="text-text-muted">Wajah teks ala Jepang seperti ʕ•ᴥ•ʔ atau (◕‿◕✿) dibuat dari tanda baca dan langsung memberi suasana pada pesan.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Penjelasan gaya imut</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Enam belas gaya, dikelompokkan berdasarkan kesan yang diberikan.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Teman hewan</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws, dan Teddy Bear menaruh wajah hewan kecil di depan teksmu.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Cinta dan hati</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts dan Lovely Hug memakai huruf lebar dan ♡ untuk pesan ke orang spesial.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Kilau dan harapan</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish, dan Little Moon menambah kerlip, bintang, dan bulan sabit.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Manis-manis</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon, dan Milk Tea membawa stroberi, pita, dan suasana toko permen.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Alam dan tenang</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom, dan Butterfly ringan dan lembut, cocok untuk bio yang kalem.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Mungil dan rapi</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute mengecilkan huruf ke ukuran superskrip dan Happy Face menambah senyum.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Teks Imut dalam Empat Langkah</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Hanya butuh beberapa detik dan berjalan sama di ponsel maupun komputer.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Ketik teksmu:</strong> <span class="text-text-muted">Tambahkan nama, nama panggilan, atau kalimat pendek. Angka dan tanda baca tetap sama.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Lihat gayanya:</strong> <span class="text-text-muted">Keenam belasnya berubah langsung, jadi kamu bisa memilih suasana.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Ketuk Salin:</strong> <span class="text-text-muted">Satu ketukan menyalin hasil lengkap beserta hiasannya.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Tempel di mana saja:</strong> <span class="text-text-muted">Di bio, keterangan, username, komentar, atau pesan.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Font Imut Tampil Terbaik</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Teks pendek paling cocok, karena hiasan memakan tempat.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio dan nama profil:</strong> <span class="text-text-muted">Padukan nama kawaii dengan bio rapi dari <a href="https://aestheticfonts.in/id/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">pembuat bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Keterangan Instagram dan TikTok:</strong> <span class="text-text-muted">Pakai satu gaya per postingan agar feed konsisten. Ide lain di <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bio sosial yang stylish</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord dan game:</strong> <span class="text-text-muted">Nama panggilan, judul server, dan status yang menonjol di daftar anggota.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kartu, catatan, dan stiker:</strong> <span class="text-text-muted">Ucapan ulang tahun, planner belajar, dan kartu untuk teman.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips Teks Imut yang Lebih Baik</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Singkat saja</h3><p class="text-text-muted text-sm leading-[1.7]">Dua atau tiga kata terlihat lebih imut daripada kalimat penuh simbol.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Pilih satu hiasan</h3><p class="text-text-muted text-sm leading-[1.7]">Satu kelinci atau hati lebih manis daripada lima emoji berbeda.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Cek kotak kosong</h3><p class="text-text-muted text-sm leading-[1.7]">Jika simbol tampil sebagai kotak, perangkat tidak punya glif itu. Lihat <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">mengapa kotak Unicode muncul</a>. Teks yang sangat kecil juga cocok dengan <a href="https://aestheticfonts.in/id/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">teks kecil</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="id" heading={"FAQ Font Imut"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

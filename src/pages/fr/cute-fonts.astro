@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (fr). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Que sont les polices mignonnes ?", "answer": "Ce sont des styles de texte faits de lettres et symboles Unicode doux, ronds et joueurs. Ce ne sont pas des polices installées, on peut donc les copier-coller."}, {"question": "Comment copier du texte mignon ?", "answer": "Tapez votre texte, choisissez un style et appuyez sur Copier. Collez ensuite où vous voulez."}, {"question": "Fonctionnent-elles sur Instagram et TikTok ?", "answer": "Oui, dans les bios, noms, légendes et commentaires, car ces plateformes acceptent l'Unicode."}, {"question": "Pourquoi certains symboles sont-ils des carrés ?", "answer": "L'appareil de lecture n'a pas le glyphe de ce caractère. Essayez un autre style ou une autre appli."}, {"question": "Le générateur est-il gratuit ?", "answer": "Oui, gratuit, sans inscription, et il fonctionne entièrement dans votre navigateur."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="fr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Polices mignonnes à copier-coller</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Les polices mignonnes rendent un texte doux et joueur : lettres arrondies, petits cœurs, museaux de lapin et étincelles autour de vos mots. Tapez « cute fonts » et vous obtenez aussitôt quelque chose comme ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Tout est fait de caractères Unicode, rien à installer. Pour un rendu plus calme et rêveur, le <a href="https://aestheticfonts.in/fr/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">générateur de polices esthétiques</a> est la page sœur de celle-ci.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Symboles mignons et kaomoji</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alphabets mignons</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Qu'est-ce qui rend une police mignonne ?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Le côté mignon vient de trois éléments : des lettres rondes et peu contrastées, de petites décorations comme les cœurs et les étoiles, et un visage ou un animal qui donne du caractère. Sans l'un d'eux, l'effet s'affaiblit.</p>
+      <p class="text-text-muted leading-[1.8]">C'est pourquoi chaque alphabet est associé ici à une décoration. Pour des lettres seules, essayez les <a href="https://aestheticfonts.in/fr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">polices bulles</a> ou le <a href="https://aestheticfonts.in/fr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texte cursif</a>, puis revenez pour le kawaii complet.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Les trois ingrédients du texte kawaii</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chaque style mélange ces éléments à sa façon, et vous pouvez aussi les combiner à la main.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Lettres arrondies:</strong> <span class="text-text-muted">Les alphabets script, cerclé, double trait et petites capitales ont des courbes douces, sans empattements agressifs : c'est ce qui paraît amical.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Symboles mignons:</strong> <span class="text-text-muted">Cœurs, fleurs, nuages, rubans et étoiles ajoutent de la couleur sans mots. Une sélection plus large est sur la <a href="https://aestheticfonts.in/fr/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">page des symboles</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Visages kaomoji:</strong> <span class="text-text-muted">Les visages japonais comme ʕ•ᴥ•ʔ ou (◕‿◕✿) sont faits de ponctuation et donnent tout de suite une humeur au message.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Les styles expliqués</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Seize styles, classés selon l'ambiance qu'ils donnent.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Amis animaux</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws et Teddy Bear placent un petit visage d'animal devant votre texte.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Amour et cœurs</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts et Lovely Hug utilisent des lettres larges et ♡ pour un message à quelqu'un de spécial.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Étincelles et vœux</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish et Little Moon ajoutent scintillements, étoiles et croissants.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Douceurs</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon et Milk Tea apportent fraise, nœud et ambiance confiserie.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Nature et calme</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom et Butterfly sont légers et doux, parfaits pour une bio discrète.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Petit et soigné</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute réduit les lettres en exposant et Happy Face ajoute un sourire.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Créer du texte mignon en quatre étapes</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Cela prend quelques secondes, sur mobile comme sur ordinateur.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Saisissez votre texte:</strong> <span class="text-text-muted">Ajoutez un prénom, un pseudo ou une courte phrase. Chiffres et ponctuation restent inchangés.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Parcourez les styles:</strong> <span class="text-text-muted">Les seize styles se mettent à jour en direct pour choisir l'ambiance.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Appuyez sur Copier:</strong> <span class="text-text-muted">Un geste copie le résultat complet, décorations comprises.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Collez où vous voulez:</strong> <span class="text-text-muted">Dans une bio, une légende, un pseudo, un commentaire ou un message.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Où utiliser les polices mignonnes</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Les textes courts conviennent le mieux, car les décorations prennent de la place.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bios et noms de profil:</strong> <span class="text-text-muted">Associez un nom kawaii à une bio propre créée avec le <a href="https://aestheticfonts.in/fr/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">créateur de bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Légendes Instagram et TikTok:</strong> <span class="text-text-muted">Gardez un seul style par publication pour un fil cohérent. Plus d'idées dans <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">polices stylées pour bios</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord et jeux:</strong> <span class="text-text-muted">Pseudos, noms de serveur et statuts qui ressortent dans la liste des membres.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Cartes, notes et autocollants:</strong> <span class="text-text-muted">Mots d'anniversaire, agendas d'étude et cartes pour des amis.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Conseils pour un texte plus mignon</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Restez court</h3><p class="text-text-muted text-sm leading-[1.7]">Deux ou trois mots sont plus mignons qu'une phrase entière de petits symboles.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Choisissez une décoration</h3><p class="text-text-muted text-sm leading-[1.7]">Un seul lapin ou cœur est plus doux que cinq emoji différents.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Vérifiez les carrés vides</h3><p class="text-text-muted text-sm leading-[1.7]">Si un symbole s'affiche en carré, l'appareil n'a pas ce glyphe. Voir <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">pourquoi des carrés Unicode apparaissent</a>. Les très petits textes vont bien avec le <a href="https://aestheticfonts.in/fr/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">petit texte</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="fr" heading={"FAQ sur les polices mignonnes"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

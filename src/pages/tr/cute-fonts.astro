@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (tr). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Sevimli yazı tipleri nedir?", "answer": "Yumuşak, yuvarlak ve oyunbaz görünen Unicode harf ve sembollerden oluşan metin stilleridir. Kurulu yazı tipi değildir, bu yüzden kopyalanıp yapıştırılabilir."}, {"question": "Sevimli metni nasıl kopyalarım?", "answer": "Metnini yaz, bir stil seç ve yanındaki Kopyala'ya dokun. Sonra istediğin yere yapıştır."}, {"question": "Instagram ve TikTok'ta çalışır mı?", "answer": "Evet; biyografi, ad, açıklama ve yorumlarda çalışır, çünkü Unicode metni kabul ederler."}, {"question": "Bazı semboller neden kutu görünüyor?", "answer": "Cihazda o karakterin glifi yok. Başka bir stil veya uygulama dene."}, {"question": "Oluşturucu ücretsiz mi?", "answer": "Evet, ücretsiz, kayıt gerektirmez ve tamamen tarayıcında çalışır."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Kopyala-Yapıştır Sevimli Yazı Tipleri</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Sevimli yazı tipleri düz metni yumuşak ve oyunbaz hale getirir: yuvarlak harfler, küçük kalpler, tavşan yüzleri ve kelimelerinin çevresinde ışıltılar. “cute fonts” yaz, hemen ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ gibi bir sonuç al.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Her şey Unicode karakterlerinden oluşur, kurulum gerekmez. Daha sakin ve hayalperest bir görünüm için <a href="https://aestheticfonts.in/tr/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">estetik yazı tipleri oluşturucu</a> bu sayfanın kardeşidir.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Sevimli semboller ve kaomoji</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Sevimli alfabeler</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Bir yazı tipini sevimli yapan nedir?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Sevimlilik üç şeyin birleşiminden doğar: yuvarlak ve düşük kontrastlı harfler, kalp ve yıldız gibi küçük süsler, kişilik katan bir yüz ya da hayvan. Biri eksikse etki zayıflar.</p>
+      <p class="text-text-muted leading-[1.8]">Bu yüzden burada her alfabe bir süsle eşleşir. Sadece harf stilleri için <a href="https://aestheticfonts.in/tr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">balon yazı tipleri</a> veya <a href="https://aestheticfonts.in/tr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">el yazısı metin</a> sayfalarına bak, tam kawaii paketi için buraya dön.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Kawaii metnin üç yapı taşı</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Her stil bu parçaları farklı karıştırır, istersen elle de birleştirebilirsin.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Yuvarlak harfler:</strong> <span class="text-text-muted">El yazısı, daire içine alınmış, çift çizgili ve küçük büyük harf alfabeleri yumuşak kıvrımlıdır, sert çıkıntı yoktur; bu samimi görünür.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Sevimli semboller:</strong> <span class="text-text-muted">Kalpler, çiçekler, bulutlar, kurdeleler ve yıldızlar kelimesiz renk katar. Daha fazlası <a href="https://aestheticfonts.in/tr/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">semboller sayfasında</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kaomoji yüzleri:</strong> <span class="text-text-muted">ʕ•ᴥ•ʔ veya (◕‿◕✿) gibi Japon metin yüzleri noktalamadan yapılır ve mesaja anında bir ruh hali verir.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Stiller açıklanıyor</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Verdikleri hisse göre gruplanmış on altı stil.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Hayvan dostlar</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws ve Teddy Bear metnin önüne küçük bir hayvan yüzü koyar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Aşk ve kalpler</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts ve Lovely Hug geniş harfler ve ♡ ile özel biri için mesajlara uyar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Işıltı ve dilekler</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish ve Little Moon parıltı, yıldız ve hilal ekler.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Tatlılar</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon ve Milk Tea çilek, fiyonk ve pastane havası getirir.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Doğa ve sakinlik</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom ve Butterfly hafif ve yumuşaktır, sakin biyografiler için idealdir.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Küçük ve derli toplu</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute harfleri üst simge boyutuna küçültür, Happy Face bir gülümseme ekler.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dört adımda sevimli yazı</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Birkaç saniye sürer, telefonda ve bilgisayarda aynı çalışır.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Metnini yaz:</strong> <span class="text-text-muted">Bir isim, takma ad veya kısa cümle ekle. Rakamlar ve noktalama aynı kalır.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Stillere göz at:</strong> <span class="text-text-muted">On altısı da canlı güncellenir, havayı seç.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Kopyala'ya dokun:</strong> <span class="text-text-muted">Tek dokunuş süsler dahil tüm sonucu kopyalar.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">İstediğin yere yapıştır:</strong> <span class="text-text-muted">Biyografi, açıklama, kullanıcı adı, yorum veya mesaj olabilir.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Sevimli yazı tipleri nerede iyi görünür</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Süsler yer kapladığı için kısa metinler en iyisidir.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biyografiler ve profil adları:</strong> <span class="text-text-muted">Kawaii bir adı <a href="https://aestheticfonts.in/tr/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">biyografi oluşturucu</a> ile yapılmış temiz bir biyografiyle eşle.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram ve TikTok açıklamaları:</strong> <span class="text-text-muted">Tutarlı bir akış için gönderi başına tek stil kullan. Daha fazla fikir: <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">şık sosyal biyografi yazı tipleri</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord ve oyun:</strong> <span class="text-text-muted">Üye listesinde öne çıkan takma adlar, sunucu başlıkları ve durum satırları.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kartlar, notlar ve çıkartmalar:</strong> <span class="text-text-muted">Doğum günü notları, ders planlayıcıları ve arkadaşlara kartlar.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Daha sevimli metin için ipuçları</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kısa tut</h3><p class="text-text-muted text-sm leading-[1.7]">İki üç kelime, sembollerle dolu uzun bir cümleden daha sevimli durur.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Tek süs seç</h3><p class="text-text-muted text-sm leading-[1.7]">Tek bir tavşan ya da kalp, beş farklı emojiden daha tatlıdır.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Boş kutulara bak</h3><p class="text-text-muted text-sm leading-[1.7]">Bir sembol kare görünüyorsa cihazda o karakter yoktur. Bkz. <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode kutuları neden çıkar</a>. Çok küçük metin <a href="https://aestheticfonts.in/tr/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">küçük yazı</a> ile de güzel durur.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="tr" heading={"Sevimli yazı tipleri SSS"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

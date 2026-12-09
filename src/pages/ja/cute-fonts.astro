@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (ja). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "かわいいフォントとは？", "answer": "やわらかく、丸く、楽しく見えるUnicodeの文字や記号で作ったテキストスタイルです。インストールするフォントではないので、コピー＆ペーストできます。"}, {"question": "かわいい文字はどうコピーしますか？", "answer": "文字を入力し、好きなスタイルの横のコピーをタップします。そのあと使いたい場所に貼り付けます。"}, {"question": "InstagramやTikTokで使えますか？", "answer": "はい。どちらもUnicode文字に対応しているので、プロフィール、名前、キャプション、コメントで使えます。"}, {"question": "一部の記号が四角に見えるのはなぜ？", "answer": "端末にその文字のグリフがないためです。別のスタイルやアプリを試してください。"}, {"question": "このツールは無料ですか？", "answer": "はい。無料で登録も不要、すべてブラウザ内で動作します。"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">コピペできるかわいいフォント</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">かわいいフォントは、普通の文字をやわらかく楽しい雰囲気に変えます。丸い文字、小さなハート、うさぎの顔、言葉のまわりのキラキラ。「cute fonts」と入力すると、すぐに ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ のような結果が出ます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">すべてUnicode文字でできているので、インストールは不要です。もっと落ち着いた夢っぽい雰囲気なら、姉妹ページの<a href="https://aestheticfonts.in/ja/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">エモ・おしゃれフォント変換</a>もどうぞ。</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">かわいい記号と顔文字</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">かわいいアルファベット</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">フォントがかわいく見る理由</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">かわいさは、丸くてコントラストの低い文字、ハートや星のような小さな飾り、個性を足す顔や動物という3つが揃うことで生まれます。どれかが欠けると効果は弱くなります。</p>
+      <p class="text-text-muted leading-[1.8]">そのため、このツールでは各アルファベットに飾りを組み合わせています。文字の形だけなら<a href="https://aestheticfonts.in/ja/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">バブルフォント</a>や<a href="https://aestheticfonts.in/ja/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">筆記体</a>を、フルセットのカワイイが欲しいときはここに戻ってください。</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">カワイイ文字の3つの要素</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">各スタイルはこれらを違う形で組み合わせています。自分で組み合わせることもできます。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">丸い文字:</strong> <span class="text-text-muted">スクリプト体、丸囲み、中抜き、スモールキャップスは曲線がやわらかく、とがった飾りがないので親しみやすく見えます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">かわいい記号:</strong> <span class="text-text-muted">ハート、花、雲、リボン、星は言葉なしで彩りを足します。もっと多くの記号は<a href="https://aestheticfonts.in/ja/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">記号ページ</a>にあります。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">顔文字:</strong> <span class="text-text-muted">ʕ•ᴥ•ʔ や (◕‿◕✿) のような日本発の顔文字は、記号だけで作られていて、メッセージにすぐ気分を与えます。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">スタイルの解説</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">16種類を、与える印象ごとに分けました。</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">どうぶつ友だち</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny、Cat Paws、Teddy Bearは文字の前に小さな動物の顔を置きます。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ラブとハート</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet HeartsとLovely Hugは全角文字と♡で、大切な人へのメッセージに向いています。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">キラキラと願い</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles、Star Wish、Little Moonがきらめき、星、三日月を添えます。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">スイーツ</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry、Pink Ribbon、Milk Teaは、いちごやリボンでお菓子屋さんの雰囲気を出します。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">自然とおだやか</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud、Flower Bloom、Butterflyは軽くやさしく、静かなプロフィールにぴったり。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">小さくきちんと</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cuteは文字を上付きサイズに縮め、Happy Faceは笑顔を足します。</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">4ステップでかわいい文字を作る</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">数秒で完了し、スマホでもパソコンでも同じように使えます。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">文字を入力:</strong> <span class="text-text-muted">名前、ニックネーム、短い一言を入力します。数字や句読点はそのままです。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">スタイルを見る:</strong> <span class="text-text-muted">16種類すべてがリアルタイムで更新されるので、雰囲気を選べます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">コピーをタップ:</strong> <span class="text-text-muted">ワンタップで飾りを含む全体がコピーされます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">好きな場所に貼る:</strong> <span class="text-text-muted">プロフィール、キャプション、ユーザー名、コメント、メッセージなどに。</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">かわいいフォントが映える場所</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">飾りがスペースを取るので、短い文字がいちばん合います。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">プロフィールと名前:</strong> <span class="text-text-muted">カワイイ名前に、<a href="https://aestheticfonts.in/ja/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">プロフィール作成ツール</a>で作ったすっきりした自己紹介を合わせましょう。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">InstagramとTikTokのキャプション:</strong> <span class="text-text-muted">投稿ごとに1スタイルにすると統一感が出ます。ほかのアイデアは<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">おしゃれなSNSプロフィール用フォント</a>で。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discordとゲーム:</strong> <span class="text-text-muted">メンバー一覧で目立つニックネーム、サーバー名、ステータス。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">カード・メモ・ステッカー:</strong> <span class="text-text-muted">誕生日のメッセージ、勉強プランナー、友だちへのカード。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">もっとかわいくするコツ</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">短くする</h3><p class="text-text-muted text-sm leading-[1.7]">記号だらけの長文より、2〜3語のほうがかわいく見えます。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">飾りは1つ</h3><p class="text-text-muted text-sm leading-[1.7]">1つのうさぎやハートは、5種類の絵文字より甘く見えます。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">空白の四角を確認</h3><p class="text-text-muted text-sm leading-[1.7]">記号が四角で表示されたら、その端末にその文字がありません。<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Unicodeの四角が出る理由</a>を参照してください。とても小さな文字には<a href="https://aestheticfonts.in/ja/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">小さい文字</a>も合います。</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="ja" heading={"かわいいフォントのよくある質問"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

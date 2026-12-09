@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (pl). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Czym są słodkie czcionki?", "answer": "To style tekstu z miękkich, okrągłych i figlarnych liter i symboli Unicode. Nie są zainstalowanymi czcionkami, więc można je kopiować i wklejać."}, {"question": "Jak skopiować słodki tekst?", "answer": "Wpisz tekst, wybierz styl i dotknij Kopiuj obok niego. Potem wklej tam, gdzie chcesz."}, {"question": "Czy działają na Instagramie i TikToku?", "answer": "Tak, w bio, nazwach, opisach i komentarzach, bo obie platformy przyjmują tekst Unicode."}, {"question": "Dlaczego niektóre symbole są kwadratami?", "answer": "Urządzenie nie ma glifu tego znaku. Spróbuj innego stylu lub aplikacji."}, {"question": "Czy generator jest darmowy?", "answer": "Tak, jest darmowy, bez rejestracji i działa w całości w przeglądarce."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="pl">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Słodkie czcionki do kopiowania i wklejania</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Słodkie czcionki zamieniają zwykły tekst w coś miękkiego i figlarnego: zaokrąglone litery, małe serduszka, buźki króliczków i iskierki wokół słów. Wpisz „cute fonts” i od razu dostaniesz coś jak ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Wszystko składa się ze znaków Unicode, więc nic nie trzeba instalować. Jeśli wolisz spokojniejszy, rozmarzony wygląd, siostrzaną stroną jest <a href="https://aestheticfonts.in/pl/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">generator estetycznych czcionek</a>.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Słodkie symbole i kaomoji</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Słodkie alfabety</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Co sprawia, że czcionka jest słodka?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Słodycz bierze się z trzech rzeczy naraz: okrągłych, mało kontrastowych liter, drobnych ozdób jak serca i gwiazdki oraz buźki lub zwierzątka, które dodaje charakteru. Gdy jednej brakuje, efekt słabnie.</p>
+      <p class="text-text-muted leading-[1.8]">Dlatego każdy alfabet ma tu swoją ozdobę. Dla samych liter zajrzyj do <a href="https://aestheticfonts.in/pl/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">czcionek bąbelkowych</a> lub <a href="https://aestheticfonts.in/pl/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">pisma kursywą</a>, a po pełny pakiet kawaii wróć tutaj.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Trzy elementy tekstu kawaii</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Każdy styl miesza je inaczej, a możesz też łączyć je ręcznie.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Zaokrąglone litery:</strong> <span class="text-text-muted">Alfabety pisany, w kółkach, z podwójną kreską i kapitaliki mają miękkie krzywe bez ostrych szeryfów, co wygląda przyjaźnie.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Słodkie symbole:</strong> <span class="text-text-muted">Serca, kwiaty, chmurki, kokardki i gwiazdki dodają koloru bez słów. Więcej na <a href="https://aestheticfonts.in/pl/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">stronie symboli</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Buźki kaomoji:</strong> <span class="text-text-muted">Japońskie buźki jak ʕ•ᴥ•ʔ czy (◕‿◕✿) składają się z interpunkcji i od razu nadają wiadomości nastrój.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Style po kolei</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Szesnaście stylów, pogrupowanych według wrażenia, jakie dają.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Zwierzęcy przyjaciele</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws i Teddy Bear stawiają przed tekstem małą mordkę zwierzątka.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Miłość i serca</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts i Lovely Hug używają szerokich liter i ♡ do wiadomości dla kogoś wyjątkowego.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Iskierki i życzenia</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish i Little Moon dodają błyski, gwiazdy i półksiężyce.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Słodkości</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon i Milk Tea przynoszą truskawkę, kokardę i klimat cukierni.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Natura i spokój</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom i Butterfly są lekkie i łagodne, świetne do cichych bio.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Mały i schludny</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute zmniejsza litery do indeksu górnego, a Happy Face dodaje uśmiech.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Jak stworzyć słodki tekst w czterech krokach</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Zajmuje to kilka sekund i działa tak samo na telefonie i komputerze.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Wpisz tekst:</strong> <span class="text-text-muted">Dodaj imię, pseudonim lub krótkie zdanie. Cyfry i interpunkcja zostają bez zmian.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Przejrzyj style:</strong> <span class="text-text-muted">Wszystkie szesnaście aktualizuje się na żywo, więc wybierz nastrój.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Dotknij Kopiuj:</strong> <span class="text-text-muted">Jedno dotknięcie kopiuje cały wynik razem z ozdobami.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Wklej gdziekolwiek:</strong> <span class="text-text-muted">W bio, opisie, nazwie użytkownika, komentarzu lub wiadomości.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Gdzie słodkie czcionki wyglądają najlepiej</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Najlepsze są krótkie teksty, bo ozdoby zajmują miejsce.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio i nazwy profili:</strong> <span class="text-text-muted">Połącz nazwę kawaii z czystym opisem z <a href="https://aestheticfonts.in/pl/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">kreatora bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Opisy na Instagramie i TikToku:</strong> <span class="text-text-muted">Jeden styl na post daje spójny profil. Więcej pomysłów w <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">stylowych czcionkach do bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord i gry:</strong> <span class="text-text-muted">Pseudonimy, nazwy serwerów i statusy, które wyróżniają się na liście członków.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kartki, notatki i naklejki:</strong> <span class="text-text-muted">Życzenia urodzinowe, plany nauki i kartki dla przyjaciół.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Wskazówki na słodszy tekst</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Krótko</h3><p class="text-text-muted text-sm leading-[1.7]">Dwa, trzy słowa wyglądają słodziej niż całe zdanie pełne symboli.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Jedna ozdoba</h3><p class="text-text-muted text-sm leading-[1.7]">Jeden króliczek lub serce jest słodszy niż pięć różnych emoji.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Sprawdź puste kwadraciki</h3><p class="text-text-muted text-sm leading-[1.7]">Jeśli symbol wygląda jak kwadrat, urządzenie nie ma tego znaku. Zobacz <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">dlaczego pojawiają się kwadraty Unicode</a>. Bardzo mały tekst dobrze łączy się też z <a href="https://aestheticfonts.in/pl/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">małym tekstem</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="pl" heading={"Słodkie czcionki — FAQ"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>

@@ -1,0 +1,104 @@
+---
+// Article for the Cute Fonts page (vi). Written by hand; the tool above it comes from CuteFontsPage.
+import CuteFontsPage from '../../components/CuteFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Font dễ thương là gì?", "answer": "Là các kiểu chữ làm từ chữ cái và ký hiệu Unicode trông mềm mại, tròn trịa, tinh nghịch. Chúng không phải font cài đặt nên có thể sao chép và dán."}, {"question": "Làm sao sao chép chữ dễ thương?", "answer": "Nhập văn bản, chọn kiểu bạn thích và chạm Sao chép bên cạnh. Sau đó dán vào nơi cần."}, {"question": "Có dùng được trên Instagram và TikTok không?", "answer": "Có, trong bio, tên, chú thích và bình luận vì các nền tảng chấp nhận văn bản Unicode."}, {"question": "Vì sao một số ký hiệu hiện thành ô vuông?", "answer": "Thiết bị không có glyph cho ký tự đó. Hãy thử kiểu hoặc ứng dụng khác."}, {"question": "Trình tạo này có miễn phí không?", "answer": "Có, miễn phí, không cần đăng ký và chạy hoàn toàn trong trình duyệt."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<CuteFontsPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Font Dễ Thương Để Sao Chép và Dán</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Font dễ thương biến chữ thường thành thứ gì đó mềm mại và tinh nghịch: chữ tròn, trái tim nhỏ, mặt thỏ và những tia lấp lánh quanh từ ngữ của bạn. Gõ “cute fonts” là có ngay thứ như ₍ᐢ•ﻌ•ᐢ₎ 𝒸𝓊𝓉ℯ.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Mọi thứ đều làm từ ký tự Unicode nên không cần cài đặt. Nếu thích vẻ nhẹ nhàng, mơ mộng hơn, <a href="https://aestheticfonts.in/vi/aesthetic-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">trình tạo font aesthetic</a> là trang chị em của trang này.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Ký hiệu dễ thương và kaomoji</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">₍ᐢ•ﻌ•ᐢ₎ ʕ•ᴥ•ʔ (◕‿◕✿) ฅ^•ﻌ•^ฅ (っ◔◡◔)っ ♡ ✿ ✧ ☁︎ ⋆ ˚ ୨୧ 🎀 🍓 ☾ ꕤ ✩ ❀ ♥</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Bảng chữ cái dễ thương</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝒶𝒷𝒸 𝓪𝓫𝓬 ⓐⓑⓒ ａｂｃ ᴀʙᴄ ᵃᵇᶜ 𝕒𝕓𝕔 𝘢𝘣𝘤 𝑎𝑏𝑐</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Điều gì làm font trở nên dễ thương?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Sự dễ thương đến từ ba thứ kết hợp: chữ tròn, độ tương phản thấp, những đồ trang trí nhỏ như tim và sao, và một khuôn mặt hay con vật tạo cá tính. Thiếu một thứ thì hiệu ứng yếu đi.</p>
+      <p class="text-text-muted leading-[1.8]">Vì vậy mỗi bảng chữ cái ở đây đều đi kèm một món trang trí. Nếu chỉ cần kiểu chữ, hãy thử <a href="https://aestheticfonts.in/vi/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bong bóng</a> hoặc <a href="https://aestheticfonts.in/vi/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">chữ thảo</a>, rồi quay lại khi muốn trọn gói kawaii.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Ba thành phần của chữ kawaii</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Mỗi kiểu trộn các phần này theo cách riêng, và bạn cũng có thể tự kết hợp.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chữ tròn:</strong> <span class="text-text-muted">Bảng chữ viết tay, trong vòng tròn, nét đôi và chữ hoa nhỏ có đường cong mềm, không chân sắc, nên trông thân thiện.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Ký hiệu dễ thương:</strong> <span class="text-text-muted">Tim, hoa, mây, nơ và sao thêm màu sắc mà không cần lời. Nhiều ký hiệu hơn ở <a href="https://aestheticfonts.in/vi/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">trang ký hiệu</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Khuôn mặt kaomoji:</strong> <span class="text-text-muted">Các mặt chữ kiểu Nhật như ʕ•ᴥ•ʔ hay (◕‿◕✿) được tạo từ dấu câu và cho tin nhắn một tâm trạng ngay lập tức.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Giải thích các kiểu</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Mười sáu kiểu, nhóm theo cảm giác chúng mang lại.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bạn thú cưng</h3><p class="text-text-muted text-sm leading-[1.7]">Kawaii Bunny, Cat Paws và Teddy Bear đặt một khuôn mặt thú nhỏ trước chữ của bạn.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Yêu thương và trái tim</h3><p class="text-text-muted text-sm leading-[1.7]">Sweet Hearts và Lovely Hug dùng chữ rộng và ♡ cho lời nhắn gửi người đặc biệt.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lấp lánh và điều ước</h3><p class="text-text-muted text-sm leading-[1.7]">Sparkle Bubbles, Star Wish và Little Moon thêm ánh sao, vì sao và trăng lưỡi liềm.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Đồ ngọt</h3><p class="text-text-muted text-sm leading-[1.7]">Strawberry, Pink Ribbon và Milk Tea mang dâu, nơ và không khí tiệm bánh kẹo.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Thiên nhiên và êm dịu</h3><p class="text-text-muted text-sm leading-[1.7]">Soft Cloud, Flower Bloom và Butterfly nhẹ nhàng, hợp với bio yên tĩnh.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Nhỏ xinh gọn gàng</h3><p class="text-text-muted text-sm leading-[1.7]">Tiny Cute thu chữ về cỡ chỉ số trên, Happy Face thêm nụ cười.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cách tạo chữ dễ thương trong bốn bước</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chỉ mất vài giây và hoạt động như nhau trên điện thoại lẫn máy tính.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Nhập văn bản:</strong> <span class="text-text-muted">Thêm tên, biệt danh hoặc câu ngắn. Số và dấu câu giữ nguyên.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Xem các kiểu:</strong> <span class="text-text-muted">Cả mười sáu kiểu cập nhật trực tiếp để bạn chọn phong cách.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Chạm Sao chép:</strong> <span class="text-text-muted">Một chạm sao chép toàn bộ kết quả cùng đồ trang trí.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Dán ở bất cứ đâu:</strong> <span class="text-text-muted">Vào bio, chú thích, tên người dùng, bình luận hoặc tin nhắn.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Font dễ thương hợp ở đâu</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Văn bản ngắn hợp nhất, vì phần trang trí chiếm chỗ.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio và tên hồ sơ:</strong> <span class="text-text-muted">Kết hợp tên kawaii với bio gọn gàng từ <a href="https://aestheticfonts.in/vi/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">trình tạo bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chú thích Instagram và TikTok:</strong> <span class="text-text-muted">Dùng một kiểu cho mỗi bài để trang cá nhân đồng nhất. Thêm ý tưởng ở <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bio mạng xã hội phong cách</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Discord và game:</strong> <span class="text-text-muted">Biệt danh, tên máy chủ và trạng thái nổi bật trong danh sách thành viên.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Thiệp, ghi chú và nhãn dán:</strong> <span class="text-text-muted">Lời chúc sinh nhật, lịch học và thiệp gửi bạn bè.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Mẹo để chữ dễ thương hơn</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Giữ ngắn gọn</h3><p class="text-text-muted text-sm leading-[1.7]">Hai ba từ trông dễ thương hơn cả câu đầy ký hiệu.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Chọn một món trang trí</h3><p class="text-text-muted text-sm leading-[1.7]">Một chú thỏ hay một trái tim ngọt hơn năm emoji khác nhau.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kiểm tra ô vuông trống</h3><p class="text-text-muted text-sm leading-[1.7]">Nếu ký hiệu hiện thành ô vuông, thiết bị không có glyph đó. Xem <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">vì sao xuất hiện ô vuông Unicode</a>. Chữ rất nhỏ cũng hợp với <a href="https://aestheticfonts.in/vi/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">chữ nhỏ</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="vi" heading={"Câu hỏi thường gặp về font dễ thương"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</CuteFontsPage>
