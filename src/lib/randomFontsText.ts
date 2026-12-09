@@ -22,7 +22,7 @@ const T: Record<string, RandomFontsText> = {
   en: {
     nav: "Random Fonts",
     title: "Random Font Generator — Copy and Paste Random Fonts",
-    description: "Free random font generator. Type your text and every letter gets a different font style, like яⓐ𝓃𝕕🅞ｍ. See 12 random mix styles update live, shuffle for a new mix and copy in one click.",
+    description: "Free random font generator and font randomizer. Type your text, give every letter a random font style like яⓐ𝓃𝕕🅞ｍ, shuffle for a new mix and copy and paste it in one click.",
     h1: "Random Font Generator",
     subtitle: "Type your text, give every letter a different font style and copy the random mix in one tap.",
     label: "Your text",

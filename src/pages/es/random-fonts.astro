@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (es). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "¿Es gratis este generador de fuentes aleatorias?", "answer": "Sí. Es gratis, no pide registro y no limita las veces que mezclas o copias."}, {"question": "¿Puedo pegar fuentes aleatorias en Instagram, TikTok y Discord?", "answer": "Sí, en la mayoría de nombres visibles, bios, pies de foto y chats. Los identificadores únicos, buscadores y campos de inicio de sesión suelen aceptar solo letras y números simples."}, {"question": "¿Por qué cambia mi texto al pulsar Mezclar?", "answer": "Cada pulsación usa una semilla aleatoria nueva, así cada letra recibe un alfabeto distinto del grupo. La misma semilla siempre da el mismo resultado."}, {"question": "¿Por qué algunas letras aparecen como cuadros?", "answer": "El dispositivo o la app no tiene una fuente para ese carácter. Las letras con recuadro, círculo o script raro faltan en sistemas antiguos. Pulsa Mezclar para otra combinación o prueba un navegador más nuevo."}, {"question": "¿Es accesible y buscable el texto Unicode aleatorio?", "answer": "No mucho. Los lectores de pantalla pueden leer las letras una por una y las herramientas de búsqueda las tratan como caracteres distintos, así que úsalo solo como decoración."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="es">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Copia y pega fuentes aleatorias</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Una fuente aleatoria da a cada letra su propio estilo: una letra en script, la siguiente en burbuja, luego en negrita, en doble trazo o una parecida de otro alfabeto. Tu nombre se convierte en algo como яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Cada estilo está hecho con caracteres <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, así que no hay nada que instalar. Pega el resultado en bios, apodos, nombres de usuario, pies de foto y chats.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Generador de fuentes aleatorias: copia y pega estilos de texto aleatorio</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Un generador de fuentes aleatorias convierte texto normal en un patchwork de letras de fantasía, donde cada carácter puede venir de un alfabeto Unicode distinto. Escribe «random» y quizá obtengas яⓐ𝓃𝕕🅞ｍ; pulsa Mezclar para una nueva combinación.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">A diferencia de un selector de fuentes normal, un randomizador de fuentes no cambia la tipografía. Cambia los propios caracteres, así que el resultado sigue siendo texto plano que puedes copiar y pegar en bios, nombres de usuario, pies de foto y chats.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Abajo hay doce estilos de texto aleatorio, desde mezclas caóticas hasta combinaciones suaves, en negrita, burbuja y góticas, además de una guía breve sobre cómo funciona el randomizador y dónde se ve bien el resultado.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Alfabeto con mezcla aleatoria</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">¿Qué es una fuente aleatoria?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Una fuente aleatoria, también llamada mezclada o caos, cambia de alfabeto en cada letra. En lugar de un solo estilo para toda la palabra, obtienes un patchwork de script, negrita, burbujas, versalitas, ancho completo y más.</p>
-      <p class="text-text-muted leading-[1.8]">No es un archivo de fuente real. Cada letra es un carácter Unicode independiente, así que se puede copiar y pegar en cualquier sitio. Para un solo estilo mira el <a href="https://aestheticfonts.in/es/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texto cursivo</a>, las <a href="https://aestheticfonts.in/es/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fuentes burbuja</a> y las <a href="https://aestheticfonts.in/es/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">¿Qué es un generador de fuentes aleatorias?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Un generador de fuentes aleatorias, también llamado randomizador de fuentes o generador de texto aleatorio, elige un estilo para cada letra o palabra que escribes en lugar de aplicar el mismo a todo. El resultado se ve desordenado a propósito: script junto a letras burbuja, negrita junto a doble trazo y alguna letra cirílica o griega parecida a una latina.</p>
+      <p class="text-text-muted leading-[1.8]">Se usa para nombres de juegos, apodos graciosos, pies de memes y bios que deben verse distintos del texto de fantasía habitual. Si prefieres un aspecto uniforme, prueba el <a href="https://aestheticfonts.in/es/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texto cursivo</a>, las <a href="https://aestheticfonts.in/es/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fuentes burbuja</a> o las <a href="https://aestheticfonts.in/es/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Cómo usar el generador de fuentes aleatorias</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">La herramienta funciona en tu navegador. Elige un alfabeto Unicode distinto para cada letra y actualiza los 12 estilos mientras escribes. El resultado se mantiene igual mientras escribes, así que el texto no salta.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Escribe tu texto:</strong> <span class="text-text-muted">Teclea un nombre, palabra, apodo o frase corta en el campo.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Elige un estilo de mezcla:</strong> <span class="text-text-muted">Prueba Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix y más.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Mezcla de nuevo:</strong> <span class="text-text-muted">Pulsa Mezclar tantas veces como quieras hasta que cada letra te guste.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copia y pega:</strong> <span class="text-text-muted">Pulsa Copiar junto a tu mezcla favorita y pégala en tu bio, nombre de juego o mensaje.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">Cómo funciona el randomizador de fuentes</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Cada estilo toma un grupo de alfabetos Unicode y elige uno para cada letra. Una mezcla con semilla hace que la elección sea repetible: el texto no cambia mientras escribes, solo cuando pulsas Mezclar. Dos letras vecinas nunca comparten alfabeto, lo que mantiene la mezcla variada.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">No se instala nada ni se envía a ningún servidor. La conversión es una simple correspondencia de caracteres que se ejecuta en tu navegador, así que el resultado se comporta como texto normal. Los grupos se construyen con estos conjuntos:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Símbolos alfanuméricos matemáticos:</strong> <span class="text-text-muted">Letras en negrita, cursiva, script, fraktur, doble trazo, sans-serif y monoespaciadas, por ejemplo 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Alfanuméricos encerrados:</strong> <span class="text-text-muted">Letras en círculo y en círculo negro como ⓐ y 🅐, y sus versiones cuadradas como 🄰 y 🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Versalitas y ancho completo:</strong> <span class="text-text-muted">Letras como ᴀ ʙ ᴄ y formas anchas como ａ ｂ ｃ que dan ritmo a la mezcla.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Letras parecidas:</strong> <span class="text-text-muted">Caracteres cirílicos y griegos que se parecen a los latinos, como я, ∂, ѕ, т y α, para un aspecto revuelto y genial.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Los estilos de fuentes aleatorias, explicados</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Cada uno de los doce estilos usa su propio grupo, así decides lo salvaje que queda el resultado.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix y Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Toman de todos los alfabetos a la vez. Star Mix rodea el resultado con ✦ para tener una etiqueta lista.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix y Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Se apoyan en letras parecidas cirílicas y griegas combinadas con negrita, círculos y monoespaciadas.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix y Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Script suave, versalitas y ancho completo decorados con ˚₊‧ o ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix y Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Negrita fuerte, cuadrados negros y burbujas para un texto que destaca en pantallas pequeñas.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Fraktur, fraktur en negrita y script con ⛧ a ambos lados para un aire oscuro y antiguo.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix y Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mezcla por palabra, alterna dos alfabetos o añade tachado y subrayado a las letras.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cómo crear texto aleatorio en cuatro pasos</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Lleva unos segundos y funciona igual en móvil y en ordenador.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Escribe o pega tu texto:</strong> <span class="text-text-muted">Añade un nombre, una palabra o una línea corta. Espacios, números y puntuación no cambian.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Compara los doce resultados:</strong> <span class="text-text-muted">Cada estilo se actualiza en vivo, así ves qué grupo encaja con tu idea.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Pulsa Mezclar:</strong> <span class="text-text-muted">Vuelve a tirar hasta que cada letra te guste. Un mismo texto puede dar miles de combinaciones.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copia y pega:</strong> <span class="text-text-muted">Pulsa Copiar junto a tu favorito y pégalo donde se acepte texto Unicode.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">No se sube ni se guarda nada. La conversión ocurre en tu dispositivo, así que es rápida y privada.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">¿Dónde se pueden usar las fuentes aleatorias?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Las fuentes aleatorias van bien donde un look divertido, único o caótico te ayude a destacar. Funcionan mejor en texto corto como nombres y pies de foto.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Apodos de juegos:</strong> <span class="text-text-muted">Crea una etiqueta que nadie más tenga. Mira las <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ideas de nombres de usuario para Discord</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram y TikTok:</strong> <span class="text-text-muted">Nombres visibles y bios cortas. Explora las <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ideas de fuentes para bio</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat y WhatsApp:</strong> <span class="text-text-muted">Nombres y estados. Encuentra <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ideas de nombres de usuario para Snapchat</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Memes y pies de foto:</strong> <span class="text-text-muted">Titulares cortos y chistes que piden un aire caótico.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Dónde usar fuentes aleatorias</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Las fuentes aleatorias funcionan mejor en líneas cortas donde importa más la personalidad que la legibilidad.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Nombres de juegos y Discord:</strong> <span class="text-text-muted">Destaca en lobbies, clanes y servidores. Mira las <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ideas de nombres de usuario para Discord</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok y Snapchat:</strong> <span class="text-text-muted">Nombres visibles, bios y destacados. Explora <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ideas de fuentes para bio</a> e <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ideas de nombres de usuario para Snapchat</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Memes y pies de foto:</strong> <span class="text-text-muted">Titulares llamativos, chistes y textos de reacción que piden un aire caótico.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Experimentos de diseño:</strong> <span class="text-text-muted">Ideas rápidas de lettering para pósters, stickers y banners de perfil.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">¿Algo más tranquilo? Prueba el <a href="https://aestheticfonts.in/es/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">texto cursivo</a>, las <a href="https://aestheticfonts.in/es/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fuentes burbuja</a> o las <a href="https://aestheticfonts.in/es/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">¿Son legibles y accesibles las fuentes aleatorias?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">El texto aleatorio es más difícil de leer que un solo estilo, y algunas letras de otros alfabetos pueden parecer distintas de las que querías. Los lectores de pantalla suelen leer las letras Unicode una por una u omitirlas, así que un nombre puede no anunciarse bien.</p>
-      <p class="text-text-muted leading-[1.8]">Deja la información importante, como datos de contacto, enlaces e instrucciones, en texto normal. Usa las fuentes aleatorias solo en líneas cortas y divertidas.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">¿Se pueden usar fuentes aleatorias en nombres de usuario?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Depende de la app. Los nombres visibles y las bios suelen aceptar símbolos, pero los identificadores únicos, buscadores y campos de inicio de sesión suelen permitir solo letras, números y algunos signos.</p>
-      <p class="text-text-muted leading-[1.8]">Las letras con estilo no se buscan como las normales, así que quizá no te encuentren al escribir tu nombre. Mantén tu identificador simple y da estilo solo al nombre visible.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">¿Por qué algunas letras aleatorias aparecen como cuadros?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Aparece un cuadro, un signo de interrogación o un hueco cuando el dispositivo o la app no tiene una fuente con ese carácter. Las letras con recuadro o círculo y algunas letras script raras faltan en móviles y sitios antiguos, y las letras tipo emoji cambian según el sistema.</p>
-      <p class="text-text-muted leading-[1.8]">Si una letra falla, pulsa Mezclar para otra combinación o abre la página en un navegador más nuevo. Más sobre el <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">cuadro, glifo ausente o tofu</a> en nuestra guía.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Consejos para un mejor texto aleatorio</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Que sea corto</h3><p class="text-text-muted text-sm leading-[1.7]">Los nombres y las líneas sueltas siguen siendo legibles; los párrafos largos son difíciles de seguir.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Mezcla hasta que se lea</h3><p class="text-text-muted text-sm leading-[1.7]">Busca una mezcla donde la palabra siga siendo reconocible y cópiala.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Guarda una versión sencilla</h3><p class="text-text-muted text-sm leading-[1.7]">Usa texto normal para datos de contacto y enlaces, porque los lectores de pantalla y las herramientas de búsqueda manejan mal las letras con estilo.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="es" heading={"Preguntas frecuentes del generador de fuentes aleatorias"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

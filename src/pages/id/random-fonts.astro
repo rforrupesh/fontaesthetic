@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (id). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Apakah generator font acak ini gratis?", "answer": "Ya. Gratis, tanpa pendaftaran, dan tanpa batas berapa kali kamu mengacak atau menyalin."}, {"question": "Bisakah saya menempel font acak di Instagram, TikTok, dan Discord?", "answer": "Bisa, di sebagian besar nama tampilan, bio, caption, dan chat. Handle unik, kolom pencarian, dan kolom login biasanya hanya menerima huruf dan angka biasa."}, {"question": "Mengapa teksku berubah saat menekan Acak ulang?", "answer": "Setiap tekanan memakai seed acak baru, sehingga tiap huruf mendapat alfabet berbeda dari kumpulan. Seed yang sama selalu memberi hasil yang sama."}, {"question": "Mengapa beberapa huruf tampil sebagai kotak?", "answer": "Perangkat atau aplikasi tidak punya font untuk karakter itu. Huruf berkotak, berlingkar, atau script langka tidak ada di sebagian sistem lama. Tekan Acak ulang untuk kombinasi lain atau coba browser yang lebih baru."}, {"question": "Apakah teks Unicode acak aksesibel dan bisa dicari?", "answer": "Kurang. Pembaca layar mungkin membaca huruf satu per satu dan alat pencarian menganggapnya karakter berbeda, jadi pakai hanya untuk dekorasi."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="id">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Salin dan Tempel Font Acak</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Font acak memberi setiap huruf gayanya sendiri: satu huruf script, berikutnya bubble, lalu tebal, double-struck, atau huruf mirip dari alfabet lain. Namamu berubah menjadi seperti яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Setiap gaya dibuat dari karakter <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, jadi tidak ada yang perlu diinstal. Tempel hasilnya di bio, nickname, username, caption, dan chat.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Generator Font Acak: Salin dan Tempel Gaya Teks Acak</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Generator font acak mengubah teks biasa menjadi tambal sulam huruf hias, di mana setiap karakter bisa berasal dari alfabet Unicode yang berbeda. Ketik “random” dan kamu mungkin mendapat яⓐ𝓃𝕕🅞ｍ, lalu tekan Acak ulang untuk kombinasi baru.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Berbeda dengan pemilih font biasa, pengacak font tidak mengganti jenis huruf. Ia menukar karakternya sendiri, jadi hasilnya tetap teks biasa yang bisa disalin dan ditempel ke bio, username, caption, dan chat.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Di bawah ada dua belas gaya teks acak, dari campuran chaos yang liar sampai perpaduan lembut, tebal, bubble, dan gothic, plus panduan singkat tentang cara kerja pengacak dan di mana hasilnya tampil baik.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Alfabet dengan Campuran Acak</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">Apa Itu Font Acak?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Font campur, disebut juga font acak atau chaos, mengganti alfabet pada setiap huruf. Alih-alih satu gaya untuk seluruh kata, kamu mendapat patchwork script, tebal, bubble, small caps, fullwidth, dan lainnya.</p>
-      <p class="text-text-muted leading-[1.8]">Ini bukan file font sungguhan. Setiap huruf adalah karakter Unicode tersendiri, jadi bisa disalin dan ditempel di mana saja. Untuk satu gaya saja, lihat <a href="https://aestheticfonts.in/id/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">teks kursif</a>, <a href="https://aestheticfonts.in/id/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bubble</a>, dan <a href="https://aestheticfonts.in/id/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool font</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">Apa Itu Generator Font Acak?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Generator font acak, disebut juga pengacak font atau generator teks acak, memilih satu gaya untuk setiap huruf atau kata yang kamu ketik, bukan satu gaya untuk semuanya. Hasilnya sengaja berantakan: script di samping huruf bubble, tebal di samping double-struck, dengan sesekali huruf Cyrillic atau Yunani yang mirip huruf Latin.</p>
+      <p class="text-text-muted leading-[1.8]">Dipakai untuk nama game, nickname lucu, caption meme, dan bio yang perlu tampil beda dari teks hias biasa. Jika kamu lebih suka tampilan yang seragam, coba <a href="https://aestheticfonts.in/id/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">teks kursif</a>, <a href="https://aestheticfonts.in/id/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bubble</a>, atau <a href="https://aestheticfonts.in/id/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool font</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Cara Memakai Generator Font Acak</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Alat ini berjalan di browser. Ia memilih alfabet Unicode berbeda untuk setiap huruf dan memperbarui ke-12 gaya saat kamu mengetik. Hasilnya tetap sama selama kamu mengetik, jadi teks tidak melompat-lompat.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Masukkan teksmu:</strong> <span class="text-text-muted">Ketik nama, kata, nickname, atau kalimat pendek ke kolom.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Pilih gaya campuran:</strong> <span class="text-text-muted">Coba Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix, dan lainnya.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Acak ulang:</strong> <span class="text-text-muted">Tekan Acak ulang sebanyak yang kamu mau sampai setiap huruf terlihat pas.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Salin dan tempel:</strong> <span class="text-text-muted">Ketuk Salin di samping campuran favoritmu dan tempel di bio, nama game, atau pesan.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">Cara Kerja Pengacak Font</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Setiap gaya mengambil dari kumpulan alfabet Unicode dan memilih satu untuk tiap huruf. Pengacakan dengan seed membuat pilihan bisa diulang: teks tidak berubah saat kamu mengetik dan hanya berubah ketika menekan Acak ulang. Huruf bersebelahan tidak pernah memakai alfabet yang sama, sehingga campurannya tetap beragam.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">Tidak ada yang diinstal atau dikirim ke server. Konversinya hanya pemetaan karakter yang berjalan di browser, jadi hasilnya berperilaku seperti teks biasa. Kumpulan alfabetnya dibuat dari kelompok berikut:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Simbol Alfanumerik Matematika:</strong> <span class="text-text-muted">Huruf tebal, miring, script, fraktur, double-struck, sans-serif, dan monospace, misalnya 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Alfanumerik Berlingkar:</strong> <span class="text-text-muted">Huruf berlingkar dan berlingkar hitam seperti ⓐ dan 🅐, serta versi kotak seperti 🄰 dan 🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Small caps dan fullwidth:</strong> <span class="text-text-muted">Huruf seperti ᴀ ʙ ᴄ dan bentuk lebar seperti ａ ｂ ｃ yang memberi ritme pada campuran.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Huruf mirip:</strong> <span class="text-text-muted">Karakter Cyrillic dan Yunani yang menyerupai huruf Latin, seperti я, ∂, ѕ, т, dan α, yang memberi tampilan acak-acakan yang keren.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Penjelasan Gaya Font Acak</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Setiap dari dua belas gaya memakai kumpulannya sendiri, jadi kamu yang menentukan seberapa liar hasilnya.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix dan Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mengambil dari semua alfabet sekaligus. Star Mix membungkus hasil dengan ✦ sebagai name tag siap pakai.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix dan Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mengandalkan huruf mirip Cyrillic dan Yunani yang digabung dengan huruf tebal, berlingkar, dan monospace.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix dan Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Script lembut, small caps, dan fullwidth dengan hiasan ˚₊‧ atau ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix dan Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Tebal pekat, kotak hitam, dan bubble untuk teks yang menonjol di layar kecil.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Fraktur, fraktur tebal, dan script dengan ⛧ di kedua sisi untuk tampilan gelap bergaya kuno.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix, dan Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Campuran per kata, bergantian dua alfabet, atau tanda coret dan garis bawah pada huruf.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Teks Acak dalam Empat Langkah</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Hanya butuh beberapa detik dan bekerja sama di ponsel maupun desktop.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Ketik atau tempel teksmu:</strong> <span class="text-text-muted">Tambahkan nama, kata, atau satu baris pendek. Spasi, angka, dan tanda baca tetap seperti semula.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Bandingkan dua belas hasil:</strong> <span class="text-text-muted">Setiap gaya berubah langsung, jadi kamu bisa melihat kumpulan mana yang cocok dengan idemu.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Tekan Acak ulang:</strong> <span class="text-text-muted">Putar lagi sampai setiap huruf terlihat pas. Teks yang sama bisa menghasilkan ribuan kombinasi.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Salin dan tempel:</strong> <span class="text-text-muted">Ketuk Salin di samping favoritmu dan tempel di mana pun yang menerima teks Unicode.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">Tidak ada yang diunggah atau disimpan. Konversi terjadi di perangkatmu, jadi cepat dan privat.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Di Mana Font Acak Bisa Dipakai?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Font acak cocok di mana pun tampilan yang playful, unik, atau chaos membantumu menonjol. Paling bagus untuk teks pendek seperti nama dan caption.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Nickname game:</strong> <span class="text-text-muted">Buat tag yang tidak dimiliki orang lain. Lihat <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ide username Discord</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram dan TikTok:</strong> <span class="text-text-muted">Nama tampilan dan bio pendek. Jelajahi <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ide font untuk bio</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat dan WhatsApp:</strong> <span class="text-text-muted">Nama dan baris status. Temukan <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ide username Snapchat</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Meme dan caption:</strong> <span class="text-text-muted">Judul singkat yang heboh dan lelucon yang butuh tampilan chaos.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Di Mana Font Acak Bisa Dipakai</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Font acak paling cocok untuk baris pendek yang lebih mengutamakan kepribadian daripada keterbacaan.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Nama game dan Discord:</strong> <span class="text-text-muted">Tampil beda di lobi, klan, dan server. Lihat <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ide username Discord</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok, dan Snapchat:</strong> <span class="text-text-muted">Nama tampilan, bio, dan sorotan. Jelajahi <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ide font untuk bio</a> dan <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ide username Snapchat</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Meme dan caption:</strong> <span class="text-text-muted">Judul heboh, lelucon, dan teks reaksi yang butuh tampilan chaos.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Eksperimen desain:</strong> <span class="text-text-muted">Ide lettering cepat untuk poster, stiker, dan banner profil.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">Mau yang lebih tenang? Coba <a href="https://aestheticfonts.in/id/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">teks kursif</a>, <a href="https://aestheticfonts.in/id/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bubble</a>, atau <a href="https://aestheticfonts.in/id/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool font</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Apakah Font Acak Mudah Dibaca dan Aksesibel?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Teks acak lebih sulit dibaca daripada satu gaya, dan beberapa huruf dari alfabet lain bisa terlihat berbeda dari yang kamu maksud. Pembaca layar sering membaca huruf Unicode satu per satu atau melewatinya, jadi sebuah nama mungkin tidak dibacakan dengan benar.</p>
-      <p class="text-text-muted leading-[1.8]">Biarkan informasi penting seperti kontak, tautan, dan instruksi dalam teks biasa. Pakai font acak hanya untuk baris pendek yang playful.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Bisakah Font Acak Dipakai di Username?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Tergantung aplikasinya. Nama tampilan dan bio sering menerima simbol, tetapi handle unik, kolom pencarian, dan kolom login biasanya hanya mengizinkan huruf, angka, dan beberapa tanda.</p>
-      <p class="text-text-muted leading-[1.8]">Huruf bergaya tidak dicari seperti huruf biasa, jadi orang mungkin tidak menemukanmu lewat nama. Buat handle tetap sederhana dan beri gaya hanya pada nama tampilan.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">Mengapa Beberapa Huruf Acak Tampil sebagai Kotak?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Kotak, tanda tanya, atau ruang kosong muncul saat perangkat atau aplikasi tidak punya font yang memuat karakter itu. Huruf berkotak, berlingkaran, dan huruf script langka tidak ada di beberapa ponsel dan situs lama, dan huruf gaya emoji tampil berbeda di tiap sistem.</p>
-      <p class="text-text-muted leading-[1.8]">Jika sebuah huruf rusak, tekan Acak ulang untuk kombinasi lain atau buka halaman di browser yang lebih baru. Pelajari lebih lanjut tentang <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">kotak, glif hilang, atau tofu</a> di panduan kami.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips Teks Acak yang Lebih Baik</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Buat singkat</h3><p class="text-text-muted text-sm leading-[1.7]">Nama dan satu baris tetap terbaca, paragraf panjang jadi sulit diikuti.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Acak sampai terbaca</h3><p class="text-text-muted text-sm leading-[1.7]">Cari campuran di mana katanya masih dikenali, lalu salin.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Simpan versi biasa</h3><p class="text-text-muted text-sm leading-[1.7]">Pakai teks normal untuk kontak dan tautan, karena pembaca layar dan alat pencarian kurang bisa memproses huruf bergaya.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="id" heading={"FAQ Generator Font Acak"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

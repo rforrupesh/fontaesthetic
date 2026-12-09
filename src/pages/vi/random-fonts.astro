@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (vi). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Trình tạo phông chữ ngẫu nhiên này có miễn phí không?", "answer": "Có. Miễn phí, không cần đăng ký và không giới hạn số lần bạn trộn hay sao chép."}, {"question": "Tôi có thể dán phông chữ ngẫu nhiên lên Instagram, TikTok và Discord không?", "answer": "Được, ở hầu hết tên hiển thị, tiểu sử, chú thích và tin nhắn. Tên định danh duy nhất, ô tìm kiếm và ô đăng nhập thường chỉ nhận chữ cái và số thường."}, {"question": "Vì sao văn bản đổi khi tôi nhấn Trộn lại?", "answer": "Mỗi lần nhấn dùng một seed ngẫu nhiên mới, nên mỗi chữ cái nhận một bảng chữ cái khác trong nhóm. Cùng một seed luôn cho cùng một kết quả."}, {"question": "Vì sao một số chữ hiện thành ô vuông?", "answer": "Thiết bị hoặc ứng dụng không có phông cho ký tự đó. Chữ trong khung, trong vòng tròn hoặc script hiếm thiếu trên một số hệ thống cũ. Nhấn Trộn lại để có tổ hợp khác hoặc thử trình duyệt mới hơn."}, {"question": "Văn bản Unicode ngẫu nhiên có dễ tiếp cận và tìm kiếm được không?", "answer": "Không nhiều. Trình đọc màn hình có thể đọc từng chữ một và công cụ tìm kiếm coi chúng là các ký tự khác, nên chỉ dùng để trang trí."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="vi">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Sao chép và dán phông chữ ngẫu nhiên</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Phông chữ ngẫu nhiên cho mỗi chữ cái một kiểu riêng: một chữ script, chữ kế tiếp là bong bóng, rồi in đậm, nét đôi hoặc một chữ giống từ bảng chữ cái khác. Tên bạn biến thành thứ như яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Mỗi kiểu đều được tạo từ ký tự <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, nên bạn không cần cài đặt gì. Dán kết quả vào tiểu sử, biệt danh, tên người dùng, chú thích và tin nhắn.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Trình tạo phông chữ ngẫu nhiên: Sao chép và dán kiểu chữ ngẫu nhiên</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Trình tạo phông chữ ngẫu nhiên biến văn bản thường thành mảng ghép các chữ cái cầu kỳ, trong đó mỗi ký tự có thể đến từ một bảng chữ cái Unicode khác nhau. Gõ “random” và bạn có thể nhận được яⓐ𝓃𝕕🅞ｍ, rồi nhấn Trộn lại để có tổ hợp mới.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Khác với bộ chọn phông chữ thông thường, công cụ ngẫu nhiên hóa phông chữ không đổi kiểu chữ. Nó đổi chính các ký tự, nên kết quả vẫn là văn bản thường mà bạn có thể sao chép và dán vào tiểu sử, tên người dùng, chú thích và tin nhắn.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Bên dưới là mười hai kiểu chữ ngẫu nhiên, từ các bản trộn hỗn loạn đến bản trộn nhẹ nhàng, in đậm, bong bóng và gothic, cùng hướng dẫn ngắn về cách công cụ hoạt động và nơi kết quả hiển thị tốt.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Bảng chữ cái với kiểu trộn ngẫu nhiên</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">Phông chữ ngẫu nhiên là gì?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Phông chữ ngẫu nhiên, còn gọi là phông chữ ngẫu nhiên hay hỗn loạn, đổi bảng chữ cái ở mỗi chữ. Thay vì một kiểu cho cả từ, bạn có một mảng ghép gồm script, in đậm, bong bóng, small caps, fullwidth và nhiều kiểu khác.</p>
-      <p class="text-text-muted leading-[1.8]">Đây không phải tệp phông chữ thật. Mỗi chữ cái là một ký tự Unicode riêng, vì vậy có thể sao chép và dán ở mọi nơi. Muốn một kiểu duy nhất, xem <a href="https://aestheticfonts.in/vi/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">chữ thư pháp</a>, <a href="https://aestheticfonts.in/vi/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">phông chữ bong bóng</a> và <a href="https://aestheticfonts.in/vi/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">phông chữ ngầu</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">Trình tạo phông chữ ngẫu nhiên là gì?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Trình tạo phông chữ ngẫu nhiên, còn gọi là công cụ ngẫu nhiên hóa phông chữ hoặc trình tạo văn bản ngẫu nhiên, chọn một kiểu cho từng chữ cái hoặc từ bạn gõ thay vì áp một kiểu cho tất cả. Kết quả cố ý lộn xộn: script cạnh chữ bong bóng, in đậm cạnh nét đôi, thỉnh thoảng có chữ Cyrillic hoặc Hy Lạp trông giống chữ Latin.</p>
+      <p class="text-text-muted leading-[1.8]">Nó được dùng cho tên game, biệt danh hài hước, chú thích meme và tiểu sử cần trông khác với chữ cầu kỳ thông thường. Nếu thích một phong cách thống nhất, hãy thử <a href="https://aestheticfonts.in/vi/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">chữ thư pháp</a>, <a href="https://aestheticfonts.in/vi/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">phông chữ bong bóng</a> hoặc <a href="https://aestheticfonts.in/vi/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">phông chữ ngầu</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Cách dùng trình tạo phông chữ ngẫu nhiên</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Công cụ chạy ngay trong trình duyệt. Nó chọn một bảng chữ cái Unicode khác nhau cho từng chữ và cập nhật cả 12 kiểu khi bạn gõ. Kết quả giữ nguyên trong lúc bạn gõ nên chữ không nhảy lung tung.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Nhập văn bản:</strong> <span class="text-text-muted">Gõ tên, từ, biệt danh hoặc một cụm từ ngắn vào ô.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Chọn kiểu trộn:</strong> <span class="text-text-muted">Thử Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix và nhiều kiểu khác.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Trộn lại:</strong> <span class="text-text-muted">Nhấn Trộn lại bao nhiêu lần tùy thích cho đến khi mỗi chữ cái ưng ý.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Sao chép và dán:</strong> <span class="text-text-muted">Chạm Sao chép bên cạnh bản trộn yêu thích và dán vào tiểu sử, tên game hoặc tin nhắn.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">Công cụ ngẫu nhiên hóa phông chữ hoạt động thế nào</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Mỗi kiểu lấy từ một nhóm bảng chữ cái Unicode và chọn một bảng cho từng chữ cái. Việc trộn bằng seed giúp lựa chọn lặp lại được: chữ không đổi khi bạn gõ, chỉ đổi khi nhấn Trộn lại. Hai chữ cái cạnh nhau không bao giờ dùng chung một bảng, nhờ đó bản trộn luôn đa dạng.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">Không có gì được cài đặt hay gửi lên máy chủ. Việc chuyển đổi chỉ là ánh xạ ký tự chạy trong trình duyệt, nên kết quả hoạt động như văn bản thường. Các nhóm được tạo từ những tập sau:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Ký hiệu chữ số toán học:</strong> <span class="text-text-muted">Chữ in đậm, nghiêng, script, fraktur, nét đôi, không chân và monospace, ví dụ 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chữ số bao quanh:</strong> <span class="text-text-muted">Chữ trong vòng tròn và vòng tròn đen như ⓐ và 🅐, cùng bản ô vuông như 🄰 và 🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Small caps và fullwidth:</strong> <span class="text-text-muted">Các chữ như ᴀ ʙ ᴄ và dạng rộng như ａ ｂ ｃ tạo nhịp cho bản trộn.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chữ trông giống nhau:</strong> <span class="text-text-muted">Ký tự Cyrillic và Hy Lạp giống chữ Latin, như я, ∂, ѕ, т và α, tạo vẻ ngoài xáo trộn mà ngầu.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Giải thích các kiểu phông chữ ngẫu nhiên</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Mỗi trong mười hai kiểu dùng một nhóm riêng, nên bạn quyết định kết quả điên đến mức nào.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix và Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Lấy từ mọi bảng chữ cái cùng lúc. Star Mix bao kết quả bằng ✦ như một thẻ tên làm sẵn.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix và Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Dựa vào chữ giống Cyrillic và Hy Lạp kết hợp chữ đậm, trong vòng tròn và monospace.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix và Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Script mềm, small caps và fullwidth được trang trí bằng ˚₊‧ hoặc ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix và Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">In đậm mạnh, ô vuông đen và bong bóng cho chữ nổi bật trên màn hình nhỏ.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Fraktur, fraktur đậm và script với ⛧ hai bên cho vẻ ngoài tối, cổ xưa.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix và Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Trộn theo từ, luân phiên hai bảng chữ cái, hoặc thêm dấu gạch ngang và gạch chân vào chữ.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Tạo văn bản ngẫu nhiên trong bốn bước</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chỉ mất vài giây và hoạt động như nhau trên điện thoại và máy tính.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Nhập hoặc dán văn bản:</strong> <span class="text-text-muted">Thêm tên, một từ hoặc một dòng ngắn. Dấu cách, số và dấu câu được giữ nguyên.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">So sánh mười hai kết quả:</strong> <span class="text-text-muted">Mỗi kiểu cập nhật trực tiếp, nên bạn thấy nhóm nào hợp với ý tưởng của mình.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Nhấn Trộn lại:</strong> <span class="text-text-muted">Tung lại cho đến khi mỗi chữ cái ưng ý. Cùng một văn bản có thể cho hàng nghìn tổ hợp.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Sao chép và dán:</strong> <span class="text-text-muted">Chạm Sao chép bên cạnh kiểu yêu thích và dán vào bất cứ nơi nào nhận văn bản Unicode.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">Không có gì được tải lên hay lưu lại. Việc chuyển đổi diễn ra trên thiết bị của bạn nên nhanh và riêng tư.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Có thể dùng phông chữ ngẫu nhiên ở đâu?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Phông chữ ngẫu nhiên hợp với mọi nơi mà vẻ ngoài vui nhộn, độc đáo hoặc hỗn loạn giúp bạn nổi bật. Dùng tốt nhất cho văn bản ngắn như tên và chú thích.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Biệt danh game:</strong> <span class="text-text-muted">Tạo một thẻ tên không ai khác có. Xem <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ý tưởng tên người dùng Discord</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram và TikTok:</strong> <span class="text-text-muted">Tên hiển thị và tiểu sử ngắn. Khám phá <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ý tưởng phông chữ cho bio</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat và WhatsApp:</strong> <span class="text-text-muted">Tên và dòng trạng thái. Tìm <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ý tưởng tên người dùng Snapchat</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Meme và chú thích:</strong> <span class="text-text-muted">Tiêu đề ngắn, ồn ào và trò đùa cần vẻ ngoài hỗn loạn.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Dùng phông chữ ngẫu nhiên ở đâu</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Phông chữ ngẫu nhiên hợp nhất với các dòng ngắn nơi cá tính quan trọng hơn khả năng đọc.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Tên game và Discord:</strong> <span class="text-text-muted">Nổi bật trong sảnh chờ, clan và máy chủ. Xem <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ý tưởng tên người dùng Discord</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok và Snapchat:</strong> <span class="text-text-muted">Tên hiển thị, tiểu sử và mục nổi bật. Khám phá <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ý tưởng phông chữ cho bio</a> và <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">ý tưởng tên người dùng Snapchat</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Meme và chú thích:</strong> <span class="text-text-muted">Tiêu đề ồn ào, trò đùa và chữ phản ứng cần vẻ ngoài hỗn loạn.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Thử nghiệm thiết kế:</strong> <span class="text-text-muted">Ý tưởng chữ nhanh cho áp phích, nhãn dán và ảnh bìa hồ sơ.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">Muốn thứ gì nhẹ nhàng hơn? Hãy thử <a href="https://aestheticfonts.in/vi/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">chữ thư pháp</a>, <a href="https://aestheticfonts.in/vi/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">phông chữ bong bóng</a> hoặc <a href="https://aestheticfonts.in/vi/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">phông chữ ngầu</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Phông chữ ngẫu nhiên có dễ đọc và dễ tiếp cận không?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Văn bản ngẫu nhiên khó đọc hơn một kiểu duy nhất, và một số chữ từ bảng chữ cái khác có thể trông khác với chữ bạn định viết. Trình đọc màn hình thường đọc từng chữ Unicode hoặc bỏ qua, nên tên có thể không được đọc đúng.</p>
-      <p class="text-text-muted leading-[1.8]">Hãy để thông tin quan trọng như liên hệ, liên kết và hướng dẫn ở dạng văn bản thường. Chỉ dùng phông chữ ngẫu nhiên cho các dòng ngắn, vui nhộn.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Có dùng phông chữ ngẫu nhiên trong tên người dùng được không?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Tùy ứng dụng. Tên hiển thị và tiểu sử thường chấp nhận ký hiệu, còn tên định danh duy nhất, ô tìm kiếm và ô đăng nhập hay chỉ cho phép chữ cái, số và vài dấu.</p>
-      <p class="text-text-muted leading-[1.8]">Chữ đã tạo kiểu không được tìm kiếm như chữ thường, nên mọi người có thể không tìm thấy bạn khi gõ tên. Hãy giữ tên định danh đơn giản và chỉ tạo kiểu cho tên hiển thị.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">Vì sao một số chữ ngẫu nhiên hiện thành ô vuông?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Ô vuông, dấu hỏi hoặc khoảng trống xuất hiện khi thiết bị hay ứng dụng không có phông chứa ký tự đó. Chữ trong khung, trong vòng tròn và một số chữ script hiếm thiếu trên điện thoại và trang web cũ, và chữ kiểu emoji hiển thị khác nhau tùy hệ thống.</p>
-      <p class="text-text-muted leading-[1.8]">Nếu một chữ bị lỗi, hãy nhấn Trộn lại để có tổ hợp khác hoặc mở trang bằng trình duyệt mới hơn. Tìm hiểu thêm về <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">ô vuông, glyph bị thiếu hay tofu</a> trong hướng dẫn của chúng tôi.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Mẹo để có văn bản ngẫu nhiên đẹp hơn</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Giữ ngắn</h3><p class="text-text-muted text-sm leading-[1.7]">Tên và dòng đơn vẫn dễ đọc, đoạn dài thì khó theo dõi.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Trộn đến khi đọc được</h3><p class="text-text-muted text-sm leading-[1.7]">Tìm bản trộn mà từ vẫn nhận ra được, rồi sao chép.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Giữ một bản thường</h3><p class="text-text-muted text-sm leading-[1.7]">Dùng văn bản thường cho thông tin liên hệ và liên kết, vì trình đọc màn hình và công cụ tìm kiếm xử lý chữ tạo kiểu rất kém.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="vi" heading={"Câu hỏi thường gặp về trình tạo phông chữ ngẫu nhiên"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

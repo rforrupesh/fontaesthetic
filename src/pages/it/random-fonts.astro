@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (it). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Questo generatore di font casuali è gratuito?", "answer": "Sì. È gratuito, senza registrazione e senza limiti su quante volte rimescoli o copi."}, {"question": "Posso incollare font casuali su Instagram, TikTok e Discord?", "answer": "Sì, nella maggior parte di nomi visualizzati, bio, didascalie e chat. Handle univoci, campi di ricerca e login di solito accettano solo lettere e numeri semplici."}, {"question": "Perché il testo cambia quando tocco Rimescola?", "answer": "Ogni tocco usa un nuovo seme casuale, così ogni lettera riceve un alfabeto diverso dal gruppo. Lo stesso seme dà sempre lo stesso risultato."}, {"question": "Perché alcune lettere appaiono come quadrati?", "answer": "Il dispositivo o l’app non ha un font per quel carattere. Le lettere in riquadro, cerchio o script rare mancano su sistemi vecchi. Tocca Rimescola per un’altra combinazione o prova un browser più recente."}, {"question": "Il testo Unicode casuale è accessibile e ricercabile?", "answer": "Poco. Gli screen reader possono leggere le lettere una per una e gli strumenti di ricerca le trattano come caratteri diversi, quindi usalo solo come decorazione."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="it">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Copia e incolla font casuali</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Un font casuale dà a ogni lettera il proprio stile: una lettera in script, la successiva in bolla, poi in grassetto, a doppio tratto o una simile di un altro alfabeto. Il tuo nome diventa qualcosa come яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Ogni stile è fatto di caratteri <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, quindi non c’è nulla da installare. Incolla il risultato in bio, nickname, nomi utente, didascalie e chat.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Generatore di font casuali: copia e incolla stili di testo casuale</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Un generatore di font casuali trasforma il testo semplice in un patchwork di lettere fantasia, in cui ogni carattere può provenire da un alfabeto Unicode diverso. Scrivi “random” e potresti ottenere яⓐ𝓃𝕕🅞ｍ; poi tocca Rimescola per una nuova combinazione.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">A differenza di un normale selettore di font, un randomizzatore di font non cambia il carattere tipografico. Sostituisce i caratteri stessi, quindi il risultato resta testo semplice che puoi copiare e incollare in bio, nomi utente, didascalie e chat.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Qui sotto trovi dodici stili di testo casuale, dai mix caotici alle combinazioni morbide, in grassetto, a bolle e gotiche, più una breve guida a come funziona il randomizzatore e dove il risultato si vede bene.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Alfabeto con mix casuale</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">Cos’è un font casuale?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Un font casuale, detto anche misto o chaos, cambia alfabeto a ogni lettera. Invece di un solo stile per tutta la parola ottieni un patchwork di script, grassetto, bolle, maiuscoletto, larghezza intera e altro.</p>
-      <p class="text-text-muted leading-[1.8]">Non è un vero file di font. Ogni lettera è un carattere Unicode separato, quindi si può copiare e incollare ovunque. Per un solo stile guarda il <a href="https://aestheticfonts.in/it/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">testo corsivo</a>, i <a href="https://aestheticfonts.in/it/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bolla</a> e i <a href="https://aestheticfonts.in/it/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">Cos’è un generatore di font casuali?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Un generatore di font casuali, chiamato anche randomizzatore di font o generatore di testo casuale, sceglie uno stile per ogni lettera o parola che scrivi invece di applicare lo stesso a tutto. Il risultato è volutamente disordinato: script accanto a lettere a bolla, grassetto accanto a doppio tratto, con qualche lettera cirillica o greca simile a una latina.</p>
+      <p class="text-text-muted leading-[1.8]">Si usa per nomi di giochi, soprannomi divertenti, didascalie di meme e bio che devono distinguersi dal solito testo fantasia. Se preferisci un look uniforme, prova il <a href="https://aestheticfonts.in/it/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">testo corsivo</a>, i <a href="https://aestheticfonts.in/it/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font a bolla</a> o i <a href="https://aestheticfonts.in/it/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Come usare il generatore di font casuali</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Lo strumento funziona nel browser. Sceglie un alfabeto Unicode diverso per ogni lettera e aggiorna tutti i 12 stili mentre scrivi. Il risultato resta uguale mentre digiti, quindi il testo non salta.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Inserisci il testo:</strong> <span class="text-text-muted">Scrivi un nome, una parola, un nickname o una frase breve nel campo.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Scegli uno stile di mix:</strong> <span class="text-text-muted">Prova Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix e altri.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Rimescola:</strong> <span class="text-text-muted">Tocca Rimescola quante volte vuoi finché ogni lettera non ti convince.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copia e incolla:</strong> <span class="text-text-muted">Tocca Copia accanto al tuo mix preferito e incollalo nella bio, nel nome di gioco o in un messaggio.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">Come funziona il randomizzatore di font</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Ogni stile attinge a un gruppo di alfabeti Unicode e ne sceglie uno per ogni lettera. Un rimescolamento con seme rende la scelta ripetibile: il testo non cambia mentre scrivi, ma solo quando tocchi Rimescola. Due lettere vicine non condividono mai lo stesso alfabeto, così il mix resta vario.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">Nulla viene installato né inviato a un server. La conversione è una semplice corrispondenza di caratteri eseguita nel browser, quindi il risultato si comporta come testo normale. I gruppi sono formati da questi insiemi:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Simboli alfanumerici matematici:</strong> <span class="text-text-muted">Lettere in grassetto, corsivo, script, fraktur, doppio tratto, sans-serif e monospazio, ad esempio 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Alfanumerici cerchiati:</strong> <span class="text-text-muted">Lettere cerchiate e cerchiate nere come ⓐ e 🅐, più le versioni quadrate come 🄰 e 🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Maiuscoletto e larghezza intera:</strong> <span class="text-text-muted">Lettere come ᴀ ʙ ᴄ e forme larghe come ａ ｂ ｃ che danno ritmo al mix.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Lettere sosia:</strong> <span class="text-text-muted">Caratteri cirillici e greci che assomigliano a quelli latini, come я, ∂, ѕ, т e α, per un look sgangherato e figo.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Gli stili di font casuali spiegati</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Ognuno dei dodici stili usa il proprio gruppo, così decidi quanto diventa folle il risultato.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix e Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Attingono a tutti gli alfabeti insieme. Star Mix avvolge il risultato con ✦ per un tag già pronto.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix e Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Puntano sui sosia cirillici e greci uniti a lettere in grassetto, cerchiate e monospazio.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix e Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Script delicato, maiuscoletto e larghezza intera decorati con ˚₊‧ o ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix e Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Grassetto pesante, quadrati neri e bolle per un testo che spicca sugli schermi piccoli.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Fraktur, fraktur grassetto e script con ⛧ ai lati per un look scuro e antico.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix e Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mix per parola, alternanza di due alfabeti o segni di barrato e sottolineato sulle lettere.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Come creare testo casuale in quattro passaggi</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Bastano pochi secondi e funziona allo stesso modo su telefono e computer.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Scrivi o incolla il testo:</strong> <span class="text-text-muted">Aggiungi un nome, una parola o una riga breve. Spazi, numeri e punteggiatura restano invariati.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Confronta i dodici risultati:</strong> <span class="text-text-muted">Ogni stile si aggiorna in tempo reale, così vedi quale gruppo si adatta alla tua idea.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Tocca Rimescola:</strong> <span class="text-text-muted">Rilancia finché ogni lettera non ti convince. Lo stesso testo può dare migliaia di combinazioni.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copia e incolla:</strong> <span class="text-text-muted">Tocca Copia accanto al tuo preferito e incollalo ovunque sia accettato il testo Unicode.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">Nulla viene caricato o salvato. La conversione avviene sul tuo dispositivo, quindi è veloce e privata.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Dove si possono usare i font casuali?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">I font casuali vanno bene ovunque un look giocoso, unico o caotico ti aiuti a distinguerti. Funzionano meglio su testi brevi come nomi e didascalie.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Nickname di gioco:</strong> <span class="text-text-muted">Crea un tag che nessun altro ha. Guarda le <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">idee per nomi utente Discord</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram e TikTok:</strong> <span class="text-text-muted">Nomi visualizzati e bio brevi. Scopri le <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">idee di font per la bio</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat e WhatsApp:</strong> <span class="text-text-muted">Nomi e stati. Trova <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">idee per nomi utente Snapchat</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Meme e didascalie:</strong> <span class="text-text-muted">Titoli brevi e battute che chiedono un look caotico.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Dove usare i font casuali</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">I font casuali funzionano meglio su righe brevi dove la personalità conta più della leggibilità.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Nomi di giochi e Discord:</strong> <span class="text-text-muted">Distinguiti in lobby, clan e server. Guarda le <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">idee per nomi utente Discord</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok e Snapchat:</strong> <span class="text-text-muted">Nomi visualizzati, bio e storie in evidenza. Scopri le <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">idee di font per la bio</a> e le <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">idee per nomi utente Snapchat</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Meme e didascalie:</strong> <span class="text-text-muted">Titoli forti, battute e testi di reazione che chiedono un look caotico.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Esperimenti di design:</strong> <span class="text-text-muted">Idee rapide di lettering per poster, adesivi e banner del profilo.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">Vuoi qualcosa di più calmo? Prova il <a href="https://aestheticfonts.in/it/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">testo corsivo</a>, i <a href="https://aestheticfonts.in/it/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bolla</a> o i <a href="https://aestheticfonts.in/it/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">I font casuali sono leggibili e accessibili?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Il testo casuale è più difficile da leggere di uno stile unico, e alcune lettere di altri alfabeti possono sembrare diverse da quelle volute. Gli screen reader spesso leggono le lettere Unicode una per una o le saltano, quindi un nome potrebbe non essere annunciato bene.</p>
-      <p class="text-text-muted leading-[1.8]">Tieni le informazioni importanti, come contatti, link e istruzioni, in testo normale. Usa i font casuali solo per brevi righe giocose.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Si possono usare i font casuali nei nomi utente?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Dipende dall’app. Nomi visualizzati e bio spesso accettano simboli, ma handle univoci, campi di ricerca e login di solito permettono solo lettere, numeri e pochi segni.</p>
-      <p class="text-text-muted leading-[1.8]">Le lettere con stile non si cercano come quelle normali, quindi potrebbero non trovarti scrivendo il tuo nome. Mantieni semplice l’handle e dai stile solo al nome visualizzato.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">Perché alcune lettere casuali appaiono come quadrati?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Compare un quadrato, un punto interrogativo o uno spazio vuoto quando il dispositivo o l’app non ha un font con quel carattere. Le lettere in riquadro o cerchio e alcune lettere script rare mancano su telefoni e siti vecchi, e le lettere in stile emoji cambiano da sistema a sistema.</p>
-      <p class="text-text-muted leading-[1.8]">Se una lettera non si vede bene, tocca Rimescola per un’altra combinazione o apri la pagina in un browser più recente. Scopri di più sul <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">quadrato, glifo mancante o tofu</a> nella nostra guida.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Consigli per un testo casuale migliore</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Resta breve</h3><p class="text-text-muted text-sm leading-[1.7]">Nomi e righe singole restano leggibili, i paragrafi lunghi diventano difficili da seguire.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Rimescola finché si legge</h3><p class="text-text-muted text-sm leading-[1.7]">Cerca un mix in cui la parola resti riconoscibile, poi copialo.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Tieni una versione semplice</h3><p class="text-text-muted text-sm leading-[1.7]">Usa testo normale per contatti e link, perché screen reader e strumenti di ricerca gestiscono male le lettere con stile.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="it" heading={"FAQ del generatore di font casuali"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

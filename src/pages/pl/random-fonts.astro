@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (pl). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Czy ten generator losowych czcionek jest darmowy?", "answer": "Tak. Jest darmowy, nie wymaga rejestracji i nie ogranicza liczby mieszań ani kopiowań."}, {"question": "Czy mogę wklejać losowe czcionki na Instagramie, TikToku i Discordzie?", "answer": "Tak, w większości wyświetlanych nazw, bio, podpisów i czatów. Unikalne uchwyty, pola wyszukiwania i logowania zwykle akceptują tylko zwykłe litery i cyfry."}, {"question": "Dlaczego mój tekst zmienia się po naciśnięciu Wymieszaj?", "answer": "Każde naciśnięcie używa nowego losowego ziarna, więc każda litera dostaje inny alfabet z puli. To samo ziarno zawsze daje ten sam wynik."}, {"question": "Dlaczego niektóre litery wyświetlają się jako kwadraciki?", "answer": "Urządzenie lub aplikacja nie ma czcionki dla tego znaku. Litery w ramkach, kółkach i rzadkie litery script nie są dostępne w niektórych starszych systemach. Naciśnij Wymieszaj, by uzyskać inną kombinację, lub spróbuj nowszej przeglądarki."}, {"question": "Czy losowy tekst Unicode jest dostępny i wyszukiwalny?", "answer": "Niezbyt. Czytniki ekranu mogą czytać litery pojedynczo, a narzędzia wyszukiwania traktują je jako inne znaki, więc używaj go tylko do ozdoby."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="pl">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Kopiuj i wklejaj losowe czcionki</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Losowa czcionka daje każdej literze własny styl: jedna litera scriptem, następna w bąbelku, potem pogrubiona, podwójnie kreskowana lub podobna z innego alfabetu. Twoje imię zamienia się w coś w rodzaju яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Każdy styl składa się ze znaków <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, więc nic nie trzeba instalować. Wklej wynik do bio, pseudonimów, nazw użytkownika, podpisów i czatów.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Generator losowych czcionek: kopiuj i wklejaj losowe style tekstu</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Generator losowych czcionek zamienia zwykły tekst w patchwork ozdobnych liter, w którym każdy znak może pochodzić z innego alfabetu Unicode. Wpisz „random” i możesz dostać яⓐ𝓃𝕕🅞ｍ, a potem naciśnij Wymieszaj, by wylosować nową kombinację.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">W przeciwieństwie do zwykłego wyboru czcionki, randomizer czcionek nie zmienia kroju pisma. Podmienia same znaki, więc wynik pozostaje zwykłym tekstem, który skopiujesz do bio, nazw użytkownika, podpisów i czatów.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Poniżej znajdziesz dwanaście stylów losowego tekstu, od dzikich mixów chaos po miękkie, pogrubione, bąbelkowe i gotyckie, oraz krótki opis działania randomizera i miejsc, w których wynik wyświetla się dobrze.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Alfabet z losowym mixem</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">Czym jest losowa czcionka?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Losowa czcionka, zwana też mieszaną lub chaos, zmienia alfabet przy każdej literze. Zamiast jednego stylu dla całego słowa dostajesz patchwork ze scriptu, pogrubienia, bąbelków, kapitalików, pełnej szerokości i więcej.</p>
-      <p class="text-text-muted leading-[1.8]">To nie jest prawdziwy plik czcionki. Każda litera to osobny znak Unicode, dlatego można ją kopiować i wklejać wszędzie. Dla jednego stylu zobacz <a href="https://aestheticfonts.in/pl/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">tekst kursywą</a>, <a href="https://aestheticfonts.in/pl/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">czcionki bąbelkowe</a> i <a href="https://aestheticfonts.in/pl/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fajne czcionki</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">Czym jest generator losowych czcionek?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Generator losowych czcionek, zwany też randomizerem czcionek lub generatorem losowego tekstu, wybiera styl dla każdej wpisanej litery lub słowa zamiast stosować jeden styl do wszystkiego. Efekt jest celowo chaotyczny: script obok bąbelków, pogrubienie obok podwójnej kreski i od czasu do czasu cyrylicka lub grecka litera podobna do łacińskiej.</p>
+      <p class="text-text-muted leading-[1.8]">Używa się go do nazw w grach, śmiesznych pseudonimów, podpisów do memów i bio, które mają wyglądać inaczej niż zwykły ozdobny tekst. Jeśli wolisz jednolity wygląd, wypróbuj <a href="https://aestheticfonts.in/pl/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">tekst kursywą</a>, <a href="https://aestheticfonts.in/pl/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">czcionki bąbelkowe</a> lub <a href="https://aestheticfonts.in/pl/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fajne czcionki</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Jak korzystać z generatora losowych czcionek</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Narzędzie działa w przeglądarce. Wybiera inny alfabet Unicode dla każdej litery i aktualizuje wszystkie 12 stylów podczas pisania. Wynik pozostaje taki sam, gdy piszesz, więc tekst nie skacze.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Wpisz tekst:</strong> <span class="text-text-muted">Wpisz w pole imię, słowo, pseudonim lub krótką frazę.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Wybierz styl mixu:</strong> <span class="text-text-muted">Wypróbuj Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix i inne.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Wymieszaj:</strong> <span class="text-text-muted">Naciskaj Wymieszaj tyle razy, ile chcesz, aż każda litera będzie dobra.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Skopiuj i wklej:</strong> <span class="text-text-muted">Dotknij Kopiuj obok ulubionego mixu i wklej go w bio, nazwie w grze lub wiadomości.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">Jak działa randomizer czcionek</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Każdy styl korzysta z puli alfabetów Unicode i wybiera jeden dla każdej litery. Mieszanie z ziarnem sprawia, że wybór jest powtarzalny: tekst nie zmienia się podczas pisania, tylko po naciśnięciu Wymieszaj. Sąsiednie litery nigdy nie dzielą alfabetu, dzięki czemu mix pozostaje zróżnicowany.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">Nic nie jest instalowane ani wysyłane na serwer. Konwersja to proste mapowanie znaków w przeglądarce, więc wynik zachowuje się jak zwykły tekst. Pule składają się z tych grup:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Matematyczne symbole alfanumeryczne:</strong> <span class="text-text-muted">Litery pogrubione, pochylone, script, fraktura, podwójna kreska, bezszeryfowe i monospace, na przykład 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Otoczone znaki alfanumeryczne:</strong> <span class="text-text-muted">Litery w kółkach i czarnych kółkach, jak ⓐ i 🅐, oraz wersje w kwadratach, jak 🄰 i 🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kapitaliki i pełna szerokość:</strong> <span class="text-text-muted">Litery takie jak ᴀ ʙ ᴄ oraz szerokie formy jak ａ ｂ ｃ, które nadają mixowi rytm.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Litery sobowtóry:</strong> <span class="text-text-muted">Znaki cyrylicy i greki przypominające łacińskie, np. я, ∂, ѕ, т i α, dające rozedrgany, fajny wygląd.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Style losowych czcionek wyjaśnione</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Każdy z dwunastu stylów używa własnej puli, więc to Ty decydujesz, jak szalony będzie wynik.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix i Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Czerpią ze wszystkich alfabetów naraz. Star Mix otacza wynik znakiem ✦ jako gotowy tag.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix i Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Opierają się na cyrylickich i greckich sobowtórach połączonych z pogrubionymi, kółkowymi i monospace literami.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix i Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Delikatny script, kapitaliki i pełna szerokość ozdobione ˚₊‧ lub ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix i Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mocne pogrubienie, czarne kwadraty i bąbelki dla tekstu, który wyróżnia się na małych ekranach.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Fraktura, gruba fraktura i script z ⛧ po obu stronach dla mrocznego, starodawnego wyglądu.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix i Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mix na słowo, naprzemienne dwa alfabety lub znaki przekreślenia i podkreślenia na literach.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Jak stworzyć losowy tekst w czterech krokach</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Zajmuje to kilka sekund i działa tak samo na telefonie i komputerze.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Wpisz lub wklej tekst:</strong> <span class="text-text-muted">Dodaj imię, słowo lub krótką linijkę. Spacje, cyfry i interpunkcja zostają bez zmian.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Porównaj dwanaście wyników:</strong> <span class="text-text-muted">Każdy styl aktualizuje się na żywo, więc widzisz, która pula pasuje do Twojego pomysłu.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Naciśnij Wymieszaj:</strong> <span class="text-text-muted">Losuj ponownie, aż każda litera będzie dobra. Ten sam tekst może dać tysiące kombinacji.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Skopiuj i wklej:</strong> <span class="text-text-muted">Dotknij Kopiuj obok ulubionego stylu i wklej go wszędzie, gdzie dozwolony jest tekst Unicode.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">Nic nie jest wysyłane ani zapisywane. Konwersja odbywa się na Twoim urządzeniu, więc jest szybka i prywatna.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Gdzie można używać losowych czcionek?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Losowe czcionki pasują wszędzie tam, gdzie zabawny, wyjątkowy lub chaotyczny look pomaga się wyróżnić. Najlepiej działają w krótkim tekście, jak nazwy i podpisy.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Pseudonimy w grach:</strong> <span class="text-text-muted">Stwórz tag, którego nikt inny nie ma. Zobacz <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">pomysły na nazwę użytkownika Discord</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram i TikTok:</strong> <span class="text-text-muted">Wyświetlane nazwy i krótkie bio. Przejrzyj <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">pomysły na czcionki do bio</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat i WhatsApp:</strong> <span class="text-text-muted">Nazwy i statusy. Znajdź <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">pomysły na nazwę użytkownika Snapchat</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Memy i podpisy:</strong> <span class="text-text-muted">Krótkie, głośne nagłówki i żarty, które potrzebują chaotycznego looku.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Gdzie używać losowych czcionek</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Losowe czcionki najlepiej sprawdzają się w krótkich linijkach, gdzie osobowość liczy się bardziej niż czytelność.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Nazwy w grach i na Discordzie:</strong> <span class="text-text-muted">Wyróżnij się w lobby, klanach i na serwerach. Zobacz <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">pomysły na nazwę użytkownika Discord</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok i Snapchat:</strong> <span class="text-text-muted">Wyświetlane nazwy, bio i wyróżnione relacje. Przejrzyj <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">pomysły na czcionki do bio</a> i <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">pomysły na nazwę użytkownika Snapchat</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Memy i podpisy:</strong> <span class="text-text-muted">Głośne nagłówki, żarty i teksty reakcji, które potrzebują chaotycznego looku.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Eksperymenty projektowe:</strong> <span class="text-text-muted">Szybkie pomysły na liternictwo do plakatów, naklejek i banerów profilu.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">Chcesz czegoś spokojniejszego? Wypróbuj <a href="https://aestheticfonts.in/pl/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">tekst kursywą</a>, <a href="https://aestheticfonts.in/pl/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">czcionki bąbelkowe</a> lub <a href="https://aestheticfonts.in/pl/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fajne czcionki</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Czy losowe czcionki są czytelne i dostępne?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Losowy tekst jest trudniejszy do czytania niż jeden styl, a niektóre litery z innych alfabetów mogą wyglądać inaczej, niż zamierzałeś. Czytniki ekranu często czytają litery Unicode pojedynczo lub je pomijają, więc imię może nie zostać poprawnie odczytane.</p>
-      <p class="text-text-muted leading-[1.8]">Ważne informacje, takie jak dane kontaktowe, linki i instrukcje, zostaw w zwykłym tekście. Losowych czcionek używaj tylko w krótkich, zabawnych linijkach.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Czy można używać losowych czcionek w nazwach użytkownika?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">To zależy od aplikacji. Wyświetlane nazwy i bio często akceptują symbole, ale unikalne uchwyty, pola wyszukiwania i logowania zwykle dopuszczają tylko litery, cyfry i kilka znaków.</p>
-      <p class="text-text-muted leading-[1.8]">Stylizowane litery nie są wyszukiwane jak zwykłe, więc ludzie mogą nie znaleźć Cię po wpisaniu nazwy. Zostaw uchwyt prosty i stylizuj tylko wyświetlaną nazwę.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">Dlaczego niektóre losowe litery wyświetlają się jako kwadraciki?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Kwadracik, znak zapytania lub pusta przestrzeń pojawia się, gdy urządzenie lub aplikacja nie ma czcionki z danym znakiem. Litery w ramkach i kółkach oraz rzadkie litery script nie są dostępne na niektórych starszych telefonach i stronach, a litery w stylu emoji wyglądają inaczej w każdym systemie.</p>
-      <p class="text-text-muted leading-[1.8]">Jeśli litera wygląda źle, naciśnij Wymieszaj, by uzyskać inną kombinację, lub otwórz stronę w nowszej przeglądarce. Więcej o <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">kwadraciku, brakującym glifie lub tofu</a> znajdziesz w naszym poradniku.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Wskazówki dla lepszego losowego tekstu</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Krótko</h3><p class="text-text-muted text-sm leading-[1.7]">Imiona i pojedyncze linijki pozostają czytelne, długie akapity trudno śledzić.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Mieszaj, aż da się przeczytać</h3><p class="text-text-muted text-sm leading-[1.7]">Szukaj mixu, w którym słowo nadal jest rozpoznawalne, i skopiuj go.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Zachowaj wersję zwykłą</h3><p class="text-text-muted text-sm leading-[1.7]">Używaj zwykłego tekstu dla danych kontaktowych i linków, bo czytniki ekranu i narzędzia wyszukiwania słabo radzą sobie ze stylizowanymi literami.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="pl" heading={"FAQ generatora losowych czcionek"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

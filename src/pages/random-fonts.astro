@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (en). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../components/RandomFontsPage.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+const faq = [{"question": "Is this random font generator free?", "answer": "Yes. It is free, needs no sign-up and has no limit on how many times you shuffle or copy."}, {"question": "Can I paste random fonts on Instagram, TikTok and Discord?", "answer": "Yes, in most display names, bios, captions and chats. Unique handles, search boxes and login fields usually accept only plain letters and numbers."}, {"question": "Why does my text change when I press Shuffle mix?", "answer": "Each press uses a new random seed, so every letter gets a different alphabet from the pool. The same seed always gives the same result."}, {"question": "Why do some letters show as boxes?", "answer": "The device or app has no font for that character. Boxed, circled or rare script letters are missing on some older systems. Press Shuffle mix for another combination or try a newer browser."}, {"question": "Is random Unicode text accessible and searchable?", "answer": "Not very. Screen readers may read the letters one by one and search tools treat them as different characters, so use it for decoration only."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="en">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Copy and Paste Random Fonts</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">A random font gives every letter its own style: one letter in script, the next in a bubble, then bold, double-struck or a lookalike from another alphabet. Your name turns into something like яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Every style is built from <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> characters, so nothing needs installing. Paste the result into bios, nicknames, usernames, captions and chats.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Random Font Generator: Copy and Paste Random Text Styles</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">A random font generator turns plain text into a patchwork of fancy letters, where every character can come from a different Unicode alphabet. Type “random” and you might get яⓐ𝓃𝕕🅞ｍ, then press Shuffle mix to roll a new combination.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Unlike a normal font picker, a font randomizer does not change a typeface. It swaps the characters themselves, so the result stays plain text that you can copy and paste into bios, usernames, captions and chats.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Below are twelve random text styles, from wild chaos mixes to soft, bold, bubble and gothic blends, plus a short guide to how the randomizer works and where the result displays well.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Alphabet With a Random Mix</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">What Is a Random Font?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">A random font, also called a mixed or chaos font, switches the alphabet for each letter. Instead of one style for the whole word, you get a patchwork of script, bold, bubbles, small caps, fullwidth and more.</p>
-      <p class="text-text-muted leading-[1.8]">It is not a real font file. Each letter is a separate Unicode character, so it can be copied and pasted anywhere. For single-style text see <a href="https://aestheticfonts.in/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">cursive text</a>, <a href="https://aestheticfonts.in/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">bubble fonts</a> and <a href="https://aestheticfonts.in/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">What Is a Random Font Generator?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">A random font generator, also called a font randomizer or random text generator, picks a style for every letter or word you type instead of applying one style to everything. The outcome looks messy on purpose: script next to bubble letters, bold next to double-struck, with the odd lookalike from Cyrillic or Greek.</p>
+      <p class="text-text-muted leading-[1.8]">People use it for gaming names, funny nicknames, meme captions and bios that need to look different from ordinary fancy text. If you prefer one consistent look, try <a href="https://aestheticfonts.in/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">cursive text</a>, <a href="https://aestheticfonts.in/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">bubble fonts</a> or <a href="https://aestheticfonts.in/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">How to Use the Random Font Generator</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">The tool runs in your browser. It picks a different Unicode alphabet for each letter and updates all 12 styles as you type. The result stays the same while you type, so the text does not jump around.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Input your text:</strong> <span class="text-text-muted">Type a name, word, nickname or short phrase into the field.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Pick a mix style:</strong> <span class="text-text-muted">Try Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix and more.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Shuffle the mix:</strong> <span class="text-text-muted">Press Shuffle mix as many times as you like until every letter looks right.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copy and paste:</strong> <span class="text-text-muted">Tap Copy next to your favourite mix and paste it in your bio, game name or message.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">How the Font Randomizer Works</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Each style draws from a pool of Unicode alphabets and picks one for every letter. A seeded shuffle makes the choice repeatable, so the text does not change while you type and only changes when you press Shuffle mix. Neighbouring letters never share an alphabet, which keeps the mix varied.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">Nothing is installed or sent to a server. The conversion is plain character mapping that runs in your browser, so the output behaves like ordinary text. The pools are built from these groups:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Mathematical Alphanumeric Symbols:</strong> <span class="text-text-muted">Bold, italic, script, fraktur, double-struck, sans-serif and monospace letters, for example 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Enclosed Alphanumerics:</strong> <span class="text-text-muted">Circled and negative circled letters such as ⓐ and 🅐, plus squared and negative squared versions like 🄰 and 🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Small caps and fullwidth:</strong> <span class="text-text-muted">Letters such as ᴀ ʙ ᴄ and wide forms such as ａ ｂ ｃ that add rhythm to a mix.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Lookalike letters:</strong> <span class="text-text-muted">Cyrillic and Greek characters that resemble Latin ones, such as я, ∂, ѕ, т and α, which give the scrambled, cool look.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Random Font Styles Explained</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Each of the twelve styles uses its own pool, so you decide how wild the result gets.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix and Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Draw from every alphabet at once. Star Mix wraps the result in ✦ for a ready-made name tag.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix and Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Lean on Cyrillic and Greek lookalikes combined with bold, circled and monospace letters.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix and Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Gentle script, small caps and fullwidth letters decorated with ˚₊‧ or ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix and Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Heavy bold, negative squares and bubbles for text that stands out on small screens.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Fraktur, bold fraktur and script with ⛧ on both sides for a dark, old-style look.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix and Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Mix per word, alternate two alphabets, or add strike and underline marks to letters.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">How to Make Random Text in Four Steps</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">It takes a few seconds and works the same on phone and desktop.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Type or paste your text:</strong> <span class="text-text-muted">Add a name, a word or a short line. Spaces, numbers and punctuation stay as they are.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Compare the twelve results:</strong> <span class="text-text-muted">Every style updates live, so you can see which pool fits your idea.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Press Shuffle mix:</strong> <span class="text-text-muted">Roll again until each letter looks right. The same text can produce thousands of combinations.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Copy and paste:</strong> <span class="text-text-muted">Tap Copy next to your favourite and paste it anywhere that accepts Unicode text.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">Nothing is uploaded or saved. The conversion happens on your device, so it is fast and private.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Where Can You Use Random Fonts?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Random fonts fit anywhere a playful, unique or chaotic look helps you stand out. They work best for short text such as names and captions.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Gaming nicknames:</strong> <span class="text-text-muted">Make a tag that no one else has. See <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discord username ideas</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram and TikTok:</strong> <span class="text-text-muted">Display names and short bios. Browse <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">bio font ideas</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat and WhatsApp:</strong> <span class="text-text-muted">Names and status lines. Find <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchat username ideas</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Memes and captions:</strong> <span class="text-text-muted">Short, loud headlines and jokes that need a chaotic look.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Where to Use Random Fonts</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Random fonts work best for short lines where personality matters more than readability.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Gaming and Discord names:</strong> <span class="text-text-muted">Stand out in lobbies, clans and servers. See <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discord username ideas</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok and Snapchat:</strong> <span class="text-text-muted">Display names, bios and highlights. Browse <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">bio font ideas</a> and <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchat username ideas</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Memes and captions:</strong> <span class="text-text-muted">Loud headlines, jokes and reaction text that need a chaotic look.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Design experiments:</strong> <span class="text-text-muted">Quick lettering ideas for posters, stickers and profile banners.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">Want something calmer? Try <a href="https://aestheticfonts.in/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">cursive text</a>, <a href="https://aestheticfonts.in/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">bubble fonts</a> or <a href="https://aestheticfonts.in/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">cool fonts</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Are Random Fonts Readable and Accessible?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Random text is harder to read than a single style, and some letters from other alphabets can look different from the ones you meant. Screen readers often read Unicode letters one by one or skip them, so a name may not be announced properly.</p>
-      <p class="text-text-muted leading-[1.8]">Keep important information like contact details, links and instructions in plain text. Use random fonts for short, playful lines only.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Can You Use Random Fonts in Usernames?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">It depends on the app. Display names and bios often accept symbols, but unique handles, search boxes and login fields usually allow only plain letters, numbers and a few marks.</p>
-      <p class="text-text-muted leading-[1.8]">Styled letters are not searched like normal letters, so people may not find you by typing your name. Keep your searchable handle plain and style only the display name.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">Why Do Some Random Letters Show as Boxes?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">A box, question mark or blank space appears when the device or app has no font with that character. Boxed and circled letters, or rare script letters, are missing on some older phones and websites, and emoji-style letters can look different on each system.</p>
-      <p class="text-text-muted leading-[1.8]">If a letter breaks, press Shuffle mix to get a different combination or open the page in a newer browser. Read more about the <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">square box, missing-glyph or tofu character</a> in our guide.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips for Better Random Text</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Keep it short</h3><p class="text-text-muted text-sm leading-[1.7]">Names and single lines stay readable, long paragraphs become hard to follow.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Shuffle until it reads</h3><p class="text-text-muted text-sm leading-[1.7]">Look for a mix where the word is still recognisable, then copy it.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Keep a plain version</h3><p class="text-text-muted text-sm leading-[1.7]">Use normal text for contact details and links, because screen readers and search tools handle styled letters poorly.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="en" heading={"Random Font Generator FAQ"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

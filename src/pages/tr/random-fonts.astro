@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (tr). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Bu rastgele yazı tipi oluşturucu ücretsiz mi?", "answer": "Evet. Ücretsizdir, kayıt gerektirmez ve kaç kez karıştırıp kopyalayabileceğine sınır koymaz."}, {"question": "Rastgele yazı tiplerini Instagram, TikTok ve Discord'a yapıştırabilir miyim?", "answer": "Evet, çoğu görünen ad, biyografi, açıklama ve sohbette. Benzersiz kullanıcı adları, arama kutuları ve giriş alanları genelde yalnızca düz harf ve rakam kabul eder."}, {"question": "Karıştır'a basınca metnim neden değişiyor?", "answer": "Her basış yeni bir rastgele tohum kullanır, böylece her harf havuzdan farklı bir alfabe alır. Aynı tohum her zaman aynı sonucu verir."}, {"question": "Bazı harfler neden kutu olarak görünüyor?", "answer": "Cihazda veya uygulamada o karakter için yazı tipi yok. Kutulu, daireli veya nadir script harfler bazı eski sistemlerde bulunmaz. Başka bir kombinasyon için Karıştır'a bas veya daha yeni bir tarayıcı dene."}, {"question": "Rastgele Unicode metin erişilebilir ve aranabilir mi?", "answer": "Pek değil. Ekran okuyucular harfleri tek tek okuyabilir ve arama araçları bunları farklı karakterler olarak görür, bu yüzden yalnızca süs için kullan."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="tr">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Rastgele Yazı Tiplerini Kopyala ve Yapıştır</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Rastgele yazı tipi her harfe ayrı bir stil verir: bir harf script, sonraki baloncuk, sonra kalın, çift çizgili ya da başka bir alfabeden benzeyen bir harf. Adın яⓐ𝓃𝕕🅞ｍ gibi bir şeye dönüşür.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Her stil <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> karakterlerinden oluşur, yani hiçbir şey kurman gerekmez. Sonucu biyografilere, takma adlara, kullanıcı adlarına, açıklamalara ve sohbetlere yapıştır.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Rastgele Yazı Tipi Oluşturucu: Rastgele Metin Stillerini Kopyala ve Yapıştır</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Rastgele yazı tipi oluşturucu, düz metni süslü harflerden oluşan bir yamaya çevirir; her karakter farklı bir Unicode alfabesinden gelebilir. “random” yaz, belki яⓐ𝓃𝕕🅞ｍ çıkar; ardından yeni bir kombinasyon için Karıştır'a bas.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Normal bir yazı tipi seçicinin aksine, yazı tipi karıştırıcı yazı tipini değiştirmez. Karakterlerin kendisini değiştirir; sonuç biyografilere, kullanıcı adlarına, açıklamalara ve sohbetlere kopyalayıp yapıştırabileceğin düz metin olarak kalır.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Aşağıda vahşi kaos karışımlarından yumuşak, kalın, baloncuk ve gotik karışımlara kadar on iki rastgele metin stili, ayrıca karıştırıcının nasıl çalıştığına ve sonucun nerede iyi göründüğüne dair kısa bir rehber var.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">Rastgele Karışımlı Alfabe</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tipi Nedir?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Karışık ya da kaos yazı tipi de denen rastgele yazı tipi, her harfte alfabeyi değiştirir. Tüm kelime için tek stil yerine script, kalın, baloncuk, küçük büyük harf, tam genişlik ve daha fazlasından oluşan bir yama işi elde edersin.</p>
-      <p class="text-text-muted leading-[1.8]">Bu gerçek bir yazı tipi dosyası değildir. Her harf ayrı bir Unicode karakteridir, bu yüzden her yere kopyalanıp yapıştırılabilir. Tek stil için <a href="https://aestheticfonts.in/tr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">el yazısı metne</a>, <a href="https://aestheticfonts.in/tr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">baloncuk yazı tiplerine</a> ve <a href="https://aestheticfonts.in/tr/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">havalı yazı tiplerine</a> bak.</p>
+      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tipi Oluşturucu Nedir?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Yazı tipi karıştırıcı veya rastgele metin oluşturucu olarak da bilinen rastgele yazı tipi oluşturucu, her şeye tek stil uygulamak yerine yazdığın her harf ya da kelime için bir stil seçer. Sonuç bilerek dağınık görünür: baloncuk harflerin yanında script, çift çizgili harflerin yanında kalın harfler ve ara sıra Latin harfine benzeyen bir Kiril ya da Yunan harfi.</p>
+      <p class="text-text-muted leading-[1.8]">Oyun adları, komik takma adlar, mem açıklamaları ve sıradan süslü yazıdan farklı görünmesi gereken biyografiler için kullanılır. Tek ve tutarlı bir görünüm istersen <a href="https://aestheticfonts.in/tr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">el yazısı metni</a>, <a href="https://aestheticfonts.in/tr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">baloncuk yazı tiplerini</a> veya <a href="https://aestheticfonts.in/tr/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">havalı yazı tiplerini</a> dene.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tipi Oluşturucu Nasıl Kullanılır?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Araç tarayıcında çalışır. Her harf için farklı bir Unicode alfabesi seçer ve yazarken 12 stilin tamamını günceller. Sen yazarken sonuç sabit kalır, yani metin zıplamaz.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Metnini gir:</strong> <span class="text-text-muted">Alana bir isim, kelime, takma ad veya kısa bir cümle yaz.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Bir karışım stili seç:</strong> <span class="text-text-muted">Chaos, Lookalike, Soft, Bold, Bubble, Gothic, Word Mix ve daha fazlasını dene.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Karıştır:</strong> <span class="text-text-muted">Her harf hoşuna gidene kadar istediğin kadar Karıştır'a bas.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Kopyala ve yapıştır:</strong> <span class="text-text-muted">Favori karışımının yanındaki Kopyala'ya dokun ve biyografine, oyun adına veya mesajına yapıştır.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">Yazı Tipi Karıştırıcı Nasıl Çalışır?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Her stil bir Unicode alfabe havuzundan yararlanır ve her harf için birini seçer. Tohumlu bir karıştırma seçimi tekrarlanabilir yapar: sen yazarken metin değişmez, yalnızca Karıştır'a bastığında değişir. Komşu harfler asla aynı alfabeyi paylaşmaz, bu da karışımı çeşitli tutar.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">Hiçbir şey kurulmaz veya sunucuya gönderilmez. Dönüştürme tarayıcında çalışan basit bir karakter eşlemesidir, bu yüzden çıktı normal metin gibi davranır. Havuzlar şu gruplardan oluşur:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Matematiksel Alfanümerik Semboller:</strong> <span class="text-text-muted">Kalın, italik, script, fraktur, çift çizgili, tırnaksız ve eş aralıklı harfler, örneğin 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Çevrelenmiş Alfanümerikler:</strong> <span class="text-text-muted">ⓐ ve 🅐 gibi daireli ve siyah daireli harfler ile 🄰 ve 🅰 gibi kare versiyonlar.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Küçük büyük harf ve tam genişlik:</strong> <span class="text-text-muted">Karışıma ritim katan ᴀ ʙ ᴄ gibi harfler ve ａ ｂ ｃ gibi geniş biçimler.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Benzer görünen harfler:</strong> <span class="text-text-muted">я, ∂, ѕ, т ve α gibi Latin harflerine benzeyen Kiril ve Yunan karakterleri; karışık ve havalı bir görünüm verir.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tipi Stilleri Açıklaması</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">On iki stilin her biri kendi havuzunu kullanır, sonucun ne kadar çılgın olacağına sen karar verirsin.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix ve Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Tüm alfabelerden aynı anda yararlanır. Star Mix sonucu hazır bir isim etiketi olarak ✦ ile çevreler.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix ve Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Kiril ve Yunan benzerlerini kalın, daireli ve eş aralıklı harflerle birleştirir.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix ve Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">˚₊‧ veya ♡ ile süslenmiş yumuşak script, küçük büyük harf ve tam genişlik harfler.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix ve Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Küçük ekranlarda öne çıkan yoğun kalın, siyah kareler ve baloncuklar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Karanlık, eski usul bir görünüm için iki yanında ⛧ olan fraktur, kalın fraktur ve script.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix, Duo Mix ve Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">Kelime başına karışım, iki alfabeyi dönüşümlü kullanma veya harflere üstü çizili ve altı çizili işaretler ekleme.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dört Adımda Rastgele Metin Oluştur</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Birkaç saniye sürer, telefonda ve bilgisayarda aynı şekilde çalışır.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Metnini yaz veya yapıştır:</strong> <span class="text-text-muted">Bir isim, kelime veya kısa bir satır ekle. Boşluklar, rakamlar ve noktalama işaretleri olduğu gibi kalır.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">On iki sonucu karşılaştır:</strong> <span class="text-text-muted">Her stil canlı güncellenir, böylece hangi havuzun fikrine uyduğunu görürsün.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Karıştır'a bas:</strong> <span class="text-text-muted">Her harf güzel görünene kadar yeniden at. Aynı metin binlerce kombinasyon üretebilir.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Kopyala ve yapıştır:</strong> <span class="text-text-muted">Favorinin yanındaki Kopyala'ya dokun ve Unicode metin kabul eden her yere yapıştır.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">Hiçbir şey yüklenmez veya kaydedilmez. Dönüştürme cihazında yapılır, bu yüzden hızlı ve gizlidir.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tiplerini Nerede Kullanabilirsin?</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">Rastgele yazı tipleri; eğlenceli, benzersiz veya kaotik bir görünümün öne çıkmana yardımcı olduğu her yere uyar. İsim ve açıklama gibi kısa metinlerde en iyi sonucu verir.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Oyun takma adları:</strong> <span class="text-text-muted">Kimsenin sahip olmadığı bir etiket yap. <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discord kullanıcı adı fikirlerine</a> bak.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Instagram ve TikTok:</strong> <span class="text-text-muted">Görünen adlar ve kısa biyografiler. <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">Biyografi yazı tipi fikirlerine</a> göz at.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Snapchat ve WhatsApp:</strong> <span class="text-text-muted">İsimler ve durum satırları. <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchat kullanıcı adı fikirlerini</a> bul.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">Memler ve açıklamalar:</strong> <span class="text-text-muted">Kaotik bir görünüm isteyen kısa, gürültülü başlıklar ve şakalar.</span></li>
+      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tipleri Nerede Kullanılır?</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Rastgele yazı tipleri, kişiliğin okunabilirlikten daha önemli olduğu kısa satırlarda en iyi sonucu verir.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Oyun ve Discord adları:</strong> <span class="text-text-muted">Lobilerde, klanlarda ve sunucularda öne çık. <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discord kullanıcı adı fikirlerine</a> bak.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram, TikTok ve Snapchat:</strong> <span class="text-text-muted">Görünen adlar, biyografiler ve öne çıkanlar. <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">Biyografi yazı tipi fikirlerine</a> ve <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchat kullanıcı adı fikirlerine</a> göz at.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Memler ve açıklamalar:</strong> <span class="text-text-muted">Kaotik bir görünüm isteyen gürültülü başlıklar, şakalar ve tepki metinleri.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Tasarım denemeleri:</strong> <span class="text-text-muted">Posterler, çıkartmalar ve profil bannerları için hızlı harf çizimi fikirleri.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">Daha sakin bir şey mi istiyorsun? <a href="https://aestheticfonts.in/tr/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">El yazısı metni</a>, <a href="https://aestheticfonts.in/tr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">baloncuk yazı tiplerini</a> veya <a href="https://aestheticfonts.in/tr/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">havalı yazı tiplerini</a> dene.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Rastgele Yazı Tipleri Okunabilir ve Erişilebilir mi?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Rastgele metin tek stile göre daha zor okunur ve başka alfabelerdeki bazı harfler istediğinden farklı görünebilir. Ekran okuyucular Unicode harfleri çoğunlukla tek tek okur veya atlar, bu yüzden bir isim doğru okunmayabilir.</p>
-      <p class="text-text-muted leading-[1.8]">İletişim bilgileri, bağlantılar ve talimatlar gibi önemli bilgileri normal metin olarak bırak. Rastgele yazı tiplerini yalnızca kısa, eğlenceli satırlarda kullan.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">Kullanıcı Adlarında Rastgele Yazı Tipi Kullanılabilir mi?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Uygulamaya bağlı. Görünen adlar ve biyografiler genelde sembolleri kabul eder; benzersiz kullanıcı adları, arama kutuları ve giriş alanları ise çoğunlukla yalnızca harf, rakam ve birkaç işarete izin verir.</p>
-      <p class="text-text-muted leading-[1.8]">Stilli harfler normal harfler gibi aranmaz, bu yüzden insanlar adını yazarak seni bulamayabilir. Aranabilir kullanıcı adını sade tut, yalnızca görünen adı stillendir.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">Bazı Rastgele Harfler Neden Kutu Olarak Görünüyor?</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">Cihazda veya uygulamada o karakteri içeren bir yazı tipi yoksa kutu, soru işareti veya boşluk görünür. Kutulu ve daireli harfler ile nadir script harfler bazı eski telefonlarda ve sitelerde bulunmaz, emoji tarzı harfler de her sistemde farklı görünür.</p>
-      <p class="text-text-muted leading-[1.8]">Bir harf bozuk görünürse başka bir kombinasyon için Karıştır'a bas veya sayfayı daha yeni bir tarayıcıda aç. <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Kare kutu, eksik glif veya tofu</a> hakkında rehberimizden daha fazlasını öğrenebilirsin.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Daha İyi Rastgele Metin İçin İpuçları</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kısa tut</h3><p class="text-text-muted text-sm leading-[1.7]">İsimler ve tek satırlar okunabilir kalır, uzun paragraflar takip edilmesi zor hale gelir.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Okunana kadar karıştır</h3><p class="text-text-muted text-sm leading-[1.7]">Kelimenin hâlâ tanınabildiği bir karışım bul, sonra kopyala.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Düz bir sürüm sakla</h3><p class="text-text-muted text-sm leading-[1.7]">İletişim bilgileri ve bağlantılar için normal metin kullan, çünkü ekran okuyucular ve arama araçları stilli harflerle başa çıkmakta zorlanır.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="tr" heading={"Rastgele Yazı Tipi Oluşturucu SSS"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

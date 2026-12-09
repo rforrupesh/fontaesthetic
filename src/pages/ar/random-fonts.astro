@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (ar). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "هل مولّد الخطوط العشوائية هذا مجاني؟", "answer": "نعم. هو مجاني ولا يتطلب تسجيلًا ولا يضع حدًا لعدد مرات الخلط أو النسخ."}, {"question": "هل يمكنني لصق الخطوط العشوائية على إنستغرام وتيك توك وديسكورد؟", "answer": "نعم، في معظم الأسماء المعروضة والنبذات والتعليقات والمحادثات. أما المعرّفات الفريدة وحقول البحث والدخول فتقبل غالبًا الحروف والأرقام العادية فقط."}, {"question": "لماذا يتغير نصي عندما أضغط خلط جديد؟", "answer": "كل ضغطة تستخدم بذرة عشوائية جديدة، فيحصل كل حرف على أبجدية مختلفة من المجموعة. وتعطي البذرة نفسها النتيجة نفسها دائمًا."}, {"question": "لماذا تظهر بعض الحروف كمربعات؟", "answer": "لا يملك الجهاز أو التطبيق خطًا لذلك الحرف. الحروف المؤطرة أو المدوّرة أو السكريبت النادرة غير موجودة في بعض الأنظمة القديمة. اضغط خلط جديد للحصول على تركيبة أخرى أو جرّب متصفحًا أحدث."}, {"question": "هل نص يونيكود العشوائي سهل الوصول وقابل للبحث؟", "answer": "ليس كثيرًا. قد تقرأ قارئات الشاشة الحروف واحدًا واحدًا وتعتبرها أدوات البحث رموزًا مختلفة، لذا استخدمه للزينة فقط."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="ar">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">انسخ والصق خطوطًا عشوائية</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">يمنح الخط العشوائي كل حرف نمطه الخاص: حرف بالسكريبت، والتالي بفقاعة، ثم عريض أو مزدوج الخط أو حرف شبيه من أبجدية أخرى. يتحول اسمك إلى شيء مثل яⓐ𝓃𝕕🅞ｍ.</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">كل نمط مبني من رموز <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">يونيكود</a>، فلا حاجة لتثبيت أي شيء. الصق النتيجة في النبذات والألقاب وأسماء المستخدمين والتعليقات والمحادثات.</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">مولّد الخطوط العشوائية: انسخ والصق أنماط نص عشوائية</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">يحوّل مولّد الخطوط العشوائية النص العادي إلى خليط من الحروف المزخرفة، حيث يمكن أن يأتي كل حرف من أبجدية يونيكود مختلفة. اكتب “random” وقد تحصل على яⓐ𝓃𝕕🅞ｍ، ثم اضغط خلط جديد للحصول على تركيبة جديدة.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">على عكس منتقي الخطوط العادي، لا يغيّر مُعشوِئ الخطوط نوع الخط. بل يبدّل الحروف نفسها، فتبقى النتيجة نصًا عاديًا يمكنك نسخه ولصقه في النبذات وأسماء المستخدمين والتعليقات والمحادثات.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">ستجد أدناه اثني عشر نمطًا نصيًا عشوائيًا، من خلطات الفوضى الجامحة إلى المزيج الناعم والعريض والفقاعي والقوطي، مع دليل قصير لكيفية عمل المُعشوِئ وأماكن ظهور النتيجة بشكل جيد.</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">أبجدية بخلطة عشوائية</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">ما هو الخط العشوائي؟</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">الخط العشوائي، ويسمى أيضًا الخط العشوائي أو الفوضوي، يغيّر الأبجدية عند كل حرف. فبدلًا من نمط واحد للكلمة كلها، تحصل على خليط من السكريبت والعريض والفقاعات والأحرف الكبيرة الصغيرة والعرض الكامل وغيرها.</p>
-      <p class="text-text-muted leading-[1.8]">هو ليس ملف خط حقيقي. كل حرف هو رمز يونيكود مستقل، ولذلك يمكن نسخه ولصقه في أي مكان. لنمط واحد فقط انظر <a href="https://aestheticfonts.in/ar/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">النص المتصل</a> و<a href="https://aestheticfonts.in/ar/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط الفقاعات</a> و<a href="https://aestheticfonts.in/ar/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">الخطوط الرائعة</a>.</p>
+      <h2 class="text-2xl font-bold mb-3">ما هو مولّد الخطوط العشوائية؟</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">مولّد الخطوط العشوائية، ويسمى أيضًا مُعشوِئ الخطوط أو مولّد النص العشوائي، يختار نمطًا لكل حرف أو كلمة تكتبها بدلًا من تطبيق نمط واحد على الجميع. تبدو النتيجة مبعثرة عن قصد: سكريبت بجانب حروف فقاعية، وعريض بجانب مزدوج الخط، مع حرف سيريلي أو يوناني يشبه الحرف اللاتيني بين حين وآخر.</p>
+      <p class="text-text-muted leading-[1.8]">يُستخدم لأسماء الألعاب والألقاب الطريفة وتعليقات الميمز والنبذات التي تريد أن تبدو مختلفة عن النص المزخرف المعتاد. وإذا فضّلت مظهرًا موحدًا فجرّب <a href="https://aestheticfonts.in/ar/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">النص المتصل</a> أو <a href="https://aestheticfonts.in/ar/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط الفقاعات</a> أو <a href="https://aestheticfonts.in/ar/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">الخطوط الرائعة</a>.</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">كيفية استخدام مولّد الخطوط العشوائية</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">تعمل الأداة داخل متصفحك. تختار أبجدية يونيكود مختلفة لكل حرف وتحدّث الأنماط الـ12 كلها أثناء الكتابة. تبقى النتيجة ثابتة أثناء الكتابة، فلا يقفز النص.</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">أدخل نصك:</strong> <span class="text-text-muted">اكتب اسمًا أو كلمة أو لقبًا أو عبارة قصيرة في الحقل.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">اختر نمط الخلطة:</strong> <span class="text-text-muted">جرّب Chaos وLookalike وSoft وBold وBubble وGothic وWord Mix وغيرها.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">اخلط من جديد:</strong> <span class="text-text-muted">اضغط خلط جديد كم مرة تشاء حتى يعجبك كل حرف.</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">انسخ والصق:</strong> <span class="text-text-muted">اضغط نسخ بجانب خلطتك المفضلة والصقها في نبذتك أو اسم لعبتك أو رسالتك.</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">كيف يعمل مُعشوِئ الخطوط</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">يسحب كل نمط من مجموعة أبجديات يونيكود ويختار واحدة لكل حرف. ويجعل الخلط بالبذرة الاختيار قابلًا للتكرار: لا يتغير النص أثناء الكتابة، بل عند الضغط على خلط جديد فقط. ولا يتشارك حرفان متجاوران الأبجدية نفسها، مما يُبقي الخلطة متنوعة.</p>
+      <p class="text-text-muted leading-[1.8] mb-5">لا يتم تثبيت شيء أو إرسال أي شيء إلى خادم. التحويل مجرد مطابقة للحروف يعمل في متصفحك، لذلك يتصرف الناتج كنص عادي. وتتكوّن المجموعات من هذه الفئات:</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">الرموز الرياضية الأبجدية الرقمية:</strong> <span class="text-text-muted">حروف عريضة ومائلة وسكريبت وفراكتور ومزدوجة الخط وبدون زوائد وأحادية المسافة، مثل 𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">الأبجدية الرقمية المحاطة:</strong> <span class="text-text-muted">حروف داخل دوائر ودوائر سوداء مثل ⓐ و🅐، إضافة إلى النسخ المربعة مثل 🄰 و🅰.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">الأحرف الكبيرة الصغيرة والعرض الكامل:</strong> <span class="text-text-muted">حروف مثل ᴀ ʙ ᴄ وأشكال عريضة مثل ａ ｂ ｃ تضيف إيقاعًا للخلطة.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">الحروف المتشابهة:</strong> <span class="text-text-muted">حروف سيريلية ويونانية تشبه اللاتينية مثل я و∂ و ѕ و т و α، وتمنح مظهرًا مبعثرًا ورائعًا.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">شرح أنماط الخطوط العشوائية</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">يستخدم كل نمط من الأنماط الاثني عشر مجموعته الخاصة، فأنت من يقرر مدى جموح النتيجة.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix وStar Mix</h3><p class="text-text-muted text-sm leading-[1.7]">يسحبان من كل الأبجديات معًا. ويحيط Star Mix النتيجة بالرمز ✦ كبطاقة اسم جاهزة.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix وCool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">يعتمدان على الحروف السيريلية واليونانية المتشابهة مع حروف عريضة ومحاطة بدوائر وأحادية المسافة.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix وHeart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">سكريبت ناعم وأحرف كبيرة صغيرة وعرض كامل مزيّنة بـ˚₊‧ أو ♡.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix وBubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">عريض قوي ومربعات سوداء وفقاعات لنص يبرز على الشاشات الصغيرة.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">فراكتور وفراكتور عريض وسكريبت مع ⛧ على الجانبين لمظهر داكن قديم.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix وDuo Mix وMarked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">خلط لكل كلمة، أو تبديل بين أبجديتين، أو إضافة علامات شطب وتسطير للحروف.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">كيف تصنع نصًا عشوائيًا في أربع خطوات</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">يستغرق ثوانٍ قليلة ويعمل بالطريقة نفسها على الهاتف والحاسوب.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">اكتب نصك أو الصقه:</strong> <span class="text-text-muted">أضف اسمًا أو كلمة أو سطرًا قصيرًا. تبقى المسافات والأرقام وعلامات الترقيم كما هي.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">قارن النتائج الاثنتي عشرة:</strong> <span class="text-text-muted">يتحدث كل نمط مباشرة، فترى أي مجموعة تناسب فكرتك.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">اضغط خلط جديد:</strong> <span class="text-text-muted">أعد الرمي حتى يعجبك كل حرف. يمكن للنص نفسه أن يعطي آلاف التركيبات.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">انسخ والصق:</strong> <span class="text-text-muted">اضغط نسخ بجانب نمطك المفضل والصقه في أي مكان يقبل نص يونيكود.</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">لا يتم رفع أو حفظ أي شيء. يحدث التحويل على جهازك، لذا فهو سريع وخاص.</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">أين يمكن استخدام الخطوط العشوائية؟</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">تناسب الخطوط العشوائية أي مكان يساعدك فيه مظهر مرح أو فريد أو فوضوي على التميّز. وتعمل بشكل أفضل مع النصوص القصيرة كالأسماء والتعليقات.</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ألقاب الألعاب:</strong> <span class="text-text-muted">اصنع وسمًا لا يملكه أحد غيرك. اطّلع على <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">أفكار أسماء مستخدمي ديسكورد</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">إنستغرام وتيك توك:</strong> <span class="text-text-muted">الأسماء المعروضة والنبذات القصيرة. تصفّح <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">أفكار خطوط النبذة</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">سناب شات وواتساب:</strong> <span class="text-text-muted">الأسماء وأسطر الحالة. اعثر على <a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">أفكار أسماء مستخدمي سناب شات</a>.</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">الميمز والتعليقات:</strong> <span class="text-text-muted">عناوين قصيرة صاخبة ونكات تحتاج مظهرًا فوضويًا.</span></li>
+      <h2 class="text-2xl font-bold mb-3">أين تُستخدم الخطوط العشوائية</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">تناسب الخطوط العشوائية الأسطر القصيرة التي تهم فيها الشخصية أكثر من سهولة القراءة.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">أسماء الألعاب وديسكورد:</strong> <span class="text-text-muted">تميّز في الردهات والعشائر والخوادم. اطّلع على <a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">أفكار أسماء مستخدمي ديسكورد</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">إنستغرام وتيك توك وسناب شات:</strong> <span class="text-text-muted">الأسماء المعروضة والنبذات والقصص المميزة. تصفّح <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">أفكار خطوط النبذة</a> و<a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">أفكار أسماء مستخدمي سناب شات</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">الميمز والتعليقات:</strong> <span class="text-text-muted">عناوين صاخبة ونكات ونصوص ردود فعل تحتاج مظهرًا فوضويًا.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">تجارب التصميم:</strong> <span class="text-text-muted">أفكار سريعة للكتابة الفنية للملصقات والستيكرات وأغلفة الملفات الشخصية.</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">تريد شيئًا أهدأ؟ جرّب <a href="https://aestheticfonts.in/ar/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">النص المتصل</a> أو <a href="https://aestheticfonts.in/ar/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط الفقاعات</a> أو <a href="https://aestheticfonts.in/ar/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">الخطوط الرائعة</a>.</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">هل الخطوط العشوائية مقروءة وسهلة الوصول؟</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">النص العشوائي أصعب في القراءة من النمط الواحد، وقد تبدو بعض الحروف من أبجديات أخرى مختلفة عمّا قصدته. غالبًا ما تقرأ برامج قراءة الشاشة حروف يونيكود واحدًا واحدًا أو تتجاوزها، فقد لا يُنطق الاسم بشكل صحيح.</p>
-      <p class="text-text-muted leading-[1.8]">أبقِ المعلومات المهمة، مثل بيانات التواصل والروابط والتعليمات، بنص عادي. واستخدم الخطوط العشوائية للأسطر القصيرة المرحة فقط.</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">هل يمكن استخدام الخطوط العشوائية في أسماء المستخدمين؟</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">يعتمد ذلك على التطبيق. غالبًا تقبل الأسماء المعروضة والنبذات الرموز، بينما تسمح المعرّفات الفريدة وحقول البحث والدخول عادةً بالحروف والأرقام وبعض العلامات فقط.</p>
-      <p class="text-text-muted leading-[1.8]">كما أن الحروف المنسّقة لا يُبحث عنها كالحروف العادية، فقد لا يجدك الناس عند كتابة اسمك. اجعل المعرّف بسيطًا ونسّق الاسم المعروض فقط.</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">لماذا تظهر بعض الحروف العشوائية كمربعات؟</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">يظهر مربع أو علامة استفهام أو فراغ عندما لا يملك الجهاز أو التطبيق خطًا يحتوي ذلك الحرف. الحروف المؤطرة والمدوّرة وبعض حروف السكريبت النادرة غير موجودة في بعض الهواتف والمواقع القديمة، كما تختلف الحروف بشكل الإيموجي من نظام لآخر.</p>
-      <p class="text-text-muted leading-[1.8]">إذا بدا حرف ما معطّلًا، اضغط خلط جديد للحصول على تركيبة أخرى أو افتح الصفحة في متصفح أحدث. اعرف المزيد عن <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">المربع أو الرمز المفقود أو توفو</a> في دليلنا.</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">نصائح لنص عشوائي أفضل</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">اجعله قصيرًا</h3><p class="text-text-muted text-sm leading-[1.7]">تبقى الأسماء والأسطر المفردة مقروءة، أما الفقرات الطويلة فيصعب تتبعها.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">اخلط حتى يصبح مقروءًا</h3><p class="text-text-muted text-sm leading-[1.7]">ابحث عن خلطة تبقى فيها الكلمة قابلة للتعرف ثم انسخها.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">احتفظ بنسخة عادية</h3><p class="text-text-muted text-sm leading-[1.7]">استخدم نصًا عاديًا لبيانات التواصل والروابط، لأن قارئات الشاشة وأدوات البحث لا تتعامل جيدًا مع الحروف المنسّقة.</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="ar" heading={"الأسئلة الشائعة حول مولّد الخطوط العشوائية"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>

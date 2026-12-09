@@ -1,18 +1,27 @@
 ---
 // Article for the Random Fonts page (ja). Written by hand; the tool above it comes from RandomFontsPage.
 import RandomFontsPage from '../../components/RandomFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "このランダムフォントジェネレーターは無料ですか？", "answer": "はい。無料で、登録不要、シャッフルやコピーの回数にも制限はありません。"}, {"question": "Instagram、TikTok、Discordにランダムフォントを貼り付けられますか？", "answer": "はい。ほとんどの表示名、プロフィール、キャプション、チャットで使えます。固有のハンドル名、検索欄、ログイン欄は通常、ふつうの英数字しか受け付けません。"}, {"question": "シャッフルを押すとなぜテキストが変わるのですか？", "answer": "押すたびに新しいランダムシードが使われ、各文字がプールから別の文字体系を受け取ります。同じシードなら必ず同じ結果になります。"}, {"question": "なぜ一部の文字が四角で表示されるのですか？", "answer": "端末やアプリにその文字のフォントがないためです。枠付き、丸付き、珍しいスクリプト文字は古いシステムで表示されないことがあります。シャッフルで別の組み合わせにするか、新しいブラウザをお試しください。"}, {"question": "ランダムなUnicodeテキストはアクセシブルで検索できますか？", "answer": "あまりできません。スクリーンリーダーは文字を1つずつ読み上げることがあり、検索ツールは別の文字として扱うため、装飾にのみ使ってください。"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
 ---
 
 <RandomFontsPage lang="ja">
   <article class="wrap max-w-[900px] mx-auto py-10 text-text">
     <!-- Intro -->
     <header class="text-center mb-12">
-      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">ランダムフォントをコピー＆ペースト</h2>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">ランダムフォントは1文字ごとに別のスタイルを与えます。ある文字はスクリプト、次はバブル、その次は太字、二重線、または別の文字体系の似た文字。名前が яⓐ𝓃𝕕🅞ｍ のように変わります。</p>
-      <p class="text-text-muted text-[1.05rem] leading-[1.8]">どのスタイルも<a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>文字でできているので、インストールは不要です。結果をプロフィール、ニックネーム、ユーザー名、キャプション、チャットに貼り付けましょう。</p>
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">ランダムフォントジェネレーター：コピペできるランダム文字スタイル</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">ランダムフォントジェネレーターは、ふつうのテキストを飾り文字のパッチワークに変えます。1文字ごとに別のUnicode文字体系から選ばれることもあります。「random」と入力すると яⓐ𝓃𝕕🅞ｍ のようになり、シャッフルを押すと新しい組み合わせになります。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">ふつうのフォント選択とは違い、フォントランダマイザーは書体を変えません。文字そのものを置き換えるので、結果はプレーンテキストのまま。プロフィール、ユーザー名、キャプション、チャットにコピー＆ペーストできます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">以下に、激しいカオスミックスから、やわらかい、太い、バブル、ゴシックの組み合わせまで12種類のランダム文字スタイルを用意しました。ランダマイザーの仕組みと、結果がきれいに表示される場所の簡単なガイドもあります。</p>
     </header>
 
-    <!-- Decorations to copy -->
+    <!-- Examples to copy -->
     <section class="mb-12 grid gap-4">
       <div class="card px-5 py-4">
         <h3 class="text-base font-semibold mb-2">ランダムミックスのアルファベット</h3>
@@ -27,56 +36,73 @@ import RandomFontsPage from '../../components/RandomFontsPage.astro';
 
     <!-- What is -->
     <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
-      <h2 class="text-2xl font-bold mb-3">ランダムフォントとは？</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">ランダムフォントは、ランダムフォントやカオスフォントとも呼ばれ、1文字ごとに文字体系を切り替えます。単語全体を1つのスタイルにする代わりに、スクリプト、太字、バブル、スモールキャップス、全角などのパッチワークになります。</p>
-      <p class="text-text-muted leading-[1.8]">本物のフォントファイルではありません。1文字ずつが別々のUnicode文字なので、どこにでもコピー＆ペーストできます。1つのスタイルだけなら<a href="https://aestheticfonts.in/ja/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">筆記体テキスト</a>、<a href="https://aestheticfonts.in/ja/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">バブルフォント</a>、<a href="https://aestheticfonts.in/ja/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">クールなフォント</a>をご覧ください。</p>
+      <h2 class="text-2xl font-bold mb-3">ランダムフォントジェネレーターとは？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ランダムフォントジェネレーター（フォントランダマイザーやランダムテキストジェネレーターとも呼ばれます）は、すべてに1つのスタイルを当てはめるのではなく、入力した1文字または1単語ごとにスタイルを選びます。結果はわざと雑然としています。スクリプトの隣にバブル文字、太字の隣に二重線、ときどきラテン文字に似たキリル文字やギリシャ文字も混ざります。</p>
+      <p class="text-text-muted leading-[1.8]">ゲーム名、おもしろいニックネーム、ミームのキャプション、ふつうの飾り文字とは違って見せたいプロフィールに使われます。統一感のある見た目が好きなら、<a href="https://aestheticfonts.in/ja/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">筆記体テキスト</a>、<a href="https://aestheticfonts.in/ja/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">バブルフォント</a>、<a href="https://aestheticfonts.in/ja/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">クールなフォント</a>もお試しください。</p>
     </section>
 
-    <!-- How to use -->
+    <!-- How it works -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">ランダムフォントジェネレーターの使い方</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">このツールはブラウザ上で動作します。1文字ごとに違うUnicode文字体系を選び、入力しながら12種類すべてのスタイルを更新します。入力中は結果が変わらないので、文字が勝手に動くことはありません。</p>
-      <ol class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">テキストを入力:</strong> <span class="text-text-muted">名前、単語、ニックネーム、短いフレーズを入力欄に入力します。</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">ミックススタイルを選ぶ:</strong> <span class="text-text-muted">Chaos、Lookalike、Soft、Bold、Bubble、Gothic、Word Mixなどを試せます。</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">シャッフル:</strong> <span class="text-text-muted">すべての文字が気に入るまで、何度でもシャッフルを押せます。</span></span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">コピー＆ペースト:</strong> <span class="text-text-muted">お気に入りのミックスの横のコピーをタップして、プロフィール、ゲーム名、メッセージに貼り付けます。</span></span></li>
+      <h2 class="text-2xl font-bold mb-3">フォントランダマイザーの仕組み</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">各スタイルはUnicode文字体系のプールから、1文字ごとに1つを選びます。シード付きシャッフルなので結果は再現可能で、入力中は文字が変わらず、シャッフルを押したときだけ変わります。隣り合う文字が同じ文字体系になることはないため、ミックスに変化が出ます。</p>
+      <p class="text-text-muted leading-[1.8] mb-5">何もインストールされず、サーバーにも送信されません。変換はブラウザ上で動く単純な文字の置き換えなので、出力はふつうのテキストとして扱えます。プールは次のグループで構成されています。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">数学用英数字記号:</strong> <span class="text-text-muted">太字、斜体、スクリプト、フラクトゥール、二重線、サンセリフ、等幅の文字。例：𝐚 𝑎 𝒶 𝔞 𝕒 𝗮 𝚊。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">囲み英数字:</strong> <span class="text-text-muted">ⓐ や 🅐 のような丸囲み・黒丸囲みの文字と、🄰 や 🅰 のような四角囲みの文字。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">スモールキャップスと全角:</strong> <span class="text-text-muted">ᴀ ʙ ᴄ のような文字や ａ ｂ ｃ のような幅広の形で、ミックスにリズムを加えます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">似ている文字:</strong> <span class="text-text-muted">я、∂、ѕ、т、α のようにラテン文字に似たキリル文字やギリシャ文字で、ごちゃ混ぜのかっこいい見た目になります。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ランダムフォントのスタイル解説</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">12のスタイルはそれぞれ専用のプールを使うので、どれだけ派手にするかを選べます。</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chaos Mix と Star Mix</h3><p class="text-text-muted text-sm leading-[1.7]">すべての文字体系から一度に選びます。Star Mix は結果を ✦ で囲み、すぐ使えるネームタグにします。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Lookalike Mix と Cool Mix</h3><p class="text-text-muted text-sm leading-[1.7]">キリル文字やギリシャ文字の似た文字を、太字、丸囲み、等幅の文字と組み合わせます。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Soft Mix と Heart Mix</h3><p class="text-text-muted text-sm leading-[1.7]">˚₊‧ や ♡ で飾った、やわらかいスクリプト、スモールキャップス、全角の文字。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold Mix と Bubble Mix</h3><p class="text-text-muted text-sm leading-[1.7]">小さな画面でも目立つ、太字、黒い四角、バブル文字。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Gothic Mix</h3><p class="text-text-muted text-sm leading-[1.7]">フラクトゥール、太いフラクトゥール、スクリプトを ⛧ で挟んだ、暗く古風な見た目。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Word Mix、Duo Mix、Marked Mix</h3><p class="text-text-muted text-sm leading-[1.7]">単語ごとのミックス、2つの文字体系の交互使用、または文字への取り消し線・下線の追加。</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">4ステップでランダムテキストを作る</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">数秒で完了し、スマートフォンでもパソコンでも同じように使えます。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">テキストを入力または貼り付け:</strong> <span class="text-text-muted">名前、単語、短い一行を入力します。スペース、数字、句読点はそのままです。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">12の結果を比べる:</strong> <span class="text-text-muted">すべてのスタイルがリアルタイムで更新されるので、どのプールがイメージに合うか確認できます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">シャッフルを押す:</strong> <span class="text-text-muted">すべての文字が気に入るまで何度でも振り直せます。同じテキストでも何千通りもの組み合わせが生まれます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">コピー＆ペースト:</strong> <span class="text-text-muted">お気に入りの横のコピーをタップして、Unicodeテキストが使える場所に貼り付けます。</span></span></li>
       </ol>
-      <p class="text-text-muted leading-[1.8]">何もアップロードも保存もされません。変換はお使いの端末で行われるので、速くて安心です。</p>
     </section>
 
     <!-- Where to use -->
     <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">ランダムフォントはどこで使える？</h2>
-      <p class="text-text-muted leading-[1.8] mb-5">遊び心があり、個性的で、カオスな見た目で目立ちたい場所ならどこでも使えます。名前やキャプションのような短いテキストに向いています。</p>
-      <ul class="list-none p-0 m-0 flex flex-col gap-3 mb-5">
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ゲームのニックネーム:</strong> <span class="text-text-muted">誰も持っていないタグを作れます。<a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discordユーザー名のアイデア</a>もどうぞ。</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">InstagramとTikTok:</strong> <span class="text-text-muted">表示名と短いプロフィール。<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">プロフィール用フォントのアイデア</a>もチェック。</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">SnapchatとWhatsApp:</strong> <span class="text-text-muted">名前とステータス。<a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchatユーザー名のアイデア</a>もご覧ください。</span></li>
-        <li class="card px-5 py-3.5 text-sm leading-[1.7]"><strong class="font-semibold">ミームとキャプション:</strong> <span class="text-text-muted">カオスな見た目が合う、短くて派手な見出しやジョーク。</span></li>
+      <h2 class="text-2xl font-bold mb-3">ランダムフォントの使いどころ</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">読みやすさより個性が大事な、短い行に向いています。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ゲームとDiscordの名前:</strong> <span class="text-text-muted">ロビー、クラン、サーバーで目立てます。<a href="https://aestheticfonts.in/blog/discord-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Discordユーザー名のアイデア</a>もどうぞ。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Instagram、TikTok、Snapchat:</strong> <span class="text-text-muted">表示名、プロフィール、ハイライト。<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">プロフィール用フォントのアイデア</a>や<a href="https://aestheticfonts.in/blog/snapchat-username-ideas/" class="text-primary underline underline-offset-2 hover:no-underline">Snapchatユーザー名のアイデア</a>もご覧ください。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ミームとキャプション:</strong> <span class="text-text-muted">カオスな見た目が合う、派手な見出し、ジョーク、リアクション用テキスト。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">デザインの実験:</strong> <span class="text-text-muted">ポスター、ステッカー、プロフィールバナー向けの手早いレタリングのアイデア。</span></span></li>
       </ul>
-      <p class="text-text-muted leading-[1.8]">もっと落ち着いたものがお好みですか？<a href="https://aestheticfonts.in/ja/cursive/" class="text-primary underline underline-offset-2 hover:no-underline">筆記体テキスト</a>、<a href="https://aestheticfonts.in/ja/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">バブルフォント</a>、<a href="https://aestheticfonts.in/ja/cool-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">クールなフォント</a>もお試しください。</p>
     </section>
 
-    <!-- Readability -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">ランダムフォントは読みやすく、アクセシブル？</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">ランダムテキストは1つのスタイルより読みにくく、別の文字体系の文字は意図した文字と違って見えることがあります。スクリーンリーダーはUnicode文字を1文字ずつ読んだり飛ばしたりすることが多く、名前が正しく読み上げられない場合があります。</p>
-      <p class="text-text-muted leading-[1.8]">連絡先、リンク、案内などの大切な情報は通常のテキストのままにしてください。ランダムフォントは短い遊び心のある行だけに使いましょう。</p>
-    </section>
-
-    <!-- Usernames -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-3">ユーザー名にランダムフォントは使える？</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">アプリによります。表示名やプロフィールは記号を受け付けることが多い一方、固有のハンドル名、検索欄、ログイン欄は英数字といくつかの記号しか使えないことがよくあります。</p>
-      <p class="text-text-muted leading-[1.8]">装飾した文字は通常の文字のように検索されないため、名前を入力しても見つけてもらえないことがあります。検索用のハンドル名はシンプルにして、表示名だけを装飾しましょう。</p>
-    </section>
-
-    <!-- Boxes -->
-    <section>
-      <h2 class="text-2xl font-bold mb-3">なぜ一部の文字が四角で表示されるの？</h2>
-      <p class="text-text-muted leading-[1.8] mb-3">端末やアプリにその文字を含むフォントがないと、四角、疑問符、空白が表示されます。枠付きや丸付きの文字、珍しいスクリプト文字は古いスマートフォンや一部のサイトで表示されず、絵文字風の文字もシステムごとに見た目が異なります。</p>
-      <p class="text-text-muted leading-[1.8]">文字が崩れる場合は、シャッフルを押して別の組み合わせにするか、新しいブラウザでページを開いてください。<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">四角、欠けたグリフ、「豆腐」</a>については、ガイドで詳しく説明しています。</p>
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">より良いランダムテキストのコツ</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">短くする</h3><p class="text-text-muted text-sm leading-[1.7]">名前や一行なら読みやすく、長い文章は追いにくくなります。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">読めるまでシャッフル</h3><p class="text-text-muted text-sm leading-[1.7]">単語がまだ判別できるミックスを見つけてからコピーしましょう。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ふつうの版も残す</h3><p class="text-text-muted text-sm leading-[1.7]">連絡先やリンクは通常のテキストにしてください。スクリーンリーダーや検索ツールは装飾された文字をうまく扱えません。</p></div>
+      </div>
     </section>
   </article>
+
+  <FaqSection lang="ja" heading={"ランダムフォントジェネレーターのよくある質問"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </RandomFontsPage>
