@@ -139,3 +139,4 @@ Basically, a good meme comes down to timing, a relatable line, and clean text th
 ## Related reading
 
 -   **[GTA 6 Logo Font – Name, Style & Similar Fonts](https://aestheticfonts.in/blog/gta-6-font/):** See how the classic **Pricedown** wordmark and bold display styles shape the _GTA 6_ look, plus free alternatives to try.
+-  [How to Create Fancy Text PNG Images with a Transparent Background](https://aestheticfonts.in/blog/how-to-create-fancy-text-png/)
