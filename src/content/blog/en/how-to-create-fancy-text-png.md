@@ -36,7 +36,7 @@ It should be noted that transparency does not mean a white background. Should a 
 
 ## How to Add Fancy Text to a Photo
 
-Clear text, in PNG format can then be overlaid onto images, so that the background is still legible. For example, cursive text could be added to a portrait image, a bold font to a YouTube thumbnail and fancy text to a advert, again, without changing the original image.
+Clear text, in PNG format can then be overlaid onto images, so that the background is still legible. For example, cursive text could be added to a portrait image, a bold font to a YouTube thumbnail , [make a meme](https://aestheticfonts.in/blog/classic-meme-fonts/) and fancy text to a advert, again, without changing the original image.
 
 1. Open the [image you wish to add text to](https://aestheticfonts.in/add-text-to-photo/).
 2. Add a new layer containing your stylish text PNG.
