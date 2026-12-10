@@ -102,7 +102,7 @@ These fonts are commonly used because they are not paid. Basically, almost every
 ## How to Pick a Meme Font That Actually Lands the Joke
 
 
-Not every typeface works with every kind of humour. Some jokes need loud, condensed lettering, while others land better with minimal or playful shapes. Before picking a font, match it to the mood of the joke.
+Not every typeface works with every kind of humour. Some jokes need loud, condensed lettering, while others land better with minimal or playful shapes. Before [picking a font](https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/), match it to the mood of the joke.
 
 A sarcastic one-liner often looks sharper with clean, understated lettering, whereas an exaggerated punchline benefits from tall or heavy display text. For ironic academic jokes, a formal serif like Times New Roman adds contrast, while confession-style posts often use Upright (the classic Whisper style) or clean subtitles.
 
