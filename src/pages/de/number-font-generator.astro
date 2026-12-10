@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (de). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Was ist ein Zahlen-Schrift-Generator?", "answer": "Ein Tool, das normale Ziffern durch gestaltete Unicode-Ziffern (fett, eingekreist, hochgestellt) ersetzt, die du kopieren und einfügen kannst."}, {"question": "Wie kopiere ich dekorative Zahlen?", "answer": "Zahlen eingeben, einen Stil wählen und auf Kopieren tippen. Dann dort einfügen, wo du sie brauchst."}, {"question": "Funktioniert das auf Instagram und WhatsApp?", "answer": "Ja, in Bios, Namen, Beschreibungen und Chats, da diese Unicode-Text akzeptieren."}, {"question": "Kann ich sie für Telefonnummern nutzen?", "answer": "Besser nicht. Screenreader, Suche und Autofill erkennen gestaltete Ziffern womöglich nicht als Zahlen."}, {"question": "Ist der Generator kostenlos?", "answer": "Ja, kostenlos, ohne Anmeldung und er läuft komplett im Browser."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="de">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Dekorative Zahlen zum Kopieren und Einfügen</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Ein Zahlen-Generator ersetzt die Ziffern 0 bis 9 durch dekorative Unicode-Versionen: fett 𝟒𝟎𝟒, eingekreist ④⓪④, als Tastenkappe 4️⃣, hochgestellt ⁴ oder tiefgestellt ₄. Gib „2026“ ein und jeder Stil erscheint sofort.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Das Ergebnis ist normaler Text aus <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>-Zeichen, es muss nichts installiert werden. Hat ein Stil ein eigenes Alphabet, ändern sich auch die Buchstaben.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Zahlensymbole zum Kopieren</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Ziffern 0 bis 9 in beliebten Stilen</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Was ist eine Zahlenschrift?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Es ist keine Schriftdatei, sondern eine Reihe einzelner Unicode-Zeichen, die wie anders gezeichnete Ziffern aussehen. Weil es Zeichen sind, bleiben sie beim Kopieren und Einfügen im Text.</p>
+      <p class="text-text-muted leading-[1.8]">Für fette Buchstaben siehe den <a href="https://aestheticfonts.in/de/bold/" class="text-primary underline underline-offset-2 hover:no-underline">Fettschrift-Generator</a>, für runde, eingekreiste Buchstaben die <a href="https://aestheticfonts.in/de/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">Bubble-Schriften</a>. Diese Seite konzentriert sich auf Ziffern.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Drei Familien dekorativer Zahlen</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Jeder Stil gehört zu einer dieser Familien, das hilft bei der Wahl des passenden Looks.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Gestaltete Ziffern:</strong> <span class="text-text-muted">Fette, doppelt gestrichene, serifenlose und Monospace-Ziffern behalten die Grundform, ändern aber Gewicht oder Design.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Umrahmte Zahlen:</strong> <span class="text-text-muted">Eingekreiste, schwarze, eingeklammerte, Tastenkappen- und Punkt-Zahlen setzen die Ziffer in eine Form. Mehr Formen auf der <a href="https://aestheticfonts.in/de/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">Symbole-Seite</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Hoch- und tiefgestellt:</strong> <span class="text-text-muted">Hochgestellte, tiefgestellte und römische Zahlen sitzen darüber, darunter oder außerhalb der normalen Zählung. Für winzigen Text siehe <a href="https://aestheticfonts.in/de/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">kleiner Text</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Zahlenstile im Überblick</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Sechzehn Stile, gruppiert nach Aussehen.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Fett und doppelt gestrichen</h3><p class="text-text-muted text-sm leading-[1.7]">Kräftige 𝟒𝟎𝟒 und umrandete 𝟜𝟘𝟜 für Überschriften und Namen.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Sans und Monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Klare oder schreibmaschinenartige Ziffern, die sauber ausgerichtet sind.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Eingekreiste Zahlen</h3><p class="text-text-muted text-sm leading-[1.7]">Eingekreist, schwarz und doppelt für Listen, Ränge und Schritte.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Dingbat-Zahlen</h3><p class="text-text-muted text-sm leading-[1.7]">Schwarze ➊ und umrandete ➀ Dingbat-Kreise mit grafischer Wirkung.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Klammern und Tasten</h3><p class="text-text-muted text-sm leading-[1.7]">Eingeklammerte ⑷, Punkt- ⒋ und Tastenkappen-Zahlen 4️⃣ für Gliederungen und Countdowns.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Hoch, tief und römisch</h3><p class="text-text-muted text-sm leading-[1.7]">Hochgestellt ², tiefgestellt ₂, vollbreit ２ und römische Zahlen wie MMXXVI.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dekorative Zahlen in vier Schritten erstellen</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Es dauert nur Sekunden und funktioniert am Handy wie am Computer gleich.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Zahlen eingeben:</strong> <span class="text-text-muted">Ein Jahr, ein Ergebnis, ein Datum oder beliebiger Text. Buchstaben bleiben oder ändern sich je nach Stil.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Stile vergleichen:</strong> <span class="text-text-muted">Alle sechzehn aktualisieren sich live.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Auf Kopieren tippen:</strong> <span class="text-text-muted">Ein Tipp kopiert das ganze Ergebnis.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Überall einfügen:</strong> <span class="text-text-muted">In Bio, Beschreibung, Liste, Benutzername oder Nachricht.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Wo dekorative Zahlen am besten wirken</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Nutze sie für kurze, dekorative Zahlen, nicht für Daten, die exakt lesbar sein müssen.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bios und Benutzernamen:</strong> <span class="text-text-muted">Füge ein Geburtsjahr oder eine Glückszahl hinzu. Den Rest baust du mit dem <a href="https://aestheticfonts.in/de/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">Bio-Maker</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Listen und Rankings:</strong> <span class="text-text-muted">Eingekreiste oder Tastenkappen-Zahlen machen Schritte und Top-Ten gut überfliegbar. Siehe <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">stilvolle Schriften für Social-Bios</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Daten und Countdowns:</strong> <span class="text-text-muted">Event-Plakate, Jahrestage und „Noch X Tage“-Beschreibungen.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Gaming-Namen:</strong> <span class="text-text-muted">Zahlen im Nickname, die in der Mitgliederliste auffallen.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tipps für besseren Zahlentext</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Echte Daten schlicht lassen</h3><p class="text-text-muted text-sm leading-[1.7]">Telefonnummern, Preise und Codes sollten normale Ziffern bleiben, damit Menschen, Suche und Screenreader sie lesen können.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Stil zur Aufgabe wählen</h3><p class="text-text-muted text-sm leading-[1.7]">Eingekreist für Schritte, Monospace für Codes, hochgestellt für kleine Markierungen.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Leere Kästchen prüfen</h3><p class="text-text-muted text-sm leading-[1.7]">Zeigt sich eine Zahl als Quadrat, fehlt dem Gerät das Zeichen. Siehe <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">warum Unicode-Kästchen erscheinen</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="de" heading={"Häufige Fragen zum Zahlen-Generator"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

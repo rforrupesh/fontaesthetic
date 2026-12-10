@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (id). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Apa itu generator font angka?", "answer": "Alat yang mengganti digit biasa dengan digit Unicode bergaya seperti tebal, berlingkar, atau superskrip yang bisa disalin dan ditempel."}, {"question": "Bagaimana cara menyalin angka hias?", "answer": "Ketik angkamu, pilih gaya, lalu ketuk Salin di sebelahnya. Setelah itu tempel di tempat yang kamu mau."}, {"question": "Apakah bisa di Instagram dan WhatsApp?", "answer": "Bisa, di bio, nama, keterangan, dan obrolan, karena menerima teks Unicode."}, {"question": "Bolehkah untuk nomor telepon?", "answer": "Sebaiknya jangan. Pembaca layar, pencarian, dan isi otomatis mungkin tidak mengenalinya sebagai angka."}, {"question": "Apakah generatornya gratis?", "answer": "Ya, gratis, tanpa daftar, dan berjalan sepenuhnya di browsermu."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Angka Hias untuk Disalin dan Ditempel</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Generator font angka mengganti digit 0 sampai 9 dengan versi hias Unicode: tebal 𝟒𝟎𝟒, berlingkar ④⓪④, keycap 4️⃣, superskrip ⁴ atau subskrip ₄. Ketik “2026” dan setiap gaya muncul seketika.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Hasilnya teks biasa dari karakter <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, jadi tidak perlu instal apa pun. Jika sebuah gaya punya alfabet sendiri, huruf di teksmu ikut berubah.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Simbol angka untuk disalin</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Digit 0 sampai 9 dalam gaya populer</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Apa itu font angka?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Ini bukan berkas font, melainkan kumpulan karakter Unicode terpisah yang tampak seperti digit dengan gambar berbeda. Karena berupa karakter, ia ikut bersama teks saat disalin dan ditempel.</p>
+      <p class="text-text-muted leading-[1.8]">Untuk huruf tebal lihat <a href="https://aestheticfonts.in/id/bold/" class="text-primary underline underline-offset-2 hover:no-underline">generator teks tebal</a>, dan untuk huruf bulat berlingkar coba <a href="https://aestheticfonts.in/id/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font gelembung</a>. Halaman ini fokus pada digit.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Tiga keluarga angka hias</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Setiap gaya masuk ke salah satu keluarga ini, membantumu memilih tampilan yang tepat.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Digit bergaya:</strong> <span class="text-text-muted">Digit tebal, garis ganda, sans-serif, dan monospace menjaga bentuk normal tetapi mengubah ketebalan atau desain.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Angka terbingkai:</strong> <span class="text-text-muted">Angka berlingkar, lingkar hitam, berkurung, keycap, dan bertitik menaruh digit dalam sebuah bentuk. Bentuk lain ada di <a href="https://aestheticfonts.in/id/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">halaman simbol</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Naik dan turun:</strong> <span class="text-text-muted">Superskrip, subskrip, dan angka Romawi berada di atas, di bawah, atau di luar hitungan normal. Untuk teks mungil lihat <a href="https://aestheticfonts.in/id/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">teks kecil</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Penjelasan gaya angka</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Enam belas gaya, dikelompokkan berdasarkan tampilan.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Tebal dan garis ganda</h3><p class="text-text-muted text-sm leading-[1.7]">Digit 𝟒𝟎𝟒 tebal dan 𝟜𝟘𝟜 berkontur untuk judul dan nama.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Sans dan monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Digit bersih atau ala mesin ketik yang rata rapi.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Angka berlingkar</h3><p class="text-text-muted text-sm leading-[1.7]">Berlingkar, lingkar hitam, dan lingkar ganda untuk daftar, peringkat, dan langkah.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Angka dingbat</h3><p class="text-text-muted text-sm leading-[1.7]">Lingkaran dingbat hitam ➊ dan berkontur ➀ dengan kesan lebih grafis.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Kurung dan keycap</h3><p class="text-text-muted text-sm leading-[1.7]">Angka berkurung ⑷, bertitik ⒋, dan keycap 4️⃣ untuk kerangka dan hitung mundur.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Naik, turun, dan Romawi</h3><p class="text-text-muted text-sm leading-[1.7]">Superskrip ², subskrip ₂, lebar penuh ２, dan angka Romawi seperti MMXXVI.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Angka Hias dalam Empat Langkah</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Hanya butuh beberapa detik dan berjalan sama di ponsel maupun komputer.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Ketik angkamu:</strong> <span class="text-text-muted">Tahun, skor, tanggal, atau teks apa pun. Huruf tetap atau berubah sesuai gaya.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Bandingkan gaya:</strong> <span class="text-text-muted">Keenam belasnya berubah langsung.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Ketuk Salin:</strong> <span class="text-text-muted">Satu ketukan menyalin hasil lengkap.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Tempel di mana saja:</strong> <span class="text-text-muted">Di bio, keterangan, daftar, username, atau pesan.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Angka Hias Tampil Terbaik</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Pakai untuk angka pendek yang dekoratif, bukan untuk data yang harus terbaca tepat.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio dan username:</strong> <span class="text-text-muted">Tambahkan tahun lahir atau angka keberuntungan. Lengkapi dengan <a href="https://aestheticfonts.in/id/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">pembuat bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Daftar dan peringkat:</strong> <span class="text-text-muted">Angka berlingkar atau keycap membuat langkah dan top sepuluh mudah dipindai. Lihat <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bio sosial yang stylish</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Tanggal dan hitung mundur:</strong> <span class="text-text-muted">Poster acara, hari jadi, dan keterangan “sisa X hari”.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Nama game:</strong> <span class="text-text-muted">Angka di nama panggilan yang menonjol di daftar anggota.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips Teks Angka yang Lebih Baik</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Biarkan data asli polos</h3><p class="text-text-muted text-sm leading-[1.7]">Telepon, harga, dan kode sebaiknya tetap digit biasa agar terbaca oleh orang, pencarian, dan pembaca layar.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Sesuaikan gaya dengan fungsi</h3><p class="text-text-muted text-sm leading-[1.7]">Berlingkar untuk langkah, monospace untuk kode, superskrip untuk tanda kecil.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Cek kotak kosong</h3><p class="text-text-muted text-sm leading-[1.7]">Jika angka tampil sebagai kotak, perangkat tidak punya glif itu. Lihat <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">mengapa kotak Unicode muncul</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="id" heading={"FAQ Generator Font Angka"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

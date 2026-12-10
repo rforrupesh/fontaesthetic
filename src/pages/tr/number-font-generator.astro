@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (tr). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Sayı yazı tipi oluşturucu nedir?", "answer": "Normal rakamları kalın, daireli veya üst simge gibi biçimli Unicode rakamlarla değiştiren, kopyalanıp yapıştırılabilen bir araçtır."}, {"question": "Süslü sayıları nasıl kopyalarım?", "answer": "Sayılarını yaz, bir stil seç ve yanındaki Kopyala'ya dokun. Sonra istediğin yere yapıştır."}, {"question": "Instagram ve WhatsApp'ta çalışır mı?", "answer": "Evet; biyografi, ad, açıklama ve sohbetlerde çalışır, çünkü Unicode metni kabul ederler."}, {"question": "Telefon numaralarında kullanabilir miyim?", "answer": "Kullanmamak daha iyi. Ekran okuyucular, arama ve otomatik doldurma biçimli rakamları sayı olarak tanımayabilir."}, {"question": "Oluşturucu ücretsiz mi?", "answer": "Evet, ücretsiz, kayıt gerektirmez ve tamamen tarayıcında çalışır."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Kopyala-Yapıştır Süslü Sayılar</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Sayı yazı tipi oluşturucu, 0'dan 9'a rakamları süslü Unicode sürümleriyle değiştirir: kalın 𝟒𝟎𝟒, daireli ④⓪④, tuş içinde 4️⃣, üst simge ⁴ veya alt simge ₄. “2026” yaz, her stil anında görünür.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Sonuç, <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> karakterlerinden oluşan düz metindir, kurulum gerekmez. Bir stilin kendi alfabesi varsa metindeki harfler de değişir.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Kopyalanacak sayı sembolleri</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Popüler stillerde 0'dan 9'a rakamlar</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Sayı yazı tipi nedir?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Bir yazı tipi dosyası değildir; rakama benzeyen ama başka biçimde çizilmiş ayrı Unicode karakterlerinin kümesidir. Karakter oldukları için kopyala-yapıştır sırasında metinle birlikte gelirler.</p>
+      <p class="text-text-muted leading-[1.8]">Kalın harfler için <a href="https://aestheticfonts.in/tr/bold/" class="text-primary underline underline-offset-2 hover:no-underline">kalın yazı oluşturucuya</a>, yuvarlak daireli harfler için <a href="https://aestheticfonts.in/tr/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">balon yazı tiplerine</a> bak. Bu sayfa rakamlara odaklanır.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Süslü sayıların üç ailesi</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Her stil bu ailelerden birine girer; doğru görünümü seçmeye yardım eder.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biçimli rakamlar:</strong> <span class="text-text-muted">Kalın, çift çizgili, tırnaksız ve eş aralıklı rakamlar normal şekli korur, ağırlığı veya tasarımı değiştirir.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Çerçeveli sayılar:</strong> <span class="text-text-muted">Daireli, siyah daireli, parantezli, tuşlu ve noktalı sayılar rakamı bir şeklin içine koyar. Daha fazla şekil <a href="https://aestheticfonts.in/tr/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">semboller sayfasında</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Yukarıda ve aşağıda:</strong> <span class="text-text-muted">Üst simge, alt simge ve Romen rakamları normal sayımın üstünde, altında veya dışında durur. Minik metin için <a href="https://aestheticfonts.in/tr/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">küçük yazıya</a> bak.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Sayı stilleri açıklanıyor</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Görünüme göre gruplanmış on altı stil.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Kalın ve çift çizgili</h3><p class="text-text-muted text-sm leading-[1.7]">Başlık ve isimler için kalın 𝟒𝟎𝟒 ve çizgili 𝟜𝟘𝟜 rakamlar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Sans ve eş aralıklı</h3><p class="text-text-muted text-sm leading-[1.7]">Düzgün hizalanan temiz ve daktilo tarzı rakamlar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Daireli sayılar</h3><p class="text-text-muted text-sm leading-[1.7]">Listeler, sıralamalar ve adımlar için daireli, siyah ve çift daireli rakamlar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Dingbat sayılar</h3><p class="text-text-muted text-sm leading-[1.7]">Daha grafik görünen siyah ➊ ve çizgili ➀ dingbat daireler.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Parantez ve tuşlar</h3><p class="text-text-muted text-sm leading-[1.7]">Taslaklar ve geri sayımlar için parantezli ⑷, noktalı ⒋ ve tuş 4️⃣ sayılar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Üst, alt ve Romen</h3><p class="text-text-muted text-sm leading-[1.7]">Üst simge ², alt simge ₂, tam genişlik ２ ve MMXXVI gibi Romen rakamları.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dört adımda süslü sayılar</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Birkaç saniye sürer, telefonda ve bilgisayarda aynı çalışır.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Sayılarını yaz:</strong> <span class="text-text-muted">Bir yıl, skor, tarih veya herhangi bir metin. Harfler stile göre korunur ya da değişir.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Stilleri karşılaştır:</strong> <span class="text-text-muted">On altısı da canlı güncellenir.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Kopyala'ya dokun:</strong> <span class="text-text-muted">Tek dokunuş tüm sonucu kopyalar.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">İstediğin yere yapıştır:</strong> <span class="text-text-muted">Biyografi, açıklama, liste, kullanıcı adı veya mesaj olabilir.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Süslü sayılar nerede iyi görünür</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Kısa ve süslü sayılar için kullan; tam okunması gereken veriler için değil.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biyografiler ve kullanıcı adları:</strong> <span class="text-text-muted">Doğum yılı veya şanslı sayı ekle. Gerisini <a href="https://aestheticfonts.in/tr/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">biyografi oluşturucu</a> ile yap.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Listeler ve sıralamalar:</strong> <span class="text-text-muted">Daireli veya tuşlu sayılar adımları ve ilk on listelerini taramayı kolaylaştırır. Bkz. <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">şık sosyal biyografi yazı tipleri</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Tarihler ve geri sayımlar:</strong> <span class="text-text-muted">Etkinlik afişleri, yıl dönümleri ve “kaç gün kaldı” açıklamaları.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Oyun etiketleri:</strong> <span class="text-text-muted">Üye listesinde öne çıkan takma ad sayıları.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Daha iyi sayı metni için ipuçları</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Gerçek veriyi düz bırak</h3><p class="text-text-muted text-sm leading-[1.7]">Telefon, fiyat ve kodlar insanlar, arama ve ekran okuyucular okuyabilsin diye normal rakam kalmalı.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Stili işe göre seç</h3><p class="text-text-muted text-sm leading-[1.7]">Adımlar için daireli, kodlar için eş aralıklı, küçük işaretler için üst simge.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Boş kutulara bak</h3><p class="text-text-muted text-sm leading-[1.7]">Bir sayı kare görünüyorsa cihazda o karakter yoktur. Bkz. <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode kutuları neden çıkar</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="tr" heading={"Sayı yazı tipi oluşturucu SSS"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

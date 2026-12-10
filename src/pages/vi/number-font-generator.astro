@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (vi). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Trình tạo font số là gì?", "answer": "Công cụ thay chữ số thường bằng chữ số Unicode có kiểu như đậm, trong vòng tròn hay chỉ số trên để sao chép và dán."}, {"question": "Làm sao sao chép số trang trí?", "answer": "Nhập số, chọn kiểu bạn thích và chạm Sao chép bên cạnh. Sau đó dán vào nơi cần."}, {"question": "Có dùng được trên Instagram và WhatsApp không?", "answer": "Có, trong bio, tên, chú thích và trò chuyện vì chúng chấp nhận văn bản Unicode."}, {"question": "Có dùng cho số điện thoại được không?", "answer": "Không nên. Trình đọc màn hình, tìm kiếm và tự điền có thể không nhận ra chúng là số."}, {"question": "Trình tạo này có miễn phí không?", "answer": "Có, miễn phí, không cần đăng ký và chạy hoàn toàn trong trình duyệt."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Số Trang Trí Để Sao Chép và Dán</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Trình tạo font số thay các chữ số 0 đến 9 bằng phiên bản trang trí Unicode: in đậm 𝟒𝟎𝟒, trong vòng tròn ④⓪④, nằm trong phím 4️⃣, chỉ số trên ⁴ hoặc chỉ số dưới ₄. Gõ “2026” và mọi kiểu hiện ngay.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Kết quả là văn bản thường làm từ ký tự <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, không cần cài đặt. Nếu một kiểu có bảng chữ cái riêng, các chữ cái trong văn bản cũng đổi theo.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Ký hiệu số để sao chép</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Chữ số 0 đến 9 trong các kiểu phổ biến</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Font số là gì?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Đó không phải tệp font mà là tập hợp các ký tự Unicode riêng biệt trông như chữ số được vẽ theo cách khác. Vì là ký tự nên chúng đi cùng văn bản khi sao chép và dán.</p>
+      <p class="text-text-muted leading-[1.8]">Với chữ in đậm xem <a href="https://aestheticfonts.in/vi/bold/" class="text-primary underline underline-offset-2 hover:no-underline">trình tạo chữ đậm</a>, còn chữ tròn trong vòng tròn hãy thử <a href="https://aestheticfonts.in/vi/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bong bóng</a>. Trang này tập trung vào chữ số.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Ba nhóm số trang trí</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Mỗi kiểu thuộc một trong các nhóm này, giúp bạn chọn đúng vẻ ngoài.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chữ số tạo kiểu:</strong> <span class="text-text-muted">Chữ số đậm, nét đôi, không chân và monospace giữ hình dạng thường nhưng đổi độ đậm hoặc thiết kế.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Số có khung:</strong> <span class="text-text-muted">Số trong vòng tròn, vòng đen, ngoặc, phím và có dấu chấm đặt chữ số vào một hình. Nhiều hình hơn ở <a href="https://aestheticfonts.in/vi/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">trang ký hiệu</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Nâng lên và hạ xuống:</strong> <span class="text-text-muted">Chỉ số trên, chỉ số dưới và số La Mã nằm phía trên, dưới hoặc ngoài cách đếm thông thường. Với chữ siêu nhỏ xem <a href="https://aestheticfonts.in/vi/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">chữ nhỏ</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Giải thích các kiểu số</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Mười sáu kiểu, nhóm theo vẻ ngoài.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Đậm và nét đôi</h3><p class="text-text-muted text-sm leading-[1.7]">Chữ số 𝟒𝟎𝟒 dày và 𝟜𝟘𝟜 viền cho tiêu đề và tên.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Sans và monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Chữ số gọn sạch hoặc kiểu máy đánh chữ, thẳng hàng.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Số trong vòng tròn</h3><p class="text-text-muted text-sm leading-[1.7]">Vòng tròn, vòng đen và vòng đôi cho danh sách, xếp hạng và bước.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Số dingbat</h3><p class="text-text-muted text-sm leading-[1.7]">Vòng dingbat đen ➊ và viền ➀ mang cảm giác đồ họa hơn.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Ngoặc và phím</h3><p class="text-text-muted text-sm leading-[1.7]">Số trong ngoặc ⑷, có dấu chấm ⒋ và phím 4️⃣ cho dàn ý và đếm ngược.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Trên, dưới và La Mã</h3><p class="text-text-muted text-sm leading-[1.7]">Chỉ số trên ², chỉ số dưới ₂, toàn chiều rộng ２ và số La Mã như MMXXVI.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cách tạo số trang trí trong bốn bước</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chỉ mất vài giây và hoạt động như nhau trên điện thoại lẫn máy tính.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Nhập số:</strong> <span class="text-text-muted">Một năm, tỉ số, ngày hoặc văn bản bất kỳ. Chữ cái giữ nguyên hoặc đổi tùy kiểu.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">So sánh các kiểu:</strong> <span class="text-text-muted">Cả mười sáu kiểu cập nhật trực tiếp.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Chạm Sao chép:</strong> <span class="text-text-muted">Một chạm sao chép toàn bộ kết quả.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Dán ở bất cứ đâu:</strong> <span class="text-text-muted">Vào bio, chú thích, danh sách, tên người dùng hoặc tin nhắn.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Số trang trí hợp ở đâu</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Dùng cho số ngắn mang tính trang trí, không dùng cho dữ liệu cần đọc chính xác.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio và tên người dùng:</strong> <span class="text-text-muted">Thêm năm sinh hoặc số may mắn. Hoàn thiện bằng <a href="https://aestheticfonts.in/vi/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">trình tạo bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Danh sách và xếp hạng:</strong> <span class="text-text-muted">Số trong vòng tròn hoặc phím giúp bước và top mười dễ lướt. Xem <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bio mạng xã hội phong cách</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Ngày tháng và đếm ngược:</strong> <span class="text-text-muted">Áp phích sự kiện, kỷ niệm và chú thích “còn X ngày”.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Tên trong game:</strong> <span class="text-text-muted">Số trong biệt danh nổi bật trong danh sách thành viên.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Mẹo để chữ số đẹp hơn</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Giữ dữ liệu thật ở dạng thường</h3><p class="text-text-muted text-sm leading-[1.7]">Số điện thoại, giá và mã nên là chữ số thường để người, công cụ tìm kiếm và trình đọc màn hình đọc được.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Chọn kiểu theo mục đích</h3><p class="text-text-muted text-sm leading-[1.7]">Vòng tròn cho các bước, monospace cho mã, chỉ số trên cho dấu nhỏ.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kiểm tra ô vuông trống</h3><p class="text-text-muted text-sm leading-[1.7]">Nếu số hiện thành ô vuông, thiết bị không có glyph đó. Xem <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">vì sao xuất hiện ô vuông Unicode</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="vi" heading={"Câu hỏi thường gặp về tạo font số"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

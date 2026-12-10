@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (ja). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "数字フォント変換とは？", "answer": "通常の数字を、太字・丸囲み・上付きなどのUnicode数字に置き換えて、コピー＆ペーストできるようにするツールです。"}, {"question": "おしゃれな数字はどうコピーしますか？", "answer": "数字を入力し、好きなスタイルの横のコピーをタップします。そのあと使いたい場所に貼り付けます。"}, {"question": "InstagramやWhatsAppで使えますか？", "answer": "はい。Unicode文字に対応しているので、プロフィール、名前、キャプション、チャットで使えます。"}, {"question": "電話番号に使えますか？", "answer": "おすすめしません。読み上げ機能、検索、自動入力が数字として認識しない場合があります。"}, {"question": "このツールは無料ですか？", "answer": "はい。無料で登録も不要、すべてブラウザ内で動作します。"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">コピペできるおしゃれな数字</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">数字フォント変換は、0〜9の数字をUnicodeの装飾版に置き換えます。太字𝟒𝟎𝟒、丸囲み④⓪④、キーキャップ4️⃣、上付き⁴、下付き₄など。「2026」と入力すると、すべてのスタイルがすぐに表示されます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">結果は<a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>文字でできた普通のテキストなので、インストールは不要です。独自のアルファベットを持つスタイルでは、文字も一緒に変わります。</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">コピーできる数字記号</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">人気スタイルの0〜9</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">数字フォントとは？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">フォントファイルではなく、別の形で描かれた数字のように見える独立したUnicode文字の集まりです。文字なので、コピー＆ペーストしてもテキストと一緒に移動します。</p>
+      <p class="text-text-muted leading-[1.8]">太字の文字は<a href="https://aestheticfonts.in/ja/bold/" class="text-primary underline underline-offset-2 hover:no-underline">太字ジェネレーター</a>、丸囲みの丸い文字は<a href="https://aestheticfonts.in/ja/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">バブルフォント</a>をどうぞ。このページは数字に特化しています。</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">おしゃれな数字の3つのグループ</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">すべてのスタイルはこのいずれかに属しているので、見た目を選ぶ目安になります。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">デザインされた数字:</strong> <span class="text-text-muted">太字、中抜き、サンセリフ、等幅の数字は、基本の形を保ちつつ太さやデザインを変えます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">囲まれた数字:</strong> <span class="text-text-muted">丸囲み、黒丸、かっこ、キーキャップ、ピリオド付きは、数字を図形の中に入れます。ほかの図形は<a href="https://aestheticfonts.in/ja/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">記号ページ</a>にあります。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">上付き・下付き:</strong> <span class="text-text-muted">上付き、下付き、ローマ数字は、通常の並びの上・下・外側に置かれます。小さな文字は<a href="https://aestheticfonts.in/ja/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">小さい文字</a>もご覧ください。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">数字スタイルの解説</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">見た目ごとに分けた16種類です。</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">太字と中抜き</h3><p class="text-text-muted text-sm leading-[1.7]">見出しや名前に向く太い𝟒𝟎𝟒と輪郭の𝟜𝟘𝟜。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">サンセリフと等幅</h3><p class="text-text-muted text-sm leading-[1.7]">すっきりした数字とタイプライター風の数字がきれいにそろいます。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">丸囲み数字</h3><p class="text-text-muted text-sm leading-[1.7]">リスト、ランキング、手順に使える丸囲み、黒丸、二重丸。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ディングバット数字</h3><p class="text-text-muted text-sm leading-[1.7]">よりグラフィックな黒の➊と輪郭の➀。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">かっことキーキャップ</h3><p class="text-text-muted text-sm leading-[1.7]">アウトラインやカウントダウンに便利な⑷、⒋、4️⃣。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">上付き・下付き・ローマ</h3><p class="text-text-muted text-sm leading-[1.7]">上付き²、下付き₂、全角２、MMXXVIのようなローマ数字。</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">4ステップでおしゃれな数字を作る</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">数秒で完了し、スマホでもパソコンでも同じように使えます。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">数字を入力:</strong> <span class="text-text-muted">年、スコア、日付、好きなテキスト。文字はスタイルによってそのままか変換されます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">スタイルを比べる:</strong> <span class="text-text-muted">16種類すべてがリアルタイムで更新されます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">コピーをタップ:</strong> <span class="text-text-muted">ワンタップで全体がコピーされます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">好きな場所に貼る:</strong> <span class="text-text-muted">プロフィール、キャプション、リスト、ユーザー名、メッセージに。</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">おしゃれな数字が映える場所</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">短い装飾用の数字に使い、正確に読み取る必要があるデータには使わないでください。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">プロフィールとユーザー名:</strong> <span class="text-text-muted">生まれ年やラッキーナンバーを入れて、残りは<a href="https://aestheticfonts.in/ja/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">プロフィール作成ツール</a>で作りましょう。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">リストとランキング:</strong> <span class="text-text-muted">丸囲みやキーキャップの数字で、手順やトップ10が見やすくなります。<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">おしゃれなSNSプロフィール用フォント</a>も参考に。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">日付とカウントダウン:</strong> <span class="text-text-muted">イベントのポスター、記念日、「あと何日」のキャプション。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ゲームのタグ:</strong> <span class="text-text-muted">メンバー一覧で目立つニックネームの数字。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">数字テキストを上手に使うコツ</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">本物のデータは普通のまま</h3><p class="text-text-muted text-sm leading-[1.7]">電話番号、価格、コードは、人・検索・読み上げが読めるよう普通の数字にしておきましょう。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">用途に合わせて選ぶ</h3><p class="text-text-muted text-sm leading-[1.7]">手順には丸囲み、コードには等幅、小さな印には上付き。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">空白の四角を確認</h3><p class="text-text-muted text-sm leading-[1.7]">数字が四角で表示されたら、その端末にその文字がありません。<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Unicodeの四角が出る理由</a>を参照してください。</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="ja" heading={"数字フォント変換のよくある質問"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

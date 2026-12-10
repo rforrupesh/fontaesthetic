@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (en). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../components/NumberFontsPage.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+const faq = [{"question": "What is a number font generator?", "answer": "It is a tool that swaps ordinary digits for styled Unicode digits such as bold, circled or superscript numbers, which you can copy and paste."}, {"question": "How do I copy fancy numbers?", "answer": "Type your numbers, find a style you like and tap Copy next to it. Then paste it where you need it."}, {"question": "Do they work on Instagram and WhatsApp?", "answer": "Yes, in bios, names, captions and chats, because those apps accept Unicode text."}, {"question": "Can I use them for phone numbers?", "answer": "It is better not to. Screen readers, search and autofill may not recognise styled digits as numbers."}, {"question": "Is the generator free?", "answer": "Yes. It is free, needs no sign-up and runs entirely in your browser."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="en">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Fancy Numbers to Copy and Paste</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">A number font generator replaces the digits 0 to 9 with decorative Unicode versions: bold 𝟒𝟎𝟒, circled ④⓪④, boxed in a keycap 4️⃣, raised ⁴ or lowered ₄. Type “2026” above and every style appears instantly.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">The result is plain text made of <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> characters, so nothing needs to be installed. Where a style has its own alphabet, the letters in your text change too.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Number Symbols to Copy</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Digits 0 to 9 in Popular Styles</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">What Is a Number Font?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">A number font is not a font file. It is a set of separate Unicode characters that look like digits but are drawn in another style. Because they are characters, they travel with your text when you copy and paste.</p>
+      <p class="text-text-muted leading-[1.8]">For bold lettering see the <a href="https://aestheticfonts.in/bold/" class="text-primary underline underline-offset-2 hover:no-underline">bold text generator</a>, and for round, enclosed letters try <a href="https://aestheticfonts.in/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">bubble fonts</a>. This page focuses on digits and counting symbols.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Three Families of Fancy Numbers</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Every style belongs to one of these families, which helps you choose the right look.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Styled digits:</strong> <span class="text-text-muted">Bold, double-struck, sans-serif and monospace digits keep the normal shape but change the weight or design.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Enclosed numbers:</strong> <span class="text-text-muted">Circled, black circled, parenthesized, keycap and full-stop numbers put the digit inside a shape. More shapes live on the <a href="https://aestheticfonts.in/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">symbols page</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Raised and lowered:</strong> <span class="text-text-muted">Superscript, subscript and roman numerals sit above, below or outside the normal count. For tiny text see <a href="https://aestheticfonts.in/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">small text</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Number Styles Explained</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Sixteen styles, grouped by how they look.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Bold and double-struck</h3><p class="text-text-muted text-sm leading-[1.7]">Heavy 𝟒𝟎𝟒 and outlined 𝟜𝟘𝟜 digits for headings and names.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Sans and monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Clean sans-serif and typewriter-style digits that line up neatly.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Circled numbers</h3><p class="text-text-muted text-sm leading-[1.7]">Circled, black circled and double circled digits for lists, ranks and steps.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Dingbat numbers</h3><p class="text-text-muted text-sm leading-[1.7]">Black and outlined dingbat circles ➊ ➀ with a more graphic feel.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Brackets and keycaps</h3><p class="text-text-muted text-sm leading-[1.7]">Parenthesized ⑷, full-stop ⒋ and keycap 4️⃣ numbers for outlines and countdowns.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Raised, lowered and roman</h3><p class="text-text-muted text-sm leading-[1.7]">Superscript ², subscript ₂, fullwidth ２ and roman numerals such as MMXXVI.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">How to Make Fancy Numbers in Four Steps</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">It takes a few seconds and works the same on phone and desktop.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Type your numbers:</strong> <span class="text-text-muted">Enter a year, a score, a date or any text. Letters are kept or restyled depending on the style.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Compare the styles:</strong> <span class="text-text-muted">All sixteen update live as you type.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Tap Copy:</strong> <span class="text-text-muted">One tap copies the full result.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Paste it anywhere:</strong> <span class="text-text-muted">Use it in a bio, caption, list, username or message.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Where Fancy Numbers Look Best</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Use them for short, decorative numbers, not for data that has to be read exactly.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bios and usernames:</strong> <span class="text-text-muted">Add a birth year or lucky number. Build the rest with the <a href="https://aestheticfonts.in/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">bio maker</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Lists and rankings:</strong> <span class="text-text-muted">Circled or keycap numbers make steps and top-ten posts easy to scan. See <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">stylish social bio fonts</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Dates and countdowns:</strong> <span class="text-text-muted">Event posters, anniversaries and “days left” captions.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Gaming tags:</strong> <span class="text-text-muted">Numbers in a nickname that stand out in a member list.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips for Better Number Text</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Keep real data plain</h3><p class="text-text-muted text-sm leading-[1.7]">Phone numbers, prices and codes should stay normal digits so people, search and screen readers can read them.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Match the style to the job</h3><p class="text-text-muted text-sm leading-[1.7]">Circled for steps, monospace for codes, superscript for small marks.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Check the empty boxes</h3><p class="text-text-muted text-sm leading-[1.7]">If a number shows as a square, the device lacks that glyph. See <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">why Unicode boxes appear</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="en" heading={"Number Font Generator FAQ"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

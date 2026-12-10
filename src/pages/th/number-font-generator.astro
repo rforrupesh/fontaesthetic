@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (th). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "เครื่องมือสร้างฟอนต์ตัวเลขคืออะไร?", "answer": "เครื่องมือที่เปลี่ยนตัวเลขปกติเป็นตัวเลข Unicode ที่มีสไตล์ เช่น ตัวหนา ในวงกลม หรือตัวยก เพื่อคัดลอกและวาง"}, {"question": "คัดลอกตัวเลขตกแต่งอย่างไร?", "answer": "พิมพ์ตัวเลข เลือกสไตล์ แล้วแตะคัดลอกข้างๆ จากนั้นวางในที่ที่ต้องการ"}, {"question": "ใช้บน Instagram และ WhatsApp ได้ไหม?", "answer": "ได้ ทั้งในไบโอ ชื่อ แคปชัน และแชท เพราะรองรับข้อความ Unicode"}, {"question": "ใช้กับเบอร์โทรได้ไหม?", "answer": "ไม่แนะนำ โปรแกรมอ่านหน้าจอ การค้นหา และการกรอกอัตโนมัติอาจไม่รู้จักว่าเป็นตัวเลข"}, {"question": "เครื่องมือนี้ฟรีหรือไม่?", "answer": "ฟรี ไม่ต้องสมัคร และทำงานทั้งหมดในเบราว์เซอร์ของคุณ"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">ตัวเลขสวยๆ ให้คัดลอกและวาง</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">เครื่องมือสร้างฟอนต์ตัวเลขเปลี่ยนเลข 0 ถึง 9 เป็นเวอร์ชันตกแต่งของ Unicode เช่น ตัวหนา 𝟒𝟎𝟒 ในวงกลม ④⓪④ ในปุ่มแป้น 4️⃣ ตัวยก ⁴ หรือตัวห้อย ₄ พิมพ์ “2026” แล้วทุกสไตล์จะแสดงทันที</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">ผลลัพธ์เป็นข้อความธรรมดาที่สร้างจากอักขระ <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> ไม่ต้องติดตั้งอะไร หากสไตล์ใดมีตัวอักษรของตัวเอง ตัวอักษรในข้อความก็เปลี่ยนด้วย</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">สัญลักษณ์ตัวเลขให้คัดลอก</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">เลข 0 ถึง 9 ในสไตล์ยอดนิยม</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ฟอนต์ตัวเลขคืออะไร?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ไม่ใช่ไฟล์ฟอนต์ แต่เป็นชุดอักขระ Unicode แยกกันที่ดูเหมือนตัวเลขที่วาดต่างออกไป เพราะเป็นอักขระ จึงติดไปกับข้อความเมื่อคัดลอกและวาง</p>
+      <p class="text-text-muted leading-[1.8]">สำหรับตัวอักษรหนา ดู<a href="https://aestheticfonts.in/th/bold/" class="text-primary underline underline-offset-2 hover:no-underline">เครื่องมือสร้างตัวหนา</a> ส่วนตัวอักษรกลมในวงกลมลอง<a href="https://aestheticfonts.in/th/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์บับเบิล</a> หน้านี้เน้นที่ตัวเลข</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ตัวเลขตกแต่งสามกลุ่ม</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ทุกสไตล์อยู่ในกลุ่มใดกลุ่มหนึ่งนี้ ช่วยให้เลือกลุคที่เหมาะ</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ตัวเลขมีสไตล์:</strong> <span class="text-text-muted">ตัวเลขหนา เส้นคู่ ไร้เชิง และโมโนสเปซ คงรูปทรงปกติแต่เปลี่ยนน้ำหนักหรือดีไซน์</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ตัวเลขในกรอบ:</strong> <span class="text-text-muted">ตัวเลขในวงกลม วงกลมดำ วงเล็บ ปุ่มแป้น และมีจุด ใส่ตัวเลขไว้ในรูปทรง ดูรูปทรงเพิ่มที่<a href="https://aestheticfonts.in/th/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">หน้าสัญลักษณ์</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ยกขึ้นและห้อยลง:</strong> <span class="text-text-muted">ตัวยก ตัวห้อย และเลขโรมันอยู่เหนือ ใต้ หรือนอกการนับปกติ สำหรับข้อความจิ๋วดู<a href="https://aestheticfonts.in/th/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">ข้อความตัวเล็ก</a></span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">อธิบายสไตล์ตัวเลข</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">สิบหกสไตล์ จัดกลุ่มตามรูปลักษณ์</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวหนาและเส้นคู่</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวเลข 𝟒𝟎𝟒 หนาและ 𝟜𝟘𝟜 เส้นขอบ สำหรับหัวข้อและชื่อ</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ซานส์และโมโนสเปซ</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวเลขสะอาดหรือแบบพิมพ์ดีด เรียงตรงเป็นระเบียบ</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวเลขในวงกลม</h3><p class="text-text-muted text-sm leading-[1.7]">วงกลม วงกลมดำ และวงกลมคู่ สำหรับรายการ อันดับ และขั้นตอน</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวเลขดิงแบท</h3><p class="text-text-muted text-sm leading-[1.7]">วงกลมดิงแบทสีดำ ➊ และเส้นขอบ ➀ ที่ให้ความรู้สึกกราฟิกกว่า</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">วงเล็บและปุ่มแป้น</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวเลขในวงเล็บ ⑷ มีจุด ⒋ และปุ่มแป้น 4️⃣ สำหรับโครงเรื่องและนับถอยหลัง</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวยก ตัวห้อย และโรมัน</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวยก ² ตัวห้อย ₂ เต็มความกว้าง ２ และเลขโรมันเช่น MMXXVI</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">สร้างตัวเลขตกแต่งใน 4 ขั้นตอน</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ใช้เวลาไม่กี่วินาที และทำงานเหมือนกันทั้งบนมือถือและคอมพิวเตอร์</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">พิมพ์ตัวเลข:</strong> <span class="text-text-muted">ปี คะแนน วันที่ หรือข้อความใดก็ได้ ตัวอักษรจะคงเดิมหรือเปลี่ยนตามสไตล์</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">เปรียบเทียบสไตล์:</strong> <span class="text-text-muted">ทั้งสิบหกสไตล์อัปเดตทันที</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">แตะคัดลอก:</strong> <span class="text-text-muted">แตะครั้งเดียวคัดลอกผลลัพธ์ทั้งหมด</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">วางได้ทุกที่:</strong> <span class="text-text-muted">ในไบโอ แคปชัน รายการ ชื่อผู้ใช้ หรือข้อความ</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ตัวเลขตกแต่งเหมาะกับที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ใช้กับตัวเลขสั้นๆ เพื่อการตกแต่ง ไม่ใช่ข้อมูลที่ต้องอ่านให้ตรงเป๊ะ</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ไบโอและชื่อผู้ใช้:</strong> <span class="text-text-muted">เพิ่มปีเกิดหรือเลขนำโชค แล้วสร้างส่วนที่เหลือด้วย<a href="https://aestheticfonts.in/th/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">ตัวสร้างไบโอ</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">รายการและอันดับ:</strong> <span class="text-text-muted">ตัวเลขในวงกลมหรือปุ่มแป้นช่วยให้ขั้นตอนและท็อปเท็นอ่านง่าย ดู<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์ไบโอโซเชียลสุดเก๋</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">วันที่และนับถอยหลัง:</strong> <span class="text-text-muted">โปสเตอร์งาน วันครบรอบ และแคปชัน “เหลืออีก X วัน”</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ชื่อในเกม:</strong> <span class="text-text-muted">ตัวเลขในชื่อเล่นที่เด่นในรายชื่อสมาชิก</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">เคล็ดลับให้ข้อความตัวเลขดีขึ้น</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ข้อมูลจริงให้คงธรรมดา</h3><p class="text-text-muted text-sm leading-[1.7]">เบอร์โทร ราคา และโค้ดควรเป็นตัวเลขปกติ เพื่อให้คน การค้นหา และโปรแกรมอ่านหน้าจออ่านได้</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">เลือกสไตล์ให้เหมาะกับงาน</h3><p class="text-text-muted text-sm leading-[1.7]">วงกลมสำหรับขั้นตอน โมโนสเปซสำหรับโค้ด ตัวยกสำหรับเครื่องหมายเล็ก</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ตรวจสอบช่องสี่เหลี่ยมว่าง</h3><p class="text-text-muted text-sm leading-[1.7]">ถ้าตัวเลขแสดงเป็นสี่เหลี่ยม แปลว่าอุปกรณ์ไม่มีกลิฟนั้น ดู<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">ทำไมจึงเห็นกล่อง Unicode</a></p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="th" heading={"คำถามที่พบบ่อยเกี่ยวกับฟอนต์ตัวเลข"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>

@@ -1,0 +1,104 @@
+---
+// Article for the Number Font Generator page (ar). Written by hand; the tool above it comes from NumberFontsPage.
+import NumberFontsPage from '../../components/NumberFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "ما هو مولّد خطوط الأرقام؟", "answer": "أداة تستبدل الأرقام العادية بأرقام Unicode منمّقة مثل العريضة أو المحاطة بدوائر أو الأس لتنسخها وتلصقها."}, {"question": "كيف أنسخ الأرقام المزخرفة؟", "answer": "اكتب أرقامك واختر نمطًا ثم المس نسخ بجانبه. بعدها الصقه حيث تريد."}, {"question": "هل تعمل على إنستغرام وواتساب؟", "answer": "نعم، في النبذات والأسماء والتعليقات والمحادثات لأنها تقبل نص Unicode."}, {"question": "هل يمكن استخدامها لأرقام الهواتف؟", "answer": "الأفضل لا. قد لا تتعرف قارئات الشاشة والبحث والتعبئة التلقائية عليها كأرقام."}, {"question": "هل المولّد مجاني؟", "answer": "نعم، مجاني بلا تسجيل ويعمل بالكامل في متصفحك."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<NumberFontsPage lang="ar">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">أرقام مزخرفة للنسخ واللصق</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">يستبدل مولّد خطوط الأرقام الأرقام من 0 إلى 9 بنسخ مزخرفة من Unicode: عريض 𝟒𝟎𝟒 أو داخل دائرة ④⓪④ أو داخل مفتاح 4️⃣ أو أس ⁴ أو مخفوض ₄. اكتب «2026» لتظهر كل الأنماط فورًا.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">النتيجة نص عادي مكوّن من رموز <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> فلا حاجة لتثبيت شيء. وإذا كان للنمط أبجديته الخاصة فإن حروف نصك تتغير أيضًا.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">رموز أرقام للنسخ</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">①②③ ❶❷❸ ⑴⑵⑶ ⒈⒉⒊ 1️⃣2️⃣3️⃣ ⁰¹²³ ₀₁₂₃ ➊➋➌ ⓵⓶⓷ ０１２３</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">الأرقام من 0 إلى 9 في الأنماط الشائعة</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗 𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡 𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫 𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿 ⓪①②③④⑤⑥⑦⑧⑨ ⓿❶❷❸❹❺❻❼❽❾</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ما هو خط الأرقام؟</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ليس ملف خط، بل مجموعة رموز Unicode منفصلة تبدو كأرقام مرسومة بشكل آخر. ولأنها رموز فإنها تنتقل مع النص عند النسخ واللصق.</p>
+      <p class="text-text-muted leading-[1.8]">للحروف العريضة انظر <a href="https://aestheticfonts.in/ar/bold/" class="text-primary underline underline-offset-2 hover:no-underline">مولّد النص العريض</a>، وللحروف المستديرة المحاطة بدوائر جرّب <a href="https://aestheticfonts.in/ar/bubble-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط الفقاعات</a>. تركّز هذه الصفحة على الأرقام.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ثلاث عائلات من الأرقام المزخرفة</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ينتمي كل نمط إلى إحدى هذه العائلات، مما يساعد على اختيار المظهر المناسب.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">أرقام منمّقة:</strong> <span class="text-text-muted">الأرقام العريضة وذات الخط المزدوج وبلا زوائد وأحادية المسافة تحافظ على الشكل العادي لكنها تغيّر السماكة أو التصميم.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">أرقام داخل إطارات:</strong> <span class="text-text-muted">الأرقام داخل دائرة ودائرة سوداء وأقواس ومفتاح ونقطة تضع الرقم في شكل. المزيد من الأشكال في <a href="https://aestheticfonts.in/ar/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">صفحة الرموز</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">مرتفعة ومنخفضة:</strong> <span class="text-text-muted">الأس والمخفوض والأرقام الرومانية تقع فوق العدّ العادي أو تحته أو خارجه. وللنص الصغير جدًا انظر <a href="https://aestheticfonts.in/ar/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">النص الصغير</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">شرح أنماط الأرقام</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ستة عشر نمطًا مجمّعة حسب المظهر.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">عريض وخط مزدوج</h3><p class="text-text-muted text-sm leading-[1.7]">أرقام 𝟒𝟎𝟒 سميكة و𝟜𝟘𝟜 بحدود للعناوين والأسماء.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">سانس وأحادي المسافة</h3><p class="text-text-muted text-sm leading-[1.7]">أرقام نظيفة أو بطراز الآلة الكاتبة ومصطفة بدقة.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">أرقام داخل دوائر</h3><p class="text-text-muted text-sm leading-[1.7]">دائرة ودائرة سوداء ودائرة مزدوجة للقوائم والترتيب والخطوات.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">أرقام دينغبات</h3><p class="text-text-muted text-sm leading-[1.7]">دوائر دينغبات سوداء ➊ وبحدود ➀ بإحساس أكثر رسومية.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">أقواس ومفاتيح</h3><p class="text-text-muted text-sm leading-[1.7]">أرقام بين أقواس ⑷ ومع نقطة ⒋ وفي مفتاح 4️⃣ للمخططات والعدّ التنازلي.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">أس ومخفوض ورومانية</h3><p class="text-text-muted text-sm leading-[1.7]">أس ² ومخفوض ₂ وعرض كامل ２ وأرقام رومانية مثل MMXXVI.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">كيف تصنع أرقامًا مزخرفة في أربع خطوات</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">تستغرق ثوانٍ وتعمل بالطريقة نفسها على الهاتف والحاسوب.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">اكتب أرقامك:</strong> <span class="text-text-muted">سنة أو نتيجة أو تاريخ أو أي نص. تبقى الحروف أو تتغير حسب النمط.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">قارن الأنماط:</strong> <span class="text-text-muted">تتحدث الأنماط الستة عشر مباشرة.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">المس نسخ:</strong> <span class="text-text-muted">لمسة واحدة تنسخ النتيجة كاملة.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">الصقه في أي مكان:</strong> <span class="text-text-muted">في النبذة أو التعليق أو القائمة أو اسم المستخدم أو الرسالة.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">أين تبدو الأرقام المزخرفة أجمل</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">استخدمها للأرقام القصيرة الزخرفية، لا للبيانات التي يجب قراءتها بدقة.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">النبذات وأسماء المستخدمين:</strong> <span class="text-text-muted">أضف سنة الميلاد أو رقمًا محظوظًا. وأكمل بـ<a href="https://aestheticfonts.in/ar/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">صانع النبذة</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">القوائم والترتيب:</strong> <span class="text-text-muted">الأرقام داخل دوائر أو مفاتيح تسهّل تصفح الخطوات وأفضل عشرة. راجع <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط أنيقة لنبذات التواصل</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">التواريخ والعدّ التنازلي:</strong> <span class="text-text-muted">ملصقات الفعاليات والذكريات السنوية وتعليقات «باقٍ X يوم».</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">أسماء الألعاب:</strong> <span class="text-text-muted">أرقام في اللقب تبرز في قائمة الأعضاء.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">نصائح لنص رقمي أفضل</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">أبقِ البيانات الحقيقية عادية</h3><p class="text-text-muted text-sm leading-[1.7]">يجب أن تبقى أرقام الهواتف والأسعار والرموز أرقامًا عادية ليقرأها الناس والبحث وقارئات الشاشة.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">اختر النمط حسب المهمة</h3><p class="text-text-muted text-sm leading-[1.7]">الدائرة للخطوات وأحادي المسافة للرموز والأس للعلامات الصغيرة.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">تحقق من المربعات الفارغة</h3><p class="text-text-muted text-sm leading-[1.7]">إن ظهر رقم كمربع فالجهاز لا يملك ذلك الحرف. راجع <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">لماذا تظهر مربعات Unicode</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="ar" heading={"أسئلة شائعة عن مولّد خطوط الأرقام"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</NumberFontsPage>
