@@ -1,34 +1,72 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
+
 const strings = t('ar');
-
-const sections = [
-  {
-    title: 'ما الذي نجمعه',
-    text: 'لا يقوم مولد الخطوط AestheticFonts بتخزين النص الذي تكتبه. تتم كل عملية التحويل مباشرة في متصفحك.',
-  },
-  {
-    title: 'التحليلات',
-    text: 'قد نستخدم تحليلات أساسية تحترم الخصوصية لفهم استخدام الموقع. نحن لا نبيع أي بيانات شخصية لأطراف ثالثة.',
-  },
-];
 ---
-<BaseLayout lang="ar" title={`سياسة الخصوصية — ${strings.site.name}`} description="سياسة الخصوصية الخاصة بـ AestheticFonts." path="/privacy-policy/">
-  <PageHero title="سياسة الخصوصية" subtitle="آخر تحديث: يناير 2026" />
+<BaseLayout lang="ar" title={`سياسة الخصوصية — ${strings.site.name}`} description="سياسة الخصوصية في AestheticFonts: تعرّف على المعلومات التي قد تُجمع، وكيفية استخدامها، وملفات تعريف الارتباط والإعلانات وخيارات الخصوصية." path="/privacy-policy/">
+  <PageHero title="سياسة الخصوصية" subtitle="آخر تحديث: 9 ديسمبر 2026" />
 
-  <section class="wrap py-10 max-w-[680px] mx-auto flex flex-col gap-5">
-    {sections.map((s) => (
-      <div class="card p-5">
-        <h2 class="text-[1.05rem] mb-2">{s.title}</h2>
-        <p class="text-text-muted m-0">{s.text}</p>
-      </div>
-    ))}
+  <section class="wrap py-10 max-w-[820px] mx-auto space-y-6">
+    <section class="space-y-3">
+      <p>نرحب بك في AestheticFonts («الموقع»)، المتاح على <a href="https://aestheticfonts.in/" class="text-purple-600 underline hover:text-purple-700 dark:text-purple-400">https://aestheticfonts.in/</a>. نحترم خصوصيتك ونلتزم بحمايتها. توضح هذه السياسة المعلومات التي قد تُجمع عند زيارة الموقع، وكيفية استخدامها، والخيارات المتاحة لك. باستخدامك الموقع، فإنك توافق على الممارسات الموضحة هنا.</p>
+    </section>
 
-    <p class="text-text-muted text-center mt-2">
-      هل لديك سؤال أو اقتراح؟
-      <a href={getPath('ar', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">1. المعلومات التي لا نجمعها مباشرة</h2>
+      <p>يوفر AestheticFonts أدوات مجانية لإنشاء النصوص وتنسيقها باستخدام محارف Unicode لنسخها ولصقها على منصات مختلفة. لا تحتاج إلى إنشاء حساب أو تقديم اسمك أو بريدك الإلكتروني أو رقم هاتفك لاستخدام الأدوات. تتم معالجة النص الذي تدخله مباشرة في متصفحك، ولا نجمعه أو نخزنه أو نرسله إلى خوادمنا عبر أدوات إنشاء النصوص. لا يلزم التسجيل أو تسجيل الدخول.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">2. المعلومات التي تُجمع تلقائيًا</h2>
+      <p>قد تُجمع تلقائيًا معلومات مثل الصفحات التي تزورها، والروابط التي تنقر عليها، ومدة الاستخدام، وتفاعلاتك مع الأدوات، ونوع المتصفح ونظام التشغيل والجهاز ودقة الشاشة وعنوان IP. وقد يعالج مزودو الاستضافة أو التحليلات أو الإعلانات هذه المعلومات لأغراض الأمان وتحليل الزيارات وتقديم الخدمة.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">3. ملفات تعريف الارتباط وتقنيات التتبع</h2>
+      <p>قد يستخدم الموقع وبعض خدمات الجهات الخارجية ملفات تعريف الارتباط وتقنيات مشابهة لتشغيل الموقع وفهم نشاط الزوار وعرض الإعلانات. ملفات تعريف الارتباط ملفات نصية صغيرة تُحفظ على جهازك. تدعم الملفات الأساسية الوظائف الضرورية، وقد تساعد ملفات التحليلات في فهم الزيارات والاستخدام، وقد تستخدم خدمات مثل Google AdSense ملفات إعلانية لعرض إعلانات ملائمة، بما في ذلك بناءً على زياراتك السابقة. يمكنك إدارة ملفات تعريف الارتباط أو تعطيلها من إعدادات المتصفح، وقد يؤثر ذلك في بعض الميزات. اقرأ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">4. كيفية استخدام المعلومات</h2>
+      <p>قد نستخدم المعلومات لتشغيل AestheticFonts وصيانته، وتحسين أدوات Unicode وأدوات النصوص، وفهم استخدام الموقع، واكتشاف الأخطاء التقنية وإصلاحها، ومراقبة الأداء والزيارات، والحفاظ على الأمان ومنع إساءة الاستخدام، وقياس أداء الإعلانات والتسويق. لا نستخدم النص الذي تدخله في الأدوات للتعرف عليك أو لإنشاء ملفات تعريف شخصية.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">5. خدمات الجهات الخارجية والإعلانات</h2>
+      <p>قد نستعين بمزودي خدمات خارجيين لتشغيل الموقع وتحليل الزيارات وعرض الإعلانات. قد يستخدم Google Analytics ملفات تعريف الارتباط وتقنيات أخرى لمعالجة بيانات الزيارات والتفاعلات. وقد يستخدم Google AdSense وشركاؤه تقنيات مشابهة لجمع معلومات عن زياراتك لهذا الموقع ومواقع أخرى لتقديم إعلانات ملائمة. تخضع هذه الخدمات لسياسات الخصوصية الخاصة بها ولا نتحكم في طريقة معالجتها للمعلومات. يمكنك إدارة تفضيلات الإعلانات عبر <a href="https://myadcenter.google.com/home" target="_blank" rel="noopener noreferrer">إعدادات إعلانات Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">6. مشاركة المعلومات</h2>
+      <p>لا نبيع معلوماتك الشخصية. قد نشارك بعض المعلومات التقنية أو معلومات الاستخدام مع مزودي خدمات موثوقين عند الحاجة لتشغيل الموقع أو تحليل الزيارات أو عرض الإعلانات أو الحفاظ على الأمان. وقد نكشف عن المعلومات إذا تطلبت القوانين المعمول بها أو الإجراءات القانونية أو الطلبات الحكومية الصحيحة ذلك.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">7. روابط الجهات الخارجية</h2>
+      <p>قد يحتوي الموقع على روابط لمواقع أو خدمات أو موارد تابعة لجهات خارجية. عند زيارة موقع خارجي عبر AestheticFonts، تسري ممارسات الخصوصية الخاصة بذلك الموقع. لسنا مسؤولين عن محتواه أو أمانه أو سياسة الخصوصية الخاصة به. ننصحك بمراجعة سياسة الخصوصية قبل مشاركة أي معلومات شخصية.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">8. خصوصية الأطفال</h2>
+      <p>AestheticFonts موقع عام وليس موجّهًا تحديدًا للأطفال دون سن 13 عامًا. لا نجمع عن علم معلومات شخصية من الأطفال عبر أدوات إنشاء النصوص. إذا كنت تعتقد أن طفلًا قد زودنا بمعلومات شخصية، فيرجى التواصل معنا لاتخاذ الإجراءات المناسبة.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">9. أمن البيانات</h2>
+      <p>نتخذ خطوات معقولة لحماية الموقع والمعلومات التي تتم معالجتها عبر خدماتنا. تعالج أدواتنا النص الذي تدخله مباشرة في متصفحك ولا تتطلب رفعه إلى خوادمنا. ومع ذلك، لا يمكن ضمان أمان أي موقع أو نقل عبر الإنترنت بشكل مطلق.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">10. التغييرات على سياسة الخصوصية</h2>
+      <p>قد نحدّث هذه السياسة من وقت لآخر لتعكس التغييرات في الموقع أو الخدمات أو المتطلبات القانونية. سننشر التحديثات على هذه الصفحة وتصبح سارية عند نشرها. ننصحك بمراجعة الصفحة دوريًا.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">11. اتصل بنا</h2>
+      <p>إذا كانت لديك أسئلة أو مخاوف أو طلبات بشأن سياسة الخصوصية، يمكنك التواصل معنا عبر صفحة الاتصال. الموقع: https://aestheticfonts.in/ — <a href="/ar/contact/">صفحة الاتصال</a> — البريد الإلكتروني: <a href="mailto:gopinabhi@gmail.com">gopinabhi@gmail.com</a>.</p>
+    </section>
+
   </section>
 </BaseLayout>

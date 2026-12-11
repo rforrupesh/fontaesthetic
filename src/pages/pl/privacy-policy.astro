@@ -1,34 +1,72 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
+
 const strings = t('pl');
-
-const sections = [
-  {
-    title: "Co zbieramy",
-    text: "AestheticFonts nie przechowuje tekstu wpisywanego w generatorze czcionek. Cała konwersja odbywa się bezpośrednio w Twojej przeglądarce.",
-  },
-  {
-    title: "Analityka",
-    text: "Możemy korzystać z podstawowych, przyjaznych prywatności narzędzi analitycznych, aby zrozumieć sposób korzystania z witryny. Nie sprzedajemy danych osobowych osobom trzecim.",
-  },
-];
 ---
-<BaseLayout lang="pl" title={`Polityka prywatności — ${strings.site.name}`} description="Polityka prywatności AestheticFonts." path="/privacy-policy/">
-  <PageHero title="Polityka prywatności" subtitle="Ostatnia aktualizacja: styczeń 2026" />
+<BaseLayout lang="pl" title={`Polityka prywatności — ${strings.site.name}`} description="Polityka prywatności AestheticFonts: dowiedz się, jakie informacje mogą być zbierane, jak je wykorzystujemy oraz jakie masz możliwości dotyczące plików cookie, reklam i prywatności." path="/privacy-policy/">
+  <PageHero title="Polityka prywatności" subtitle="Ostatnia aktualizacja: 9 grudnia 2026 r." />
 
-  <section class="wrap py-10 max-w-[680px] mx-auto flex flex-col gap-5">
-    {sections.map((s) => (
-      <div class="card p-5">
-        <h2 class="text-[1.05rem] mb-2">{s.title}</h2>
-        <p class="text-text-muted m-0">{s.text}</p>
-      </div>
-    ))}
+  <section class="wrap py-10 max-w-[820px] mx-auto space-y-6">
+    <section class="space-y-3">
+      <p>Witamy w AestheticFonts („Witryna”), dostępnej pod adresem <a href="https://aestheticfonts.in/" class="text-purple-600 underline hover:text-purple-700 dark:text-purple-400">https://aestheticfonts.in/</a>. Szanujemy Twoją prywatność i zobowiązujemy się ją chronić. Niniejsza polityka wyjaśnia, jakie informacje mogą być zbierane podczas odwiedzania Witryny, jak są wykorzystywane i jakie masz możliwości wyboru. Korzystając z AestheticFonts, akceptujesz opisane tu zasady.</p>
+    </section>
 
-    <p class="text-text-muted text-center mt-2">
-      Masz pytanie lub sugestię?
-      <a href={getPath('pl', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">1. Informacje, których nie zbieramy bezpośrednio</h2>
+      <p>AestheticFonts udostępnia bezpłatne generatory tekstu Unicode i narzędzia do stylizacji tekstu, które pozwalają tworzyć tekst do kopiowania i wklejania na różnych platformach. Nie musisz zakładać konta ani podawać imienia i nazwiska, adresu e-mail, numeru telefonu czy innych danych osobowych. Wprowadzony tekst jest przetwarzany bezpośrednio w przeglądarce za pomocą znaków Unicode. Za pośrednictwem generatorów nie zbieramy, nie przechowujemy ani nie wysyłamy tekstu na nasze serwery. Rejestracja i logowanie nie są wymagane.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">2. Informacje zbierane automatycznie</h2>
+      <p>Podczas wizyty mogą być automatycznie zbierane informacje, takie jak odwiedzane strony, kliknięte linki, czas korzystania z Witryny, interakcje z narzędziami, typ przeglądarki, system operacyjny, rodzaj urządzenia, rozdzielczość ekranu i adres IP. Dostawcy hostingu, analityki lub reklam mogą przetwarzać te dane w celu zapewnienia bezpieczeństwa, analizy ruchu i świadczenia usług.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">3. Pliki cookie i technologie śledzące</h2>
+      <p>AestheticFonts i niektóre usługi zewnętrzne mogą używać plików cookie i podobnych technologii, aby zapewnić działanie Witryny, analizować aktywność odwiedzających i wyświetlać reklamy. Pliki cookie to niewielkie pliki tekstowe zapisywane na urządzeniu. Niezbędne pliki cookie obsługują podstawowe funkcje, analityczne pomagają zrozumieć ruch i korzystanie z Witryny, a reklamowe — np. Google AdSense — mogą dobierać reklamy na podstawie wcześniejszych wizyt. Możesz zarządzać plikami cookie lub je wyłączyć w ustawieniach przeglądarki, ale może to wpłynąć na niektóre funkcje. Przeczytaj <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politykę prywatności Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">4. Jak wykorzystujemy informacje</h2>
+      <p>Informacje mogą służyć do obsługi i utrzymania AestheticFonts, ulepszania generatorów Unicode i innych narzędzi tekstowych, analizy sposobu korzystania z Witryny, wykrywania i naprawiania błędów technicznych, monitorowania wydajności i ruchu, zapewniania bezpieczeństwa, zapobiegania nadużyciom oraz mierzenia skuteczności reklam i marketingu. Nie używamy tekstu wpisywanego w generatorach do identyfikowania użytkowników ani tworzenia profili osobistych.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">5. Usługi zewnętrzne i reklamy</h2>
+      <p>Możemy korzystać z usług zewnętrznych dostawców w celu obsługi Witryny, analizy ruchu i wyświetlania reklam. Google Analytics może przetwarzać informacje o ruchu i interakcjach za pomocą plików cookie i innych technologii. Google AdSense i jego partnerzy reklamowi mogą stosować podobne technologie, aby zbierać informacje o wizytach na tej i innych stronach oraz wyświetlać odpowiednie reklamy. Usługi te podlegają własnym politykom prywatności, a my nie kontrolujemy sposobu przetwarzania przez nie danych. Preferencjami reklamowymi możesz zarządzać w <a href="https://myadcenter.google.com/home" target="_blank" rel="noopener noreferrer">Ustawieniach reklam Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">6. Udostępnianie informacji</h2>
+      <p>Nie sprzedajemy Twoich danych osobowych. W razie potrzeby możemy udostępniać wybrane informacje techniczne lub dotyczące korzystania z Witryny zaufanym dostawcom usług, aby obsługiwać Witrynę, analizować ruch, dostarczać reklamy lub dbać o bezpieczeństwo. Możemy również ujawnić informacje, jeśli wymagają tego obowiązujące przepisy, postępowanie prawne lub uzasadnione żądanie organów państwowych.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">7. Linki do stron zewnętrznych</h2>
+      <p>Witryna może zawierać linki do zewnętrznych stron, usług lub zasobów. Po przejściu na stronę zewnętrzną obowiązują jej własne zasady prywatności. Nie odpowiadamy za jej treści, bezpieczeństwo ani politykę prywatności. Zalecamy zapoznanie się z tymi zasadami przed udostępnieniem danych osobowych.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">8. Prywatność dzieci</h2>
+      <p>AestheticFonts to witryna ogólnego przeznaczenia, która nie jest skierowana specjalnie do dzieci poniżej 13 lat. Nie zbieramy świadomie danych osobowych dzieci za pośrednictwem naszych generatorów tekstu. Jeśli uważasz, że dziecko przekazało nam dane osobowe, skontaktuj się z nami, abyśmy mogli podjąć odpowiednie działania.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">9. Bezpieczeństwo danych</h2>
+      <p>Podejmujemy uzasadnione działania, aby chronić Witrynę i informacje przetwarzane za pośrednictwem naszych usług. Narzędzia przetwarzają wpisany tekst bezpośrednio w przeglądarce i nie wymagają przesyłania go na nasze serwery. Nie można jednak zagwarantować pełnego bezpieczeństwa żadnej witryny ani transmisji internetowej.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">10. Zmiany w Polityce prywatności</h2>
+      <p>Możemy okresowo aktualizować tę politykę, aby uwzględnić zmiany w Witrynie, usługach lub wymaganiach prawnych. Aktualizacje będą publikowane na tej stronie i będą obowiązywać od momentu publikacji. Zachęcamy do regularnego sprawdzania tej strony.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">11. Kontakt</h2>
+      <p>W razie pytań, wątpliwości lub próśb dotyczących tej Polityki prywatności skontaktuj się z nami przez stronę kontaktową. Witryna: https://aestheticfonts.in/ — <a href="/pl/contact/">Strona kontaktowa</a> — E-mail: <a href="mailto:gopinabhi@gmail.com">gopinabhi@gmail.com</a>.</p>
+    </section>
+
   </section>
 </BaseLayout>

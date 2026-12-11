@@ -1,34 +1,72 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
+
 const strings = t('ja');
-
-const sections = [
-  {
-    title: "収集する情報",
-    text: "AestheticFontsは、フォントジェネレーターに入力されたテキストを保存しません。変換はすべてお使いのブラウザ上で直接行われます。",
-  },
-  {
-    title: "アクセス解析",
-    text: "サイトの利用状況を把握するため、プライバシーに配慮した基本的なアクセス解析を使用する場合があります。個人データを第三者に販売することはありません。",
-  },
-];
 ---
-<BaseLayout lang="ja" title={`プライバシーポリシー — ${strings.site.name}`} description="AestheticFontsのプライバシーポリシー。" path="/privacy-policy/">
-  <PageHero title="プライバシーポリシー" subtitle="最終更新：2026年1月" />
+<BaseLayout lang="ja" title={`プライバシーポリシー — ${strings.site.name}`} description="AestheticFontsのプライバシーポリシーです。収集される可能性のある情報、その利用方法、Cookie、広告、プライバシーに関する選択肢について説明します。" path="/privacy-policy/">
+  <PageHero title="プライバシーポリシー" subtitle="最終更新日：2026年12月9日" />
 
-  <section class="wrap py-10 max-w-[680px] mx-auto flex flex-col gap-5">
-    {sections.map((s) => (
-      <div class="card p-5">
-        <h2 class="text-[1.05rem] mb-2">{s.title}</h2>
-        <p class="text-text-muted m-0">{s.text}</p>
-      </div>
-    ))}
+  <section class="wrap py-10 max-w-[820px] mx-auto space-y-6">
+    <section class="space-y-3">
+      <p>AestheticFonts（以下「本サイト」）へようこそ。本サイトは <a href="https://aestheticfonts.in/" class="text-purple-600 underline hover:text-purple-700 dark:text-purple-400">https://aestheticfonts.in/</a> でご利用いただけます。私たちはお客様のプライバシーを尊重し、その保護に努めています。このポリシーでは、本サイトへの訪問時に収集される可能性のある情報、その利用方法、お客様が選択できる事項について説明します。本サイトを利用することで、本ポリシーに記載された取り扱いに同意したものとみなされます。</p>
+    </section>
 
-    <p class="text-text-muted text-center mt-2">
-      ご質問やご提案はありますか？
-      <a href={getPath('ja', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">1. 当サイトが直接収集しない情報</h2>
+      <p>AestheticFontsは、さまざまなプラットフォームでコピー＆ペーストできる装飾文字を作成する無料のUnicodeテキストジェネレーターです。利用にアカウント登録は不要で、氏名、メールアドレス、電話番号などの個人情報を入力する必要はありません。入力したテキストはUnicode文字を使用してブラウザー内で直接処理されます。生成ツールを通じて入力テキストを収集、保存したり、当社サーバーへ送信したりすることはありません。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">2. 自動的に収集される情報</h2>
+      <p>本サイトの訪問時に、閲覧ページ、クリックしたリンク、滞在時間、ツールの利用状況、ブラウザーの種類、OS、端末の種類、画面解像度、IPアドレスなどが自動的に収集される場合があります。ホスティング、分析、広告サービスの提供者は、セキュリティ、アクセス分析、サービス提供のためにこれらの情報を処理することがあります。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">3. Cookieとトラッキング技術</h2>
+      <p>本サイトおよび一部の第三者サービスは、サイト機能の提供、訪問者の利用状況の把握、広告表示のためにCookieなどの技術を使用する場合があります。Cookieは端末に保存される小さなテキストファイルです。必須Cookieは基本機能を支え、分析Cookieはアクセスや利用状況の把握に役立ちます。Google AdSenseなどの広告Cookieは、過去の閲覧履歴などに基づく広告表示に使われる場合があります。Cookieはブラウザー設定から管理または無効化できますが、一部機能に影響することがあります。詳しくは<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>をご覧ください。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">4. 情報の利用方法</h2>
+      <p>収集した情報は、AestheticFontsの運営・維持、Unicodeジェネレーターやテキストツールの改善、サイト利用状況の把握、技術的な問題の発見と修正、パフォーマンスやアクセスの監視、セキュリティの維持、不正利用の防止、広告・マーケティング効果の測定に利用する場合があります。ジェネレーターに入力されたテキストを使って利用者を特定したり、個人プロファイルを作成したりすることはありません。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">5. 第三者サービスと広告</h2>
+      <p>サイト運営、アクセス分析、広告表示のために第三者サービスを利用する場合があります。Google AnalyticsはCookieなどを使ってアクセスや利用状況を処理することがあります。Google AdSenseおよび広告パートナーは、本サイトや他のサイトへの訪問情報を収集し、関連性の高い広告を表示するために同様の技術を使用する場合があります。各サービスには独自のプライバシーポリシーがあり、当社はその情報処理を管理していません。広告設定は<a href="https://myadcenter.google.com/home" target="_blank" rel="noopener noreferrer">Google広告設定</a>で管理できます。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">6. 情報の共有</h2>
+      <p>当社は個人情報を販売しません。サイト運営、アクセス分析、広告配信、セキュリティ維持に必要な場合、信頼できるサービス提供者と一部の技術情報や利用情報を共有することがあります。また、適用法令、法的手続き、正当な政府機関からの要請に応じて情報を開示する場合があります。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">7. 第三者サイトへのリンク</h2>
+      <p>本サイトには第三者のウェブサイト、サービス、リソースへのリンクが含まれる場合があります。リンク先を訪問した場合、そのサイト独自のプライバシー慣行が適用されます。当社は第三者サイトのコンテンツ、セキュリティ、プライバシーポリシーについて責任を負いません。個人情報を共有する前に、各サイトのポリシーをご確認ください。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">8. 子どものプライバシー</h2>
+      <p>AestheticFontsは一般向けのサイトであり、13歳未満の子どもを特に対象としていません。テキスト生成ツールを通じて子どもの個人情報を故意に収集することはありません。子どもが個人情報を提供したと思われる場合は、適切な対応を行うためご連絡ください。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">9. データセキュリティ</h2>
+      <p>当社はサイトおよびサービスを通じて処理される情報を保護するため、合理的な対策を講じています。入力テキストはブラウザー内で直接処理され、サーバーへのアップロードは必要ありません。ただし、ウェブサイトやインターネット通信の完全な安全性を保証することはできません。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">10. プライバシーポリシーの変更</h2>
+      <p>サイト、サービス、法的要件の変更に応じて、本ポリシーを随時更新する場合があります。更新内容はこのページに掲載され、公開時点で有効になります。定期的にこのページをご確認ください。</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">11. お問い合わせ</h2>
+      <p>本ポリシーについて質問、懸念、依頼がある場合は、お問い合わせページからご連絡ください。サイト：https://aestheticfonts.in/ — <a href="/ja/contact/">お問い合わせページ</a> — メール：<a href="mailto:gopinabhi@gmail.com">gopinabhi@gmail.com</a>。</p>
+    </section>
+
   </section>
 </BaseLayout>

@@ -1,34 +1,72 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
+
 const strings = t('tr');
-
-const sections = [
-  {
-    title: 'Ne topluyoruz',
-    text: "AestheticFonts, font oluşturucuya girdiğiniz metni saklamaz. Tüm dönüştürme işlemi doğrudan tarayıcınızda gerçekleşir.",
-  },
-  {
-    title: 'Analitik',
-    text: "Site kullanımını anlamak için gizliliğe saygılı, temel analiz araçları kullanabiliriz. Kişisel verileri üçüncü taraflara satmıyoruz.",
-  },
-];
 ---
-<BaseLayout lang="tr" title={`Gizlilik Politikası — ${strings.site.name}`} description="AestheticFonts gizlilik politikası." path="/privacy-policy/">
-  <PageHero title="Gizlilik Politikası" subtitle="Son güncelleme: Ocak 2026" />
+<BaseLayout lang="tr" title={`Gizlilik Politikası — ${strings.site.name}`} description="AestheticFonts Gizlilik Politikası: toplanabilecek bilgiler, bunların nasıl kullanıldığı, çerezler, reklamlar ve gizlilik seçenekleriniz hakkında bilgi edinin." path="/privacy-policy/">
+  <PageHero title="Gizlilik Politikası" subtitle="Son güncelleme: 9 Aralık 2026" />
 
-  <section class="wrap py-10 max-w-[680px] mx-auto flex flex-col gap-5">
-    {sections.map((s) => (
-      <div class="card p-5">
-        <h2 class="text-[1.05rem] mb-2">{s.title}</h2>
-        <p class="text-text-muted m-0">{s.text}</p>
-      </div>
-    ))}
+  <section class="wrap py-10 max-w-[820px] mx-auto space-y-6">
+    <section class="space-y-3">
+      <p><a href="https://aestheticfonts.in/" class="text-purple-600 underline hover:text-purple-700 dark:text-purple-400">https://aestheticfonts.in/</a> adresinde sunulan AestheticFonts’e (“Web Sitesi”) hoş geldiniz. Gizliliğinize saygı duyuyor ve onu korumayı taahhüt ediyoruz. Bu politika, Web Sitesini ziyaret ettiğinizde hangi bilgilerin toplanabileceğini, bunların nasıl kullanıldığını ve hangi seçeneklere sahip olduğunuzu açıklar. AestheticFonts’i kullanarak burada açıklanan uygulamaları kabul etmiş olursunuz.</p>
+    </section>
 
-    <p class="text-text-muted text-center mt-2">
-      Bir sorunuz veya öneriniz mi var?
-      <a href={getPath('tr', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">1. Doğrudan Toplamadığımız Bilgiler</h2>
+      <p>AestheticFonts, farklı platformlarda kopyalayıp yapıştırabileceğiniz metinler oluşturmak için ücretsiz Unicode metin oluşturucuları ve metin biçimlendirme araçları sunar. Araçları kullanmak için hesap açmanız veya adınızı, e-posta adresinizi, telefon numaranızı ya da başka kişisel bilgilerinizi vermeniz gerekmez. Girdiğiniz metin Unicode karakterleri kullanılarak doğrudan tarayıcınızda işlenir. Oluşturma araçları aracılığıyla girdiğiniz metni toplamıyor, saklamıyor veya sunucularımıza göndermiyoruz. Kayıt ya da oturum açma gerekmez.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">2. Otomatik Olarak Toplanan Bilgiler</h2>
+      <p>Web Sitesini ziyaret ettiğinizde görüntülenen sayfalar, tıklanan bağlantılar, sitede geçirilen süre, araçlarla etkileşimler, tarayıcı türü, işletim sistemi, cihaz türü, ekran çözünürlüğü ve IP adresi gibi bilgiler otomatik olarak toplanabilir. Barındırma, analiz veya reklam hizmeti sağlayıcılarımız bu bilgileri güvenlik, trafik analizi ve hizmet sunumu amacıyla işleyebilir.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">3. Çerezler ve İzleme Teknolojileri</h2>
+      <p>AestheticFonts ve bazı üçüncü taraf hizmetleri, sitenin çalışması, ziyaretçi etkinliğinin anlaşılması ve reklam gösterilmesi için çerezler ve benzer teknolojiler kullanabilir. Çerezler cihazınızda saklanan küçük metin dosyalarıdır. Zorunlu çerezler temel işlevleri destekler; analiz çerezleri trafik ve kullanımı anlamaya yardımcı olur. Google AdSense gibi hizmetlerin reklam çerezleri, önceki ziyaretlerinize göre reklam gösterebilir. Çerezleri tarayıcı ayarlarınızdan yönetebilir veya devre dışı bırakabilirsiniz; ancak bazı özellikler etkilenebilir. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a> hakkında daha fazla bilgi edinin.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">4. Bilgileri Nasıl Kullanıyoruz</h2>
+      <p>Bilgileri AestheticFonts’i işletmek ve sürdürmek, Unicode oluşturucularımızı ve diğer metin araçlarımızı geliştirmek, site kullanımını anlamak, teknik hataları bulup düzeltmek, performansı ve trafiği izlemek, güvenliği sağlamak, kötüye kullanımı önlemek ve reklam ile pazarlama performansını ölçmek için kullanabiliriz. Oluşturuculara girdiğiniz metni sizi tanımlamak veya kişisel profil oluşturmak için kullanmayız.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">5. Üçüncü Taraf Hizmetleri ve Reklamlar</h2>
+      <p>Web Sitesini desteklemek, trafiği analiz etmek ve reklam göstermek için üçüncü taraf hizmet sağlayıcılarla çalışabiliriz. Google Analytics, çerezler ve diğer teknolojiler aracılığıyla trafik ve etkileşim bilgilerini işleyebilir. Google AdSense ve reklam ortakları, ilgili reklamlar sunmak amacıyla bu ve diğer sitelere yaptığınız ziyaretler hakkında bilgi toplamak için benzer teknolojiler kullanabilir. Bu hizmetlerin kendi gizlilik politikaları vardır ve bilgileri nasıl işlediklerini kontrol etmiyoruz. Reklam tercihlerinizi <a href="https://myadcenter.google.com/home" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> üzerinden yönetebilirsiniz.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">6. Bilgilerin Paylaşılması</h2>
+      <p>Kişisel bilgilerinizi satmıyoruz. Web Sitesini işletmek, trafiği analiz etmek, reklam sunmak veya güvenliği sağlamak için gerektiğinde bazı teknik veya kullanım bilgilerini güvenilir hizmet sağlayıcılarla paylaşabiliriz. Ayrıca yürürlükteki yasalar, yasal süreçler veya yetkili kamu kurumlarının geçerli talepleri gerektiriyorsa bilgileri açıklayabiliriz.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">7. Üçüncü Taraf Bağlantıları</h2>
+      <p>Web Sitemiz üçüncü taraf web sitelerine, hizmetlerine veya kaynaklarına bağlantılar içerebilir. AestheticFonts üzerinden harici bir siteyi ziyaret ederseniz o sitenin gizlilik uygulamaları geçerli olur. Diğer sitelerin içeriğinden, güvenliğinden veya gizlilik politikalarından sorumlu değiliz. Kişisel bilgilerinizi paylaşmadan önce ilgili politikaları incelemenizi öneririz.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">8. Çocukların Gizliliği</h2>
+      <p>AestheticFonts genel amaçlı bir web sitesidir ve özellikle 13 yaşın altındaki çocuklara yönelik değildir. Metin oluşturma araçlarımız aracılığıyla çocuklardan bilerek kişisel bilgi toplamıyoruz. Bir çocuğun bize kişisel bilgi verdiğini düşünüyorsanız uygun adımları atabilmemiz için lütfen bizimle iletişime geçin.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">9. Veri Güvenliği</h2>
+      <p>Web Sitemizi ve hizmetlerimiz aracılığıyla işlenen bilgileri korumak için makul önlemler alıyoruz. Araçlarımız girdiğiniz metni doğrudan tarayıcınızda işler ve sunucularımıza yüklemenizi gerektirmez. Bununla birlikte hiçbir web sitesi veya internet iletimi için mutlak güvenlik garantisi verilemez.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">10. Bu Gizlilik Politikasındaki Değişiklikler</h2>
+      <p>Web Sitesindeki, hizmetlerimizdeki veya yasal gerekliliklerdeki değişiklikleri yansıtmak için bu politikayı zaman zaman güncelleyebiliriz. Güncellemeler bu sayfada yayımlanır ve yayımlandıkları anda yürürlüğe girer. Bu sayfayı düzenli olarak kontrol etmenizi öneririz.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">11. Bize Ulaşın</h2>
+      <p>Bu Gizlilik Politikası hakkında sorularınız, endişeleriniz veya talepleriniz varsa iletişim sayfamız üzerinden bize ulaşabilirsiniz. Web sitesi: https://aestheticfonts.in/ — <a href="/tr/contact/">İletişim sayfası</a> — E-posta: <a href="mailto:gopinabhi@gmail.com">gopinabhi@gmail.com</a>.</p>
+    </section>
+
   </section>
 </BaseLayout>

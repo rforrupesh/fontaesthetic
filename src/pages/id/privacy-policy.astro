@@ -1,34 +1,72 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
+
 const strings = t('id');
-
-const sections = [
-  {
-    title: "Apa yang kami kumpulkan",
-    text: "AestheticFonts tidak menyimpan teks yang Anda ketik di generator font. Seluruh proses konversi terjadi langsung di browser Anda.",
-  },
-  {
-    title: "Analitik",
-    text: "Kami dapat menggunakan analitik dasar yang menjaga privasi untuk memahami penggunaan situs. Kami tidak menjual data pribadi kepada pihak ketiga.",
-  },
-];
 ---
-<BaseLayout lang="id" title={`Kebijakan Privasi — ${strings.site.name}`} description="Kebijakan privasi AestheticFonts." path="/privacy-policy/">
-  <PageHero title="Kebijakan Privasi" subtitle="Terakhir diperbarui: Januari 2026" />
+<BaseLayout lang="id" title={`Kebijakan Privasi — ${strings.site.name}`} description="Kebijakan Privasi AestheticFonts: pelajari informasi yang mungkin dikumpulkan, cara penggunaannya, cookie, iklan, dan pilihan privasi Anda." path="/privacy-policy/">
+  <PageHero title="Kebijakan Privasi" subtitle="Terakhir diperbarui: 9 Desember 2026" />
 
-  <section class="wrap py-10 max-w-[680px] mx-auto flex flex-col gap-5">
-    {sections.map((s) => (
-      <div class="card p-5">
-        <h2 class="text-[1.05rem] mb-2">{s.title}</h2>
-        <p class="text-text-muted m-0">{s.text}</p>
-      </div>
-    ))}
+  <section class="wrap py-10 max-w-[820px] mx-auto space-y-6">
+    <section class="space-y-3">
+      <p>Selamat datang di AestheticFonts (“Situs”), yang tersedia di <a href="https://aestheticfonts.in/" class="text-purple-600 underline hover:text-purple-700 dark:text-purple-400">https://aestheticfonts.in/</a>. Kami menghormati privasi Anda dan berkomitmen untuk melindunginya. Kebijakan ini menjelaskan informasi yang mungkin dikumpulkan saat Anda mengunjungi Situs, cara penggunaannya, serta pilihan yang tersedia bagi Anda. Dengan menggunakan AestheticFonts, Anda menyetujui praktik yang dijelaskan di sini.</p>
+    </section>
 
-    <p class="text-text-muted text-center mt-2">
-      Punya pertanyaan atau saran?
-      <a href={getPath('id', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">1. Informasi yang Tidak Kami Kumpulkan Secara Langsung</h2>
+      <p>AestheticFonts menyediakan generator teks Unicode dan alat gaya teks gratis untuk membuat teks yang dapat disalin dan ditempel di berbagai platform. Anda tidak perlu membuat akun atau memberikan nama, alamat email, nomor telepon, maupun detail pribadi lainnya. Teks yang Anda masukkan diproses langsung di browser menggunakan karakter Unicode. Melalui alat generator, kami tidak mengumpulkan, menyimpan, atau mengirim teks masukan Anda ke server kami. Pendaftaran dan login tidak diperlukan.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">2. Informasi yang Dikumpulkan Secara Otomatis</h2>
+      <p>Saat Anda mengunjungi Situs, informasi seperti halaman yang dibuka, tautan yang diklik, durasi kunjungan, interaksi dengan alat, jenis browser, sistem operasi, jenis perangkat, resolusi layar, dan alamat IP dapat dikumpulkan secara otomatis. Penyedia hosting, analitik, atau iklan dapat memproses informasi ini untuk keamanan, analisis lalu lintas, dan penyediaan layanan.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">3. Cookie dan Teknologi Pelacakan</h2>
+      <p>AestheticFonts dan layanan pihak ketiga dapat menggunakan cookie serta teknologi serupa untuk menjalankan situs, memahami aktivitas pengunjung, dan menampilkan iklan. Cookie adalah file teks kecil yang disimpan di perangkat Anda. Cookie penting mendukung fungsi dasar; cookie analitik membantu memahami lalu lintas dan penggunaan situs. Cookie iklan dari Google AdSense atau layanan lain dapat digunakan untuk menampilkan iklan berdasarkan kunjungan Anda sebelumnya. Anda dapat mengelola atau menonaktifkan cookie melalui pengaturan browser, tetapi beberapa fitur mungkin terpengaruh. Baca <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">4. Cara Kami Menggunakan Informasi</h2>
+      <p>Informasi dapat digunakan untuk menjalankan dan memelihara AestheticFonts, meningkatkan generator Unicode dan alat teks, memahami penggunaan Situs, menemukan dan memperbaiki masalah teknis, memantau kinerja dan lalu lintas, menjaga keamanan, mencegah penyalahgunaan, serta mengukur kinerja iklan dan pemasaran. Kami tidak menggunakan teks yang Anda masukkan ke generator untuk mengidentifikasi Anda atau membuat profil pribadi.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">5. Layanan Pihak Ketiga dan Iklan</h2>
+      <p>Kami dapat menggunakan penyedia layanan pihak ketiga untuk mendukung Situs, menganalisis lalu lintas, dan menampilkan iklan. Google Analytics dapat memproses informasi lalu lintas dan interaksi melalui cookie serta teknologi lain. Google AdSense dan mitra iklannya dapat menggunakan teknologi serupa untuk mengumpulkan informasi kunjungan Anda ke Situs ini dan situs lain guna menampilkan iklan yang relevan. Layanan tersebut memiliki kebijakan privasi sendiri dan kami tidak mengendalikan pemrosesan datanya. Kelola preferensi melalui <a href="https://myadcenter.google.com/home" target="_blank" rel="noopener noreferrer">Pengaturan Iklan Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">6. Pembagian Informasi</h2>
+      <p>Kami tidak menjual informasi pribadi Anda. Kami dapat membagikan informasi teknis atau penggunaan tertentu kepada penyedia layanan tepercaya jika diperlukan untuk menjalankan Situs, menganalisis lalu lintas, menyediakan iklan, atau menjaga keamanan. Kami juga dapat mengungkapkan informasi jika diwajibkan oleh hukum, proses hukum, atau permintaan resmi pemerintah yang sah.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">7. Tautan Pihak Ketiga</h2>
+      <p>Situs kami dapat berisi tautan ke situs web, layanan, atau sumber daya pihak ketiga. Jika Anda mengunjungi situs eksternal melalui AestheticFonts, praktik privasi situs tersebut yang berlaku. Kami tidak bertanggung jawab atas konten, keamanan, atau kebijakan privasi situs lain. Sebaiknya tinjau kebijakan mereka sebelum membagikan informasi pribadi.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">8. Privasi Anak</h2>
+      <p>AestheticFonts adalah situs umum dan tidak secara khusus ditujukan kepada anak-anak di bawah usia 13 tahun. Kami tidak dengan sengaja mengumpulkan informasi pribadi anak melalui alat pembuat teks. Jika Anda yakin seorang anak telah memberikan informasi pribadi kepada kami, hubungi kami agar kami dapat mengambil tindakan yang sesuai.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">9. Keamanan Data</h2>
+      <p>Kami mengambil langkah yang wajar untuk melindungi Situs dan informasi yang diproses melalui layanan kami. Alat kami memproses teks masukan langsung di browser dan tidak mengharuskan Anda mengunggahnya ke server kami. Namun, tidak ada situs web atau transmisi internet yang dapat dijamin sepenuhnya aman.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">10. Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui kebijakan ini dari waktu ke waktu untuk mencerminkan perubahan pada Situs, layanan, atau persyaratan hukum. Pembaruan akan diterbitkan di halaman ini dan berlaku sejak dipublikasikan. Kami menyarankan Anda memeriksa halaman ini secara berkala.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">11. Hubungi Kami</h2>
+      <p>Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait Kebijakan Privasi ini, hubungi kami melalui halaman kontak. Situs web: https://aestheticfonts.in/ — <a href="/id/contact/">Halaman Kontak</a> — Email: <a href="mailto:gopinabhi@gmail.com">gopinabhi@gmail.com</a>.</p>
+    </section>
+
   </section>
 </BaseLayout>

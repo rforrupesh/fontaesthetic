@@ -1,34 +1,72 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
+
 const strings = t('vi');
-
-const sections = [
-  {
-    title: "Chúng tôi thu thập gì",
-    text: "AestheticFonts không lưu văn bản bạn nhập vào trình tạo phông chữ. Mọi quá trình chuyển đổi diễn ra trực tiếp trong trình duyệt của bạn.",
-  },
-  {
-    title: "Phân tích",
-    text: "Chúng tôi có thể sử dụng công cụ phân tích cơ bản, thân thiện với quyền riêng tư để hiểu cách trang web được sử dụng. Chúng tôi không bán dữ liệu cá nhân cho bên thứ ba.",
-  },
-];
 ---
-<BaseLayout lang="vi" title={`Chính sách bảo mật — ${strings.site.name}`} description="Chính sách bảo mật của AestheticFonts." path="/privacy-policy/">
-  <PageHero title="Chính sách bảo mật" subtitle="Cập nhật lần cuối: Tháng 1 năm 2026" />
+<BaseLayout lang="vi" title={`Chính sách quyền riêng tư — ${strings.site.name}`} description="Chính sách quyền riêng tư của AestheticFonts: tìm hiểu thông tin có thể được thu thập, cách sử dụng, cookie, quảng cáo và các lựa chọn về quyền riêng tư của bạn." path="/privacy-policy/">
+  <PageHero title="Chính sách quyền riêng tư" subtitle="Cập nhật lần cuối: ngày 9 tháng 12 năm 2026" />
 
-  <section class="wrap py-10 max-w-[680px] mx-auto flex flex-col gap-5">
-    {sections.map((s) => (
-      <div class="card p-5">
-        <h2 class="text-[1.05rem] mb-2">{s.title}</h2>
-        <p class="text-text-muted m-0">{s.text}</p>
-      </div>
-    ))}
+  <section class="wrap py-10 max-w-[820px] mx-auto space-y-6">
+    <section class="space-y-3">
+      <p>Chào mừng bạn đến với AestheticFonts (“Trang web”), tại <a href="https://aestheticfonts.in/" class="text-purple-600 underline hover:text-purple-700 dark:text-purple-400">https://aestheticfonts.in/</a>. Chúng tôi tôn trọng quyền riêng tư và cam kết bảo vệ quyền riêng tư của bạn. Chính sách này giải thích thông tin nào có thể được thu thập khi bạn truy cập Trang web, cách thông tin được sử dụng và những lựa chọn bạn có. Khi sử dụng AestheticFonts, bạn đồng ý với các hoạt động được mô tả trong chính sách này.</p>
+    </section>
 
-    <p class="text-text-muted text-center mt-2">
-      Bạn có câu hỏi hoặc đề xuất?
-      <a href={getPath('vi', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">1. Thông tin chúng tôi không trực tiếp thu thập</h2>
+      <p>AestheticFonts cung cấp các công cụ tạo văn bản Unicode và kiểu chữ miễn phí để bạn tạo văn bản có thể sao chép và dán trên nhiều nền tảng. Bạn không cần tạo tài khoản hoặc cung cấp tên, địa chỉ email, số điện thoại hay thông tin cá nhân khác. Văn bản bạn nhập được xử lý trực tiếp trong trình duyệt bằng ký tự Unicode. Thông qua các công cụ tạo văn bản, chúng tôi không thu thập, lưu trữ hoặc gửi nội dung bạn nhập đến máy chủ. Bạn không cần đăng ký hoặc đăng nhập.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">2. Thông tin được thu thập tự động</h2>
+      <p>Khi bạn truy cập Trang web, một số thông tin có thể được thu thập tự động, chẳng hạn như trang đã xem, liên kết đã nhấp, thời gian truy cập, tương tác với công cụ, loại trình duyệt, hệ điều hành, loại thiết bị, độ phân giải màn hình và địa chỉ IP. Nhà cung cấp dịch vụ lưu trữ, phân tích hoặc quảng cáo có thể xử lý thông tin này nhằm bảo mật, phân tích lưu lượng và cung cấp dịch vụ.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">3. Cookie và công nghệ theo dõi</h2>
+      <p>AestheticFonts và một số dịch vụ bên thứ ba có thể sử dụng cookie và công nghệ tương tự để vận hành Trang web, tìm hiểu hoạt động của khách truy cập và hiển thị quảng cáo. Cookie là các tệp văn bản nhỏ được lưu trên thiết bị của bạn. Cookie thiết yếu hỗ trợ chức năng cơ bản; cookie phân tích giúp hiểu lưu lượng và cách sử dụng trang. Cookie quảng cáo từ Google AdSense hoặc dịch vụ khác có thể hiển thị quảng cáo dựa trên các lần truy cập trước đây. Bạn có thể quản lý hoặc tắt cookie trong cài đặt trình duyệt, nhưng một số tính năng có thể bị ảnh hưởng. Xem <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">4. Cách chúng tôi sử dụng thông tin</h2>
+      <p>Thông tin có thể được sử dụng để vận hành và duy trì AestheticFonts, cải thiện công cụ tạo Unicode và các công cụ văn bản khác, tìm hiểu cách khách truy cập sử dụng Trang web, phát hiện và sửa lỗi kỹ thuật, theo dõi hiệu suất và lưu lượng, duy trì bảo mật, ngăn chặn việc sử dụng sai mục đích và đo lường hiệu quả quảng cáo cũng như tiếp thị. Chúng tôi không sử dụng văn bản bạn nhập vào công cụ để xác định danh tính hoặc tạo hồ sơ cá nhân.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">5. Dịch vụ bên thứ ba và quảng cáo</h2>
+      <p>Chúng tôi có thể hợp tác với nhà cung cấp bên thứ ba để hỗ trợ Trang web, phân tích lưu lượng và hiển thị quảng cáo. Google Analytics có thể xử lý thông tin về lưu lượng và tương tác bằng cookie cùng các công nghệ khác. Google AdSense và đối tác quảng cáo có thể sử dụng công nghệ tương tự để thu thập thông tin về lượt truy cập của bạn vào trang này và các trang khác nhằm cung cấp quảng cáo phù hợp. Các dịch vụ này có chính sách quyền riêng tư riêng và chúng tôi không kiểm soát cách họ xử lý thông tin. Bạn có thể quản lý tùy chọn quảng cáo tại <a href="https://myadcenter.google.com/home" target="_blank" rel="noopener noreferrer">Cài đặt quảng cáo Google</a>.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">6. Chia sẻ thông tin</h2>
+      <p>Chúng tôi không bán thông tin cá nhân của bạn. Khi cần thiết, chúng tôi có thể chia sẻ một số thông tin kỹ thuật hoặc thông tin sử dụng với nhà cung cấp dịch vụ đáng tin cậy để vận hành Trang web, phân tích lưu lượng, cung cấp quảng cáo hoặc duy trì bảo mật. Chúng tôi cũng có thể tiết lộ thông tin nếu luật hiện hành, thủ tục pháp lý hoặc yêu cầu hợp lệ của cơ quan nhà nước yêu cầu.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">7. Liên kết của bên thứ ba</h2>
+      <p>Trang web có thể chứa liên kết đến trang web, dịch vụ hoặc tài nguyên của bên thứ ba. Nếu bạn truy cập trang bên ngoài thông qua AestheticFonts, các quy định về quyền riêng tư của trang đó sẽ được áp dụng. Chúng tôi không chịu trách nhiệm về nội dung, bảo mật hoặc chính sách quyền riêng tư của các trang khác. Bạn nên xem lại chính sách của họ trước khi chia sẻ thông tin cá nhân.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">8. Quyền riêng tư của trẻ em</h2>
+      <p>AestheticFonts là trang web dành cho mục đích chung và không hướng cụ thể đến trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em thông qua công cụ tạo văn bản. Nếu bạn cho rằng trẻ em đã cung cấp thông tin cá nhân cho chúng tôi, vui lòng liên hệ để chúng tôi có thể thực hiện các bước phù hợp.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">9. Bảo mật dữ liệu</h2>
+      <p>Chúng tôi thực hiện các biện pháp hợp lý để bảo vệ Trang web và thông tin được xử lý thông qua dịch vụ. Công cụ xử lý văn bản bạn nhập trực tiếp trong trình duyệt và không yêu cầu tải văn bản lên máy chủ. Tuy nhiên, không trang web hoặc đường truyền Internet nào có thể được bảo đảm an toàn tuyệt đối.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">10. Thay đổi chính sách quyền riêng tư</h2>
+      <p>Chúng tôi có thể cập nhật chính sách này theo thời gian để phản ánh những thay đổi của Trang web, dịch vụ hoặc yêu cầu pháp lý. Các bản cập nhật sẽ được đăng trên trang này và có hiệu lực khi được công bố. Chúng tôi khuyến khích bạn kiểm tra trang này định kỳ.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">11. Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có câu hỏi, thắc mắc hoặc yêu cầu liên quan đến Chính sách quyền riêng tư này, hãy liên hệ với chúng tôi qua trang liên hệ. Trang web: https://aestheticfonts.in/ — <a href="/vi/contact/">Trang liên hệ</a> — Email: <a href="mailto:gopinabhi@gmail.com">gopinabhi@gmail.com</a>.</p>
+    </section>
+
   </section>
 </BaseLayout>
