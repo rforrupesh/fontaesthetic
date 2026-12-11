@@ -64,7 +64,7 @@ For an exact match, open the official artwork in an image editor and use the eye
 
 Pricedown is the one to try first. If you can't use it, or want a different flavor, these free options get you most of the way there:
 
-- **Bangers:** comic-style and punchy. Good for energetic thumbnails.
+- **Bangers:** comic-style , [fonts memers use](https://aestheticfonts.in/blog/classic-meme-fonts/) and punchy. Good for energetic thumbnails.
 - **Bebas Neue:** clean and condensed. Looks modern and tidy.
 - **Anton:** very tall and heavy. Great for headlines.
 - **Lilita One:** rounded and friendly. Closest to Pricedown's playful feel.

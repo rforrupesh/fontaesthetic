@@ -54,7 +54,7 @@ You can also try bubble letters, gothic fonts, and other fancy text styles. Expe
 
 ## Tips for Using Copy and Paste Fonts in Your Social Media Bio
 
-Using fancy fonts everywhere can make your bio difficult to read. It is better to style your name, a short heading, or one important line while keeping the remaining information simple.
+Using fancy fonts everywhere can make your bio difficult to read. It is better to style your name, [a short meme](https://aestheticfonts.in/blog/classic-meme-fonts/), or one important line while keeping the remaining information simple.
 
 Remember that these are Unicode characters, not traditional font files. Some older phones, apps, or devices may not display every character correctly. Always check your updated bio from another device to see how it looks.
 
