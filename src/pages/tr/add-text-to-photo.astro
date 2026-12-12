@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (tr). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'tr';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Fotoğrafa Yazı Yazma Online, Ücretsiz ve Filigransız";
+const description = "Fotoğrafa online ve ücretsiz yazı ekle. 65 Google yazı tipi, kontur, gölge ve renkler; tam kalitede indir. Giriş yok, filigran yok, fotoğraf yüklenmez.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Fotoğrafa yazı yazma", url: pageUrl },
+];
+
+const faqs = [{"question": "Bu araç gerçekten ücretsiz mi?", "answer": "Evet, %100 ücretsiz ve gizli sınır yok. İstediğin kadar yazı katmanı ekleyip ihtiyacın kadar resim indirebilirsin. Premium plan, deneme veya kredi kartı yok."}, {"question": "Resmimde filigran olacak mı?", "answer": "Hayır. İndirdiğin resimde yalnızca fotoğrafın ve yazın bulunur. Logo, filigran veya marka eklemeyiz."}, {"question": "Hesap oluşturmam veya giriş yapmam gerekir mi?", "answer": "Hayır. Sayfayı aç, fotoğraf seç ve yazmaya başla. Kaydolacak bir şey yok."}, {"question": "Fotoğrafım sunucunuza yükleniyor mu?", "answer": "Hayır. Düzenleyici tamamen tarayıcında çalışır. Fotoğraf cihazındaki bir tuvale çizilir ve sunucularımıza asla gönderilmez."}, {"question": "Hangi yazı tiplerini kullanabilirim?", "answer": "Poppins, Montserrat, Playfair Display, Anton, Pacifico ve Great Vibes gibi tırnaksız, tırnaklı, gösterişli, el yazısı ve eş aralıklı stilleri içeren 65 popüler Google yazı tipi. Ada göre ara veya kategoriye göre filtrele."}, {"question": "Hangi resim biçimlerini yükleyip indirebilirim?", "answer": "JPG, PNG ve WebP fotoğrafları (ve tarayıcının desteklediği diğer biçimleri) açabilir, sonucu PNG, JPG veya WebP olarak indirebilirsin. PNG en iyi kaliteyi, JPG ve WebP daha küçük dosyalar verir."}, {"question": "Telefonda çalışır mı?", "answer": "Evet. Araç masaüstü kadar mobil için de yapıldı. Seçmek için yazıya dokun, sürükleyerek taşı ve köşe tutamaçlarıyla parmağınla boyutlandırıp döndür."}, {"question": "İndirilen resim orijinal fotoğraftan düşük kalitede mi olur?", "answer": "Hayır. Hızlı bir önizleme üzerinde düzenlersin ama indirme fotoğrafının orijinal boyutunda üretilir. Yaklaşık 16 megapikselden büyük resimler, tüm tarayıcılar dışa aktarabilsin diye hafifçe küçültülür."}, {"question": "Birden fazla yazı ekleyebilir miyim?", "answer": "Evet. Yazı ekle'ye istediğin kadar bas. Her yazının kendi yazı tipi, boyutu, rengi, efektleri ve konumu vardır; çoğaltabilir, sıralayabilir, geri alıp yineleyebilirsin."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Fotoğrafa Yazı Ekle",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Birden fazla yazı katmanı", "Sürükle, boyutlandır, döndür", "65 Google yazı tipi", "Kontur, gölge ve arka plan", "Hazır stiller", "Geri al ve yinele", "Tam kalite dışa aktarma"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Fotoğrafa online yazı nasıl eklenir",
+  step: [{"@type": "HowToStep", "name": "Fotoğraf yükle", "text": "Bir resmi sayfaya sürükle, Fotoğraf yükle'ye bas veya Ctrl+V ile yapıştır. Örnek arka planlardan birini de deneyebilirsin."}, {"@type": "HowToStep", "name": "Yazını yaz", "text": "Yazı sekmesinde metni düzenle. Birden fazla satır için yeni satır kullan, sonra yazıyı fotoğrafta istediğin yere sürükle."}, {"@type": "HowToStep", "name": "Yazı tipi ve renk seç", "text": "Yazı tipleri sekmesinde ara veya kategoriye göre filtrele, sonra boyut, renk, kalın, italik ve hizalamayı ayarla."}, {"@type": "HowToStep", "name": "Efekt ekle", "text": "Efektler'de kontur, yumuşak gölge veya arka plan kutusu aç. Saydamlık, döndürme, harf aralığı ve satır yüksekliğini ayarla ya da Hazır stiller'den birine dokun."}, {"@type": "HowToStep", "name": "İndir", "text": "PNG, JPG veya WebP seç ve İndir'e bas. Resim tam kalitede ve filigransız kaydedilir."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Fotoğrafa Yazı Ekleme: Online, Ücretsiz ve Filigransız</h2>
+    <p><strong>Fotoğrafa yazı ekleme</strong> aracımız, herhangi bir resme doğrudan tarayıcıda yazı yazmanı sağlar. Resmi yükle, yazını yaz, <strong>65 Google yazı tipi</strong> arasından seç, rengi ve efektleri ayarla ve sonucu indir. <strong>Giriş yok</strong>, <strong>filigran yok</strong> ve kurulacak bir şey yok.</p>
+    <p>Her şey cihazında çalışır: fotoğrafın <strong>asla bir sunucuya yüklenmez</strong>. Hızlıdır ve kişisel resimlerini gizli tutar. Fotoğrafa söz yazma, altyazı, mizah görseli, kapak resmi, davetiye, etiket ve resim üzerine her türlü yazı için uygundur.</p>
+
+    <h2>Fotoğrafa Yazı Yazma: 5 Adımda</h2>
+    <ol>
+      <li><strong>Fotoğraf yükle.</strong> Bir resmi sayfaya sürükle, <em>Fotoğraf yükle</em>'ye bas veya <code>Ctrl+V</code> ile yapıştır. Örnek arka planlardan birini de deneyebilirsin.</li>
+      <li><strong>Yazını yaz.</strong> <em>Yazı</em> sekmesinde metni düzenle. Birden fazla satır için yeni satır kullan, sonra yazıyı fotoğrafta istediğin yere sürükle.</li>
+      <li><strong>Yazı tipi ve renk seç.</strong> <em>Yazı tipleri</em> sekmesinde ara veya kategoriye göre filtrele, sonra boyut, renk, kalın, italik ve hizalamayı ayarla.</li>
+      <li><strong>Efekt ekle.</strong> <em>Efektler</em>'de kontur, yumuşak gölge veya arka plan kutusu aç. Saydamlık, döndürme, harf aralığı ve satır yüksekliğini ayarla ya da <em>Hazır stiller</em>'den birine dokun.</li>
+      <li><strong>İndir.</strong> PNG, JPG veya WebP seç ve <em>İndir</em>'e bas. Resim tam kalitede ve filigransız kaydedilir.</li>
+    </ol>
+
+    <h2>Bu fotoğraf yazı düzenleyicisiyle neler yapabilirsin</h2>
+    <ul>
+      <li><strong>Birden fazla yazı katmanı:</strong> istediğin kadar yazı ekle, her birinin kendi yazı tipi ve stili olsun.</li>
+      <li><strong>Sürükle, boyutlandır, döndür:</strong> yazıyı fare veya parmakla taşı, köşe tutamaçlarıyla boyutlandır, yuvarlak tutamaçla döndür.</li>
+      <li><strong>65 Google yazı tipi:</strong> tırnaksız, tırnaklı, gösterişli, el yazısı ve eş aralıklı yazı tipleri, yalnızca gerektiğinde yüklenir.</li>
+      <li><strong>Kontur, gölge ve arka plan:</strong> yoğun fotoğraflarda yazıyı okunur tut.</li>
+      <li><strong>Hazır stiller:</strong> Mizah, Estetik, Neon, Alıntı, Retro ve Zarif gibi tek dokunuşluk stiller.</li>
+      <li><strong>Geri al ve yinele:</strong> özgürce dene. Kısayollar: <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, çoğaltmak için <code>Ctrl+D</code>, silmek için <code>Delete</code>.</li>
+      <li><strong>Tam kalite dışa aktarma:</strong> fotoğrafının orijinal çözünürlüğünde PNG, JPG veya WebP.</li>
+    </ul>
+
+    <h2>Fotoğrafa Yazmak İçin En İyi Yazı Tipleri</h2>
+    <p>Doğru yazı tipi bir resmin havasını tamamen değiştirir. Listeden güvenilir birkaç seçenek ve ne zaman kullanılacağı:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Yazı tipi</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Stil</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">En uygun</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Kalın gösterişli</td><td class="py-2.5 px-4 text-text-muted">Mizah görselleri, kapak resimleri, büyük başlıklar</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Temiz tırnaksız</td><td class="py-2.5 px-4 text-text-muted">Modern altyazılar, posterler, başlıklar</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Zarif tırnaklı</td><td class="py-2.5 px-4 text-text-muted">Alıntılar, düğün ve seyahat fotoğrafları</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Samimi el yazısı</td><td class="py-2.5 px-4 text-text-muted">Yaz, yemek ve yaşam tarzı paylaşımları</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Resmi kaligrafi</td><td class="py-2.5 px-4 text-text-muted">Davetiyeler, isimler, tebrikler</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">El yazısı</td><td class="py-2.5 px-4 text-text-muted">Kişisel notlar ve günlük tarzı altyazılar</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Eş aralıklı</td><td class="py-2.5 px-4 text-text-muted">Teknoloji, kod ve retro görünümler</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Daha fazla fikir mi istiyorsun? <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">Doğru yazı tipi stilini seçme rehberimiz</a> yazı tipini mesajına nasıl uyduracağını anlatır.</p>
+
+    <h2>Kolay Okunan Yazı İçin İpuçları</h2>
+    <ul>
+      <li><strong>Kontrast kullan.</strong> Koyu alanda beyaz ya da açık alanda koyu yazı en rahat okunur. Fotoğraf karmaşıksa kontur, gölge veya yarı saydam arka plan kutusu ekle.</li>
+      <li><strong>Yazıyı sakin alanlara yerleştir.</strong> Gökyüzü, duvar, su ve bulanık arka planlar yüzlerden ve ayrıntılı desenlerden daha iyidir.</li>
+      <li><strong>Yazı tiplerini sınırla.</strong> En fazla iki tane (örneğin biri kalın, biri el yazısı) düzenli görünür. Fazlası dağınık olur.</li>
+      <li><strong>Kısa tut.</strong> Birkaç güçlü kelime bir paragraftan iyidir. Ana kelimeyi büyüt, gerisini küçült.</li>
+      <li><strong>Kenarlara dikkat et.</strong> Instagram, WhatsApp veya YouTube fotoğrafı kırptığında yazı kesilmesin diye biraz boşluk bırak.</li>
+      <li><strong>Harf aralığını dene.</strong> Küçük büyük harfli bir satırda geniş aralık şık durur, sıkı aralık kalın gösterişli yazı tiplerine uyar.</li>
+    </ul>
+
+    <h2>Fotoğrafa Yazının Popüler Kullanımları</h2>
+    <ul>
+      <li><strong>Sosyal medya paylaşımları ve hikâyeler:</strong> Instagram, Facebook, Pinterest ve WhatsApp durumu için sözler, altyazılar ve duyurular.</li>
+      <li><strong>Mizah görselleri:</strong> Mizah hazır stilini kullan: siyah konturlu kalın beyaz yazı.</li>
+      <li><strong>YouTube kapak resimleri ve blog görselleri:</strong> dikkat çeken büyük başlıklar.</li>
+      <li><strong>Tebrikler ve davetiyeler:</strong> doğum günleri, düğünler, bayramlar ve teşekkür kartları.</li>
+      <li><strong>İş ve okul:</strong> ürün etiketleri, basit posterler, sertifikalar ve ders projeleri.</li>
+      <li><strong>Kişisel:</strong> bir anıya tarih, yer veya altyazı ekle.</li>
+    </ul>
+    <p>Bunun yerine biyografiye veya yoruma kopyalayıp yapıştıracağın şık yazı istiyorsan 500'den fazla stile sahip <a href="https://aestheticfonts.in/tr/">yazı tipi oluşturucumuzu</a> dene.</p>
+
+    <h2>Neden hesap isteyen bir düzenleyici yerine bu araç?</h2>
+    <p>Birçok online düzenleyici kayıt ister, ücretsiz indirmeleri sınırlar veya sonuca kendi logosunu basar. Bu araç tam tersini yapar: anında açılır, hesapsız çalışır ve temiz bir dosya verir. Fotoğrafın boyunca cihazında kalır; sonradan silinecek bir şey ve gizlilik riski yoktur.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"Fotoğrafa Yazı Yazma SSS"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

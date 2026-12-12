@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (ar). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'ar';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "كتابة نص على صورة أونلاين مجانًا بدون علامة مائية";
+const description = "اكتب نصًا على صورة أونلاين مجانًا. 65 خط Google وإطار وظل وألوان، ونزّل بجودة كاملة. بدون تسجيل دخول أو علامة مائية أو رفع للصورة.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "كتابة نص على صورة", url: pageUrl },
+];
+
+const faqs = [{"question": "هل هذه الأداة مجانية فعلًا؟", "answer": "نعم، مجانية 100% بلا حدود مخفية. يمكنك إضافة أي عدد من طبقات النص وتنزيل ما تحتاجه من الصور. بلا خطة مدفوعة أو تجربة أو بطاقة ائتمان."}, {"question": "هل ستحمل صورتي علامة مائية؟", "answer": "لا. الصورة المنزّلة تحتوي صورتك ونصك فقط. لا نضيف أبدًا شعارًا أو علامة مائية أو هوية تجارية."}, {"question": "هل أحتاج إلى إنشاء حساب أو تسجيل الدخول؟", "answer": "لا. افتح الصفحة واختر صورة وابدأ الكتابة. لا شيء للتسجيل."}, {"question": "هل تُرفع صورتي إلى خادمكم؟", "answer": "لا. يعمل المحرر بالكامل في متصفحك. تُرسم الصورة على لوحة داخل جهازك ولا تُرسل أبدًا إلى خوادمنا."}, {"question": "ما الخطوط التي يمكنني استخدامها؟", "answer": "65 خط Google شائعًا، منها الخطوط بلا زوائد وبزوائد والزخرفية والمخطوطة وأحادية المسافة مثل Poppins وMontserrat وPlayfair Display وAnton وPacifico وGreat Vibes. ابحث بالاسم أو صفِّ حسب الفئة."}, {"question": "ما صيغ الصور التي يمكنني رفعها وتنزيلها؟", "answer": "يمكنك فتح صور JPG وPNG وWebP (وصيغ أخرى يدعمها المتصفح) وتنزيلها بصيغة PNG أو JPG أو WebP. تعطي PNG أفضل جودة، أما JPG وWebP فتعطيان ملفات أصغر."}, {"question": "هل يعمل على الهاتف؟", "answer": "نعم. الأداة مصممة للجوال وسطح المكتب. المس نصًا لتحديده واسحبه لتحريكه واستخدم مقابض الزوايا لتغيير حجمه وتدويره بإصبعك."}, {"question": "هل ستكون جودة التنزيل أقل من صورتي الأصلية؟", "answer": "لا. تعدّل على معاينة سريعة لكن التنزيل يُنتج بالحجم الأصلي لصورتك. وتُصغَّر الصور الكبيرة جدًا فوق نحو 16 ميغابكسل قليلًا حتى تستطيع كل المتصفحات تصديرها."}, {"question": "هل يمكنني إضافة أكثر من نص؟", "answer": "نعم. اضغط إضافة نص بقدر ما تشاء. لكل نص خطه وحجمه ولونه وتأثيراته وموضعه، ويمكنك تكراره وإعادة ترتيبه والتراجع والإعادة."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "إضافة نص إلى صورة",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["طبقات نص متعددة", "اسحب وغيّر الحجم وأدر", "65 خط Google", "إطار وظل وخلفية", "قوالب جاهزة", "تراجع وإعادة", "تصدير بجودة كاملة"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "كيف تضيف نصًا إلى صورة أونلاين",
+  step: [{"@type": "HowToStep", "name": "ارفع صورة", "text": "اسحب صورة إلى الصفحة أو اضغط رفع صورة أو الصقها بـ Ctrl+V. ويمكنك تجربة خلفية جاهزة."}, {"@type": "HowToStep", "name": "اكتب نصك", "text": "عدّل النص في تبويب النص. استخدم سطرًا جديدًا لعدة أسطر ثم اسحب النص إلى المكان المطلوب."}, {"@type": "HowToStep", "name": "اختر الخط واللون", "text": "افتح تبويب الخطوط للبحث أو التصفية حسب الفئة، ثم اضبط الحجم واللون والعريض والمائل والمحاذاة."}, {"@type": "HowToStep", "name": "أضف التأثيرات", "text": "في التأثيرات فعّل الإطار أو الظل الناعم أو مربع الخلفية. اضبط الشفافية والدوران وتباعد الحروف وارتفاع السطر، أو المس تصميمًا جاهزًا في القوالب."}, {"@type": "HowToStep", "name": "نزّل", "text": "اختر PNG أو JPG أو WebP واضغط تنزيل. تُحفظ الصورة بجودة كاملة بلا علامة مائية."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>كتابة نص على صورة أونلاين، مجانًا وبدون علامة مائية</h2>
+    <p>تتيح لك أداة <strong>إضافة نص إلى صورة</strong> الكتابة على أي صورة مباشرة في المتصفح. ارفع صورة واكتب كلماتك واختر من <strong>65 خط Google</strong> واضبط اللون والتأثيرات ثم نزّل النتيجة. <strong>بدون تسجيل دخول</strong> و<strong>بدون علامة مائية</strong> ولا حاجة للتثبيت.</p>
+    <p>كل شيء يعمل على جهازك: صورتك <strong>لا تُرفع أبدًا إلى خادم</strong>. وهذا سريع ويحافظ على خصوصية الصور الشخصية. مناسب لكتابة اقتباس على صورة والتعليقات والميمز وصور الفيديو المصغرة والدعوات والملصقات وأي نص على صورة.</p>
+
+    <h2>كيف تكتب نصًا على صورة في 5 خطوات</h2>
+    <ol>
+      <li><strong>ارفع صورة.</strong> اسحب صورة إلى الصفحة أو اضغط <em>رفع صورة</em> أو الصقها بـ <code>Ctrl+V</code>. ويمكنك تجربة خلفية جاهزة.</li>
+      <li><strong>اكتب نصك.</strong> عدّل النص في تبويب <em>النص</em>. استخدم سطرًا جديدًا لعدة أسطر ثم اسحب النص إلى المكان المطلوب.</li>
+      <li><strong>اختر الخط واللون.</strong> افتح تبويب <em>الخطوط</em> للبحث أو التصفية حسب الفئة، ثم اضبط الحجم واللون والعريض والمائل والمحاذاة.</li>
+      <li><strong>أضف التأثيرات.</strong> في <em>التأثيرات</em> فعّل الإطار أو الظل الناعم أو مربع الخلفية. اضبط الشفافية والدوران وتباعد الحروف وارتفاع السطر، أو المس تصميمًا جاهزًا في <em>القوالب</em>.</li>
+      <li><strong>نزّل.</strong> اختر PNG أو JPG أو WebP واضغط <em>تنزيل</em>. تُحفظ الصورة بجودة كاملة بلا علامة مائية.</li>
+    </ol>
+
+    <h2>ماذا يمكنك أن تفعل بمحرر النص على الصور هذا</h2>
+    <ul>
+      <li><strong>طبقات نص متعددة:</strong> أضف أي عدد من النصوص، ولكل منها خطه وأسلوبه.</li>
+      <li><strong>اسحب وغيّر الحجم وأدر:</strong> حرّك النص بالفأرة أو الإصبع وغيّر حجمه من مقابض الزوايا وأدره بالمقبض المستدير.</li>
+      <li><strong>65 خط Google:</strong> خطوط بلا زوائد وبزوائد وزخرفية ويدوية وأحادية المسافة، تُحمّل عند الحاجة فقط.</li>
+      <li><strong>إطار وظل وخلفية:</strong> حافظ على وضوح النص على الصور المزدحمة.</li>
+      <li><strong>قوالب جاهزة:</strong> أنماط بلمسة واحدة مثل ميم وجمالي ونيون واقتباس وريترو وأنيق.</li>
+      <li><strong>تراجع وإعادة:</strong> جرّب بحرية. الاختصارات: <code>Ctrl+Z</code> و<code>Ctrl+Y</code> و<code>Ctrl+D</code> للتكرار و<code>Delete</code> للحذف.</li>
+      <li><strong>تصدير بجودة كاملة:</strong> PNG أو JPG أو WebP بالدقة الأصلية لصورتك.</li>
+    </ul>
+
+    <h2>أفضل الخطوط للكتابة على الصور</h2>
+    <p>الخط المناسب يغيّر مزاج الصورة تمامًا. إليك بعض الخيارات الموثوقة من القائمة ومتى تستخدمها:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">الخط</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">النمط</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">الأفضل لـ</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">زخرفي عريض</td><td class="py-2.5 px-4 text-text-muted">الميمز والصور المصغرة والعناوين الكبيرة</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">بلا زوائد نظيف</td><td class="py-2.5 px-4 text-text-muted">التعليقات العصرية والملصقات والعناوين</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">بزوائد أنيق</td><td class="py-2.5 px-4 text-text-muted">الاقتباسات وصور الزفاف والسفر</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">خط يدوي ودود</td><td class="py-2.5 px-4 text-text-muted">الصيف والطعام ونمط الحياة</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">خط رسمي مزخرف</td><td class="py-2.5 px-4 text-text-muted">الدعوات والأسماء والتهاني</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">خط يد</td><td class="py-2.5 px-4 text-text-muted">الملاحظات الشخصية وتعليقات اليوميات</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">أحادي المسافة</td><td class="py-2.5 px-4 text-text-muted">التقنية والأكواد والمظهر الكلاسيكي</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>تريد أفكارًا أكثر؟ يشرح <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">دليلنا لاختيار نمط الخط المناسب</a> كيف تطابق الخط مع رسالتك.</p>
+
+    <h2>نصائح لنص سهل القراءة</h2>
+    <ul>
+      <li><strong>استخدم التباين.</strong> النص الأبيض على منطقة داكنة أو الداكن على منطقة فاتحة هو الأسهل قراءة. وإن كانت الصورة مزدحمة فأضف إطارًا أو ظلًا أو مربع خلفية شبه شفاف.</li>
+      <li><strong>ضع النص في المناطق الهادئة.</strong> السماء والجدران والماء والخلفيات الضبابية أفضل من الوجوه والأنماط المفصّلة.</li>
+      <li><strong>قلّل عدد الخطوط.</strong> خطان على الأكثر (مثل خط عريض وآخر يدوي) يبدوان مرتبين. وأكثر من ذلك يبدو فوضويًا.</li>
+      <li><strong>اجعله قصيرًا.</strong> بضع كلمات قوية أفضل من فقرة. كبّر الكلمة الأساسية وصغّر الباقي.</li>
+      <li><strong>انتبه للحواف.</strong> اترك هامشًا حتى لا يُقص النص عندما يقتطع إنستغرام أو واتساب أو يوتيوب الصورة.</li>
+      <li><strong>جرّب تباعد الحروف.</strong> التباعد الواسع في سطر صغير بحروف كبيرة يبدو أنيقًا، والضيق يناسب الخطوط الزخرفية السميكة.</li>
+    </ul>
+
+    <h2>استخدامات شائعة للنص على الصور</h2>
+    <ul>
+      <li><strong>منشورات وقصص التواصل:</strong> اقتباسات وتعليقات وإعلانات لإنستغرام وفيسبوك وبينترست وحالة واتساب.</li>
+      <li><strong>الميمز:</strong> استخدم قالب الميم: نص أبيض عريض بإطار أسود.</li>
+      <li><strong>صور يوتيوب المصغرة وصور المدونات:</strong> عناوين كبيرة وجذابة.</li>
+      <li><strong>التهاني والدعوات:</strong> أعياد الميلاد والأعراس والمناسبات وبطاقات الشكر.</li>
+      <li><strong>العمل والمدرسة:</strong> ملصقات المنتجات وملصقات بسيطة وشهادات ومشاريع صفية.</li>
+      <li><strong>شخصي:</strong> أضف تاريخًا أو مكانًا أو تعليقًا إلى ذكرى.</li>
+    </ul>
+    <p>وإن أردت نصًا أنيقًا تنسخه وتلصقه في النبذة أو التعليق فجرّب <a href="https://aestheticfonts.in/ar/">مولّد الخطوط</a> لدينا بأكثر من 500 نمط.</p>
+
+    <h2>لماذا تستخدم هذه الأداة بدل محرر يحتاج حسابًا؟</h2>
+    <p>تطلب محررات كثيرة عبر الإنترنت التسجيل أو تحدّ من التنزيلات المجانية أو تضع شعارها على النتيجة. هذه الأداة تفعل العكس: تُفتح فورًا وتعمل بلا حساب وتعطيك ملفًا نظيفًا. تبقى صورتك على جهازك طوال الوقت فلا شيء لتحذفه لاحقًا ولا مخاطر على الخصوصية.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"أسئلة شائعة عن كتابة نص على صورة"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

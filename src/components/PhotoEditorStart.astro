@@ -1,5 +1,9 @@
 ---
 import { SIZE_PRESETS } from '../lib/photo-editor/data';
+import { photoStartText } from '../lib/photoStartText';
+
+interface Props { lang?: string; }
+const T = photoStartText(Astro.props.lang ?? 'en');
 
 // Landing block for /add-text-to-photo/. The editor itself (Fabric.js) is a separate chunk that
 // is only downloaded when the visitor starts, so this page stays light for search engines.
@@ -10,32 +14,32 @@ const picks = ['ig-post', 'story', 'yt-thumb', 'fb-post', 'pinterest', 'a4'].map
 <section class="py-8 pb-6">
   <div class="wrap">
     <div class="text-center mb-6">
-      <h1 class="text-[clamp(1.6rem,3.4vw,2.2rem)] mb-2">Add Text to Photo</h1>
-      <p class="text-text-muted text-sm max-w-[680px] mx-auto">Add text to any image online for free. Pick from 65 Google Fonts, resize the canvas, style your text and download in full quality. No login, no watermark, and your photo never leaves your device.</p>
+      <h1 class="text-[clamp(1.6rem,3.4vw,2.2rem)] mb-2">{T.h1}</h1>
+      <p class="text-text-muted text-sm max-w-[680px] mx-auto">{T.sub}</p>
     </div>
 
-    <div id="pes-root" data-base={base} class="max-w-[900px] mx-auto">
+    <div id="pes-root" data-base={base} data-err={T.err} class="max-w-[900px] mx-auto">
       <div id="pes-resume" class="card flex items-center justify-between gap-3 px-4 py-3 mb-4" hidden>
-        <span class="text-sm font-semibold">You have an unfinished design.</span>
-        <button type="button" id="pes-resume-btn" class="btn">Continue editing</button>
+        <span class="text-sm font-semibold">{T.resume}</span>
+        <button type="button" id="pes-resume-btn" class="btn">{T.cont}</button>
       </div>
 
       <div class="grid gap-4 md:grid-cols-[1.2fr_1fr]">
-        <div id="pes-drop" class="card pes-drop text-center px-5 py-10 flex flex-col items-center justify-center" tabindex="0" role="button" aria-label="Upload a photo">
+        <div id="pes-drop" class="card pes-drop text-center px-5 py-10 flex flex-col items-center justify-center" tabindex="0" role="button" aria-label={T.dropAria}>
           <svg class="mb-3 text-primary" viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 16-5-5-8 8"/></svg>
-          <p class="font-semibold text-lg mb-1">Drop a photo here</p>
-          <p class="text-text-muted text-sm mb-4">or paste an image (Ctrl+V). JPG, PNG, WebP</p>
-          <button type="button" id="pes-choose" class="btn">Upload a photo</button>
+          <p class="font-semibold text-lg mb-1">{T.dropTitle}</p>
+          <p class="text-text-muted text-sm mb-4">{T.dropHint}</p>
+          <button type="button" id="pes-choose" class="btn">{T.upload}</button>
           <input type="file" id="pes-file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true" />
           <p class="text-text-muted text-xs mt-5 inline-flex items-center gap-1.5">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            Private: your photo stays in your browser
+            {T.privacy}
           </p>
         </div>
 
         <div class="card px-5 py-5">
-          <p class="font-semibold mb-1">Or start with a blank canvas</p>
-          <p class="text-text-muted text-xs mb-3">Choose a size. You can change it any time in the editor.</p>
+          <p class="font-semibold mb-1">{T.blankTitle}</p>
+          <p class="text-text-muted text-xs mb-3">{T.blankHint}</p>
           <div class="grid grid-cols-2 gap-2">
             {picks.map((p) => (
               <button type="button" class="pes-size" data-w={p.w} data-h={p.h}>
@@ -44,11 +48,11 @@ const picks = ['ig-post', 'story', 'yt-thumb', 'fb-post', 'pinterest', 'a4'].map
               </button>
             ))}
           </div>
-          <p class="text-text-muted text-xs mt-4 mb-2">No photo handy? Try a sample:</p>
+          <p class="text-text-muted text-xs mt-4 mb-2">{T.samplePrompt}</p>
           <div class="flex gap-2.5">
-            <button type="button" class="pes-sample" data-sample="sunset" aria-label="Sunset sample" style="background:linear-gradient(135deg,#ff9a56,#ff4e7e 55%,#5b3cc4)"></button>
-            <button type="button" class="pes-sample" data-sample="ocean" aria-label="Ocean sample" style="background:linear-gradient(135deg,#8be3ff,#1b7fd6 55%,#0b2a6b)"></button>
-            <button type="button" class="pes-sample" data-sample="forest" aria-label="Forest sample" style="background:linear-gradient(135deg,#d4f08a,#37a65a 55%,#0d4a3a)"></button>
+            <button type="button" class="pes-sample" data-sample="sunset" aria-label={T.sSunset} style="background:linear-gradient(135deg,#ff9a56,#ff4e7e 55%,#5b3cc4)"></button>
+            <button type="button" class="pes-sample" data-sample="ocean" aria-label={T.sOcean} style="background:linear-gradient(135deg,#8be3ff,#1b7fd6 55%,#0b2a6b)"></button>
+            <button type="button" class="pes-sample" data-sample="forest" aria-label={T.sForest} style="background:linear-gradient(135deg,#d4f08a,#37a65a 55%,#0d4a3a)"></button>
           </div>
         </div>
       </div>
@@ -85,7 +89,7 @@ const picks = ['ig-post', 'story', 'yt-thumb', 'fb-post', 'pinterest', 'a4'].map
       editor = await loadEditor();
       await editor.openEditor({ base, ...o, onClose: () => { resume.hidden = !editor!.hasSession(); } });
     } catch {
-      msg.textContent = 'Sorry, the editor could not be loaded. Please check your connection and try again.'; msg.hidden = false;
+      msg.textContent = root.dataset.err || 'Sorry, the editor could not be loaded.'; msg.hidden = false;
     } finally { document.body.style.cursor = ''; }
   }
   // warm up the editor chunk as soon as the visitor shows intent

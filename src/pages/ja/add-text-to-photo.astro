@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (ja). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'ja';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "写真に文字入れ｜無料オンライン・ロゴ（透かし）なし";
+const description = "写真に文字を入れる無料オンラインツール。Googleフォント65種、縁取り・影・色を使って、高画質でダウンロード。ログイン不要、透かしなし、写真のアップロードなし。";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "写真に文字入れ", url: pageUrl },
+];
+
+const faqs = [{"question": "このツールは本当に無料ですか？", "answer": "はい、100％無料で隠れた制限もありません。テキストレイヤーはいくつでも追加でき、画像も必要なだけダウンロードできます。有料プラン、試用期間、クレジットカードは不要です。"}, {"question": "画像に透かし（ウォーターマーク）は入りますか？", "answer": "いいえ。ダウンロードした画像には、あなたの写真と文字だけが含まれます。ロゴ、透かし、ブランド表示は一切追加しません。"}, {"question": "アカウント作成やログインは必要ですか？", "answer": "いいえ。ページを開いて写真を選び、入力するだけです。登録するものはありません。"}, {"question": "写真はサーバーにアップロードされますか？", "answer": "いいえ。エディタはすべてブラウザ内で動作します。写真は端末上のキャンバスに描画され、当サイトのサーバーには送信されません。"}, {"question": "どのフォントが使えますか？", "answer": "Poppins、Montserrat、Playfair Display、Anton、Pacifico、Great Vibesなど、サンセリフ、セリフ、ディスプレイ、スクリプト、等幅を含む人気のGoogleフォント65種です。名前で検索したり、カテゴリで絞り込めます。"}, {"question": "アップロードとダウンロードできる画像形式は？", "answer": "JPG、PNG、WebP（およびブラウザが対応するその他の形式）を開け、PNG、JPG、WebPでダウンロードできます。PNGは最高画質、JPGとWebPはファイルが小さくなります。"}, {"question": "スマホでも使えますか？", "answer": "はい。スマホでもパソコンでも使えるように作られています。文字をタップして選択し、ドラッグで移動、角のハンドルを指で操作してサイズ変更や回転ができます。"}, {"question": "ダウンロードした画像は元の写真より画質が落ちますか？", "answer": "いいえ。編集は高速なプレビュー上で行いますが、ダウンロードは写真の元のサイズで書き出されます。約16メガピクセルを超える非常に大きな画像は、すべてのブラウザで書き出せるよう少し縮小されます。"}, {"question": "テキストは複数追加できますか？", "answer": "はい。「テキストを追加」を何度でも押せます。各テキストに独自のフォント、サイズ、色、エフェクト、位置があり、複製、並べ替え、元に戻す、やり直しもできます。"}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "写真に文字を入れる",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["複数のテキストレイヤー", "ドラッグ・拡大縮小・回転", "Googleフォント65種", "縁取り・影・背景", "プリセット", "元に戻す・やり直し", "高画質で書き出し"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "写真にオンラインで文字を入れる方法",
+  step: [{"@type": "HowToStep", "name": "写真をアップロード", "text": "画像をページにドラッグするか、写真を選ぶを押すか、Ctrl+Vで貼り付けます。サンプル背景も試せます。"}, {"@type": "HowToStep", "name": "文字を入力", "text": "テキストタブで文字を編集します。改行で複数行にでき、そのあと写真上の好きな位置へドラッグします。"}, {"@type": "HowToStep", "name": "フォントと色を選ぶ", "text": "フォントタブで検索やカテゴリで絞り込み、サイズ、色、太字、斜体、配置を設定します。"}, {"@type": "HowToStep", "name": "エフェクトを追加", "text": "エフェクトで縁取り、やわらかい影、背景ボックスをオンに。不透明度、回転、文字間隔、行間も調整でき、プリセットのスタイルをタップするのも手軽です。"}, {"@type": "HowToStep", "name": "ダウンロード", "text": "PNG、JPG、WebPを選んでダウンロードを押します。透かしなしの高画質で保存されます。"}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>写真に文字を入れる：オンライン・無料・透かしなし</h2>
+    <p><strong>写真に文字を入れる</strong>このツールなら、ブラウザだけでどんな画像にも文字を書き込めます。画像をアップロードし、文字を入力して、<strong>65種類のGoogleフォント</strong>から選び、色やエフェクトを調整してダウンロードするだけ。<strong>ログイン不要</strong>、<strong>透かしなし</strong>、インストールも不要です。</p>
+    <p>すべて端末の中で処理されるため、写真は<strong>サーバーにアップロードされません</strong>。速く、個人的な写真も安心です。写真への名言入れ、キャプション、ミーム、サムネイル、招待状、ラベルなど、画像に文字を載せたい場面に使えます。</p>
+
+    <h2>写真に文字を入れる5つのステップ</h2>
+    <ol>
+      <li><strong>写真をアップロード。</strong>画像をページにドラッグするか、<em>写真を選ぶ</em>を押すか、<code>Ctrl+V</code>で貼り付けます。サンプル背景も試せます。</li>
+      <li><strong>文字を入力。</strong><em>テキスト</em>タブで文字を編集します。改行で複数行にでき、そのあと写真上の好きな位置へドラッグします。</li>
+      <li><strong>フォントと色を選ぶ。</strong><em>フォント</em>タブで検索やカテゴリで絞り込み、サイズ、色、太字、斜体、配置を設定します。</li>
+      <li><strong>エフェクトを追加。</strong><em>エフェクト</em>で縁取り、やわらかい影、背景ボックスをオンに。不透明度、回転、文字間隔、行間も調整でき、<em>プリセット</em>のスタイルをタップするのも手軽です。</li>
+      <li><strong>ダウンロード。</strong>PNG、JPG、WebPを選んで<em>ダウンロード</em>を押します。透かしなしの高画質で保存されます。</li>
+    </ol>
+
+    <h2>この写真文字入れエディタでできること</h2>
+    <ul>
+      <li><strong>複数のテキストレイヤー：</strong>好きなだけ文字を追加でき、それぞれに別のフォントとスタイルを設定できます。</li>
+      <li><strong>ドラッグ・拡大縮小・回転：</strong>マウスや指で移動し、角のハンドルでサイズ変更、丸いハンドルで回転します。</li>
+      <li><strong>Googleフォント65種：</strong>サンセリフ、セリフ、ディスプレイ、手書き、等幅フォントを必要なときだけ読み込みます。</li>
+      <li><strong>縁取り・影・背景：</strong>ごちゃごちゃした写真でも文字を読みやすく保ちます。</li>
+      <li><strong>プリセット：</strong>ミーム、エモ、ネオン、名言、レトロ、エレガントなどワンタップのスタイル。</li>
+      <li><strong>元に戻す・やり直し：</strong>気軽に試せます。ショートカット：<code>Ctrl+Z</code>、<code>Ctrl+Y</code>、複製は<code>Ctrl+D</code>、削除は<code>Delete</code>。</li>
+      <li><strong>高画質で書き出し：</strong>写真の元の解像度でPNG、JPG、WebPに書き出せます。</li>
+    </ul>
+
+    <h2>写真に載せるのにおすすめのフォント</h2>
+    <p>フォント次第で写真の雰囲気はがらりと変わります。リストの中から定番の選択肢と、向いている使い方をご紹介します。</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">フォント</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">スタイル</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">向いている用途</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">太いディスプレイ体</td><td class="py-2.5 px-4 text-text-muted">ミーム、サムネイル、大きな見出し</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">すっきりしたサンセリフ</td><td class="py-2.5 px-4 text-text-muted">モダンなキャプション、ポスター、タイトル</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">上品なセリフ体</td><td class="py-2.5 px-4 text-text-muted">名言、結婚式や旅行の写真</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">親しみやすいスクリプト体</td><td class="py-2.5 px-4 text-text-muted">夏、料理、ライフスタイル投稿</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">フォーマルなカリグラフィー</td><td class="py-2.5 px-4 text-text-muted">招待状、名前、ごあいさつ</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">手書き風</td><td class="py-2.5 px-4 text-text-muted">個人的なメモや日記風のキャプション</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">等幅</td><td class="py-2.5 px-4 text-text-muted">テック、コード、レトロな雰囲気</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>もっとアイデアがほしいなら、<a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">ふさわしいフォントスタイルの選び方ガイド</a>で、メッセージに合うフォントの選び方を解説しています。</p>
+
+    <h2>読みやすい文字にするコツ</h2>
+    <ul>
+      <li><strong>コントラストをつける。</strong>暗い部分には白、明るい部分には暗い色の文字がいちばん読みやすくなります。写真が複雑なら、縁取り、影、半透明の背景ボックスを足しましょう。</li>
+      <li><strong>落ち着いた場所に置く。</strong>空、壁、水面、ぼかした背景は、顔や細かい模様よりも文字が映えます。</li>
+      <li><strong>フォントは絞る。</strong>多くても2種類（たとえば太字と筆記体）なら整って見えます。それ以上は散らかります。</li>
+      <li><strong>短くする。</strong>段落より、力のある数語のほうが伝わります。主役の言葉を大きく、ほかを小さくしましょう。</li>
+      <li><strong>端に注意。</strong>Instagram、WhatsApp、YouTubeで写真がトリミングされても切れないよう、余白を残しましょう。</li>
+      <li><strong>文字間隔を試す。</strong>小さな大文字の1行は広めの間隔がおしゃれ、太いディスプレイ体は詰めた間隔が合います。</li>
+    </ul>
+
+    <h2>写真への文字入れのよくある使い方</h2>
+    <ul>
+      <li><strong>SNS投稿とストーリーズ：</strong>Instagram、Facebook、Pinterest、WhatsAppステータス向けの名言、キャプション、お知らせ。</li>
+      <li><strong>ミーム：</strong>ミームのプリセットなら、黒縁取りの太い白文字になります。</li>
+      <li><strong>YouTubeのサムネイルとブログ画像：</strong>目立つ大きなタイトル。</li>
+      <li><strong>あいさつ状と招待状：</strong>誕生日、結婚式、行事、お礼のカード。</li>
+      <li><strong>仕事と学校：</strong>商品ラベル、簡単なポスター、賞状、授業の課題。</li>
+      <li><strong>個人用：</strong>思い出の写真に日付や場所、ひと言を添えられます。</li>
+    </ul>
+    <p>プロフィールやコメントにコピペできるおしゃれな文字がほしいときは、500種類以上のスタイルがある<a href="https://aestheticfonts.in/ja/">フォントジェネレーター</a>をお試しください。</p>
+
+    <h2>アカウント制のエディタではなく、このツールを使う理由</h2>
+    <p>多くのオンラインエディタは会員登録を求めたり、無料ダウンロードを制限したり、結果に自社ロゴを入れたりします。このツールはその逆で、すぐに開き、アカウントなしで使え、きれいなファイルが得られます。写真は常に端末の中にあるので、あとで削除するものもなく、プライバシーの心配もありません。</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"写真に文字入れのよくある質問"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

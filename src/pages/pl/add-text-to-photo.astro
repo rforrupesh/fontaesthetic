@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (pl). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'pl';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Dodaj tekst do zdjęcia online za darmo, bez znaku wodnego";
+const description = "Dodaj napis na zdjęciu online i za darmo. 65 czcionek Google, kontur, cień i kolory, pobieranie w pełnej jakości. Bez logowania, bez znaku wodnego, bez wysyłania zdjęcia.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Napisy na zdjęciu", url: pageUrl },
+];
+
+const faqs = [{"question": "Czy to narzędzie jest naprawdę darmowe?", "answer": "Tak, w 100% darmowe i bez ukrytych limitów. Możesz dodać dowolną liczbę warstw tekstu i pobrać tyle obrazów, ile potrzebujesz. Bez planu premium, okresu próbnego i karty."}, {"question": "Czy mój obraz będzie miał znak wodny?", "answer": "Nie. Pobrany obraz zawiera tylko Twoje zdjęcie i tekst. Nigdy nie dodajemy logo, znaku wodnego ani brandingu."}, {"question": "Czy muszę założyć konto lub się logować?", "answer": "Nie. Otwórz stronę, wybierz zdjęcie i zacznij pisać. Nie ma czego rejestrować."}, {"question": "Czy moje zdjęcie jest wysyłane na wasz serwer?", "answer": "Nie. Edytor działa w całości w przeglądarce. Zdjęcie jest rysowane na płótnie na Twoim urządzeniu i nigdy nie trafia na nasze serwery."}, {"question": "Jakich czcionek mogę używać?", "answer": "65 popularnych czcionek Google, w tym bezszeryfowe, szeryfowe, ozdobne, pisane i monospace, np. Poppins, Montserrat, Playfair Display, Anton, Pacifico i Great Vibes. Szukaj po nazwie lub filtruj według kategorii."}, {"question": "Jakie formaty obrazów mogę wczytać i pobrać?", "answer": "Możesz otwierać zdjęcia JPG, PNG i WebP (oraz inne formaty obsługiwane przez przeglądarkę) i pobierać jako PNG, JPG lub WebP. PNG daje najlepszą jakość, a JPG i WebP mniejsze pliki."}, {"question": "Czy działa na telefonie?", "answer": "Tak. Narzędzie jest zbudowane zarówno na telefon, jak i komputer. Dotknij tekstu, by go zaznaczyć, przeciągnij go i użyj uchwytów w rogach, by zmienić rozmiar i obrócić palcem."}, {"question": "Czy pobrany plik będzie gorszej jakości niż moje zdjęcie?", "answer": "Nie. Edytujesz szybki podgląd, ale pobrany plik jest renderowany w oryginalnym rozmiarze zdjęcia. Bardzo duże obrazy powyżej około 16 megapikseli są lekko zmniejszane, by wszystkie przeglądarki mogły je wyeksportować."}, {"question": "Czy mogę dodać więcej niż jeden tekst?", "answer": "Tak. Naciskaj Dodaj tekst tyle razy, ile chcesz. Każdy tekst ma własną czcionkę, rozmiar, kolor, efekty i pozycję, a możesz je duplikować, zmieniać kolejność, cofać i ponawiać."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Dodaj tekst do zdjęcia",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Wiele warstw tekstu", "Przeciąganie, zmiana rozmiaru, obrót", "65 czcionek Google", "Kontur, cień i tło", "Gotowe style", "Cofnij i ponów", "Eksport w pełnej jakości"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Jak dodać tekst do zdjęcia online",
+  step: [{"@type": "HowToStep", "name": "Prześlij zdjęcie", "text": "Przeciągnij obraz na stronę, naciśnij Prześlij zdjęcie albo wklej go przez Ctrl+V. Możesz też wypróbować przykładowe tło."}, {"@type": "HowToStep", "name": "Wpisz tekst", "text": "Edytuj tekst w zakładce Tekst. Nowy wiersz tworzy kolejne linie, a potem przeciągnij tekst w wybrane miejsce."}, {"@type": "HowToStep", "name": "Wybierz czcionkę i kolor", "text": "W zakładce Czcionki szukaj lub filtruj według kategorii, a następnie ustaw rozmiar, kolor, pogrubienie, kursywę i wyrównanie."}, {"@type": "HowToStep", "name": "Dodaj efekty", "text": "W Efektach włącz kontur, miękki cień lub pole tła. Dopasuj przezroczystość, obrót, odstępy i interlinię albo dotknij gotowego stylu w Gotowych stylach."}, {"@type": "HowToStep", "name": "Pobierz", "text": "Wybierz PNG, JPG lub WebP i naciśnij Pobierz. Obraz zapisze się w pełnej jakości, bez znaku wodnego."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Dodawanie tekstu do zdjęcia online, za darmo i bez znaku wodnego</h2>
+    <p>Nasze narzędzie do <strong>dodawania tekstu do zdjęcia</strong> pozwala pisać na dowolnym obrazie prosto w przeglądarce. Prześlij obraz, wpisz słowa, wybierz jedną z <strong>65 czcionek Google</strong>, dopasuj kolor i efekty, po czym pobierz gotowy plik. <strong>Bez logowania</strong>, <strong>bez znaku wodnego</strong> i bez instalowania czegokolwiek.</p>
+    <p>Wszystko dzieje się na Twoim urządzeniu: zdjęcie <strong>nigdy nie trafia na serwer</strong>. Jest szybko, a prywatne obrazy pozostają prywatne. Nadaje się do cytatów na zdjęciach, podpisów, memów, miniatur, zaproszeń, etykiet i każdego napisu na obrazie.</p>
+
+    <h2>Jak dodać napis na zdjęciu w 5 krokach</h2>
+    <ol>
+      <li><strong>Prześlij zdjęcie.</strong> Przeciągnij obraz na stronę, naciśnij <em>Prześlij zdjęcie</em> albo wklej go przez <code>Ctrl+V</code>. Możesz też wypróbować przykładowe tło.</li>
+      <li><strong>Wpisz tekst.</strong> Edytuj tekst w zakładce <em>Tekst</em>. Nowy wiersz tworzy kolejne linie, a potem przeciągnij tekst w wybrane miejsce.</li>
+      <li><strong>Wybierz czcionkę i kolor.</strong> W zakładce <em>Czcionki</em> szukaj lub filtruj według kategorii, a następnie ustaw rozmiar, kolor, pogrubienie, kursywę i wyrównanie.</li>
+      <li><strong>Dodaj efekty.</strong> W <em>Efektach</em> włącz kontur, miękki cień lub pole tła. Dopasuj przezroczystość, obrót, odstępy i interlinię albo dotknij gotowego stylu w <em>Gotowych stylach</em>.</li>
+      <li><strong>Pobierz.</strong> Wybierz PNG, JPG lub WebP i naciśnij <em>Pobierz</em>. Obraz zapisze się w pełnej jakości, bez znaku wodnego.</li>
+    </ol>
+
+    <h2>Co możesz zrobić w tym edytorze tekstu na zdjęciach</h2>
+    <ul>
+      <li><strong>Wiele warstw tekstu:</strong> dodaj tyle napisów, ile chcesz, każdy z własną czcionką i stylem.</li>
+      <li><strong>Przeciąganie, zmiana rozmiaru, obrót:</strong> przesuwaj tekst myszą lub palcem, zmieniaj rozmiar uchwytami w rogach i obracaj okrągłym uchwytem.</li>
+      <li><strong>65 czcionek Google:</strong> bezszeryfowe, szeryfowe, ozdobne, pisane odręcznie i monospace, ładowane tylko wtedy, gdy są potrzebne.</li>
+      <li><strong>Kontur, cień i tło:</strong> zachowaj czytelność tekstu na zdjęciach z dużą ilością szczegółów.</li>
+      <li><strong>Gotowe style:</strong> style jednym dotknięciem, takie jak Mem, Estetyczny, Neon, Cytat, Retro i Elegancki.</li>
+      <li><strong>Cofnij i ponów:</strong> eksperymentuj swobodnie. Skróty: <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, <code>Ctrl+D</code> do duplikowania i <code>Delete</code> do usuwania.</li>
+      <li><strong>Eksport w pełnej jakości:</strong> PNG, JPG lub WebP w oryginalnej rozdzielczości zdjęcia.</li>
+    </ul>
+
+    <h2>Najlepsze czcionki do napisów na zdjęciu</h2>
+    <p>Odpowiednia czcionka całkowicie zmienia nastrój obrazu. Oto kilka sprawdzonych wyborów z listy i kiedy ich użyć:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Czcionka</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Styl</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Najlepsza do</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Pogrubiona ozdobna</td><td class="py-2.5 px-4 text-text-muted">Memy, miniatury, duże nagłówki</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Czysta bezszeryfowa</td><td class="py-2.5 px-4 text-text-muted">Nowoczesne podpisy, plakaty, tytuły</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Elegancka szeryfowa</td><td class="py-2.5 px-4 text-text-muted">Cytaty, zdjęcia ślubne i z podróży</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Przyjazna pisana</td><td class="py-2.5 px-4 text-text-muted">Lato, jedzenie i lifestyle</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Formalna kaligrafia</td><td class="py-2.5 px-4 text-text-muted">Zaproszenia, imiona, życzenia</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">Odręczna</td><td class="py-2.5 px-4 text-text-muted">Osobiste notatki i podpisy w stylu pamiętnika</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Monospace</td><td class="py-2.5 px-4 text-text-muted">Technologie, kod i retro</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Chcesz więcej pomysłów? Nasz <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">poradnik wyboru odpowiedniego stylu czcionki</a> wyjaśnia, jak dopasować czcionkę do przekazu.</p>
+
+    <h2>Wskazówki dla czytelnego tekstu</h2>
+    <ul>
+      <li><strong>Postaw na kontrast.</strong> Biały tekst na ciemnym obszarze lub ciemny na jasnym czyta się najlepiej. Na przeładowanym zdjęciu dodaj kontur, cień lub półprzezroczyste pole tła.</li>
+      <li><strong>Umieszczaj tekst w spokojnych miejscach.</strong> Niebo, ściany, woda i rozmyte tła sprawdzają się lepiej niż twarze i szczegółowe wzory.</li>
+      <li><strong>Ogranicz czcionki.</strong> Maksymalnie dwie (na przykład pogrubiona i pisana) wyglądają schludnie. Więcej robi bałagan.</li>
+      <li><strong>Pisz krótko.</strong> Kilka mocnych słów wygrywa z akapitem. Główne słowo zrób większe, resztę mniejszą.</li>
+      <li><strong>Uważaj na krawędzie.</strong> Zostaw margines, by tekst nie został obcięty, gdy Instagram, WhatsApp lub YouTube przytną zdjęcie.</li>
+      <li><strong>Wypróbuj odstępy między literami.</strong> Szerokie odstępy w małej linii wersalikami wyglądają stylowo, a ciasne pasują do grubych czcionek ozdobnych.</li>
+    </ul>
+
+    <h2>Popularne zastosowania tekstu na zdjęciach</h2>
+    <ul>
+      <li><strong>Posty i relacje w mediach społecznościowych:</strong> cytaty, podpisy i ogłoszenia na Instagram, Facebook, Pinterest i status WhatsApp.</li>
+      <li><strong>Memy:</strong> użyj stylu Mem: gruby biały tekst z czarnym konturem.</li>
+      <li><strong>Miniatury YouTube i obrazy blogowe:</strong> duże, mocne tytuły.</li>
+      <li><strong>Życzenia i zaproszenia:</strong> urodziny, śluby, święta i kartki z podziękowaniami.</li>
+      <li><strong>Biznes i szkoła:</strong> etykiety produktów, proste plakaty, dyplomy i prace klasowe.</li>
+      <li><strong>Prywatnie:</strong> dodaj datę, miejsce lub podpis do wspomnienia.</li>
+    </ul>
+    <p>Jeśli wolisz stylowy tekst do skopiowania i wklejenia w bio lub komentarzu, wypróbuj nasz <a href="https://aestheticfonts.in/pl/">generator czcionek</a> z ponad 500 stylami.</p>
+
+    <h2>Dlaczego to narzędzie, a nie edytor z kontem?</h2>
+    <p>Wiele edytorów online wymaga rejestracji, ogranicza darmowe pobrania albo dodaje swoje logo do wyniku. To narzędzie robi odwrotnie: otwiera się od razu, działa bez konta i daje czysty plik. Twoje zdjęcie przez cały czas zostaje na urządzeniu, więc nie ma nic do usuwania i nie ma ryzyka dla prywatności.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"Napisy na zdjęciu: najczęstsze pytania"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

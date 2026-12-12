@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (id). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'id';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Tulis Teks di Foto Online Gratis, Tanpa Watermark";
+const description = "Tambahkan tulisan pada foto secara online dan gratis. 65 font Google, outline, bayangan, dan warna, unduh dalam kualitas penuh. Tanpa login, tanpa watermark, tanpa unggah foto.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Tulis teks di foto", url: pageUrl },
+];
+
+const faqs = [{"question": "Apakah alat ini benar-benar gratis?", "answer": "Ya, 100% gratis tanpa batas tersembunyi. Kamu bisa menambahkan lapisan teks sebanyak mungkin dan mengunduh gambar sebanyak yang diperlukan. Tanpa paket premium, uji coba, atau kartu kredit."}, {"question": "Apakah gambarku akan ada watermark?", "answer": "Tidak. Gambar yang diunduh hanya berisi fotomu dan teksmu. Kami tidak pernah menambahkan logo, watermark, atau branding."}, {"question": "Apakah aku perlu membuat akun atau login?", "answer": "Tidak. Buka halaman, pilih foto, dan mulai mengetik. Tidak ada yang perlu didaftarkan."}, {"question": "Apakah fotoku diunggah ke server kalian?", "answer": "Tidak. Editor berjalan sepenuhnya di browsermu. Foto digambar pada kanvas di perangkatmu dan tidak pernah dikirim ke server kami."}, {"question": "Font apa saja yang bisa kupakai?", "answer": "65 font Google populer, termasuk sans-serif, serif, display, script, dan monospace seperti Poppins, Montserrat, Playfair Display, Anton, Pacifico, dan Great Vibes. Cari berdasarkan nama atau saring berdasarkan kategori."}, {"question": "Format gambar apa yang bisa diunggah dan diunduh?", "answer": "Kamu bisa membuka foto JPG, PNG, dan WebP (serta format lain yang didukung browser) dan mengunduh sebagai PNG, JPG, atau WebP. PNG memberi kualitas terbaik, JPG dan WebP memberi berkas lebih kecil."}, {"question": "Apakah bisa di ponsel?", "answer": "Ya. Alat ini dibuat untuk ponsel maupun desktop. Ketuk teks untuk memilihnya, seret untuk memindahkan, dan gunakan pegangan sudut untuk mengubah ukuran serta memutarnya dengan jari."}, {"question": "Apakah hasil unduhan kualitasnya lebih rendah dari foto asli?", "answer": "Tidak. Kamu mengedit di pratinjau cepat, tetapi unduhan dibuat pada ukuran asli fotomu. Gambar sangat besar di atas sekitar 16 megapiksel diperkecil sedikit agar semua browser bisa mengekspornya."}, {"question": "Bisakah aku menambahkan lebih dari satu teks?", "answer": "Ya. Tekan Tambah teks sebanyak yang kamu mau. Setiap teks punya font, ukuran, warna, efek, dan posisi sendiri, dan kamu bisa menduplikasi, menyusun ulang, mengurungkan, dan mengulang."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Tambahkan Teks ke Foto",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Banyak lapisan teks", "Seret, ubah ukuran, putar", "65 font Google", "Outline, bayangan, dan latar", "Preset", "Urungkan dan ulangi", "Ekspor kualitas penuh"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Cara menambahkan teks ke foto secara online",
+  step: [{"@type": "HowToStep", "name": "Unggah foto", "text": "Seret gambar ke halaman, tekan Unggah foto, atau tempel dengan Ctrl+V. Kamu juga bisa mencoba latar contoh."}, {"@type": "HowToStep", "name": "Ketik teksmu", "text": "Edit teks di tab Teks. Gunakan baris baru untuk beberapa baris, lalu seret teks ke posisi yang kamu mau."}, {"@type": "HowToStep", "name": "Pilih font dan warna", "text": "Buka tab Font untuk mencari atau menyaring berdasarkan kategori, lalu atur ukuran, warna, tebal, miring, dan perataan."}, {"@type": "HowToStep", "name": "Tambahkan efek", "text": "Di Efek, aktifkan outline, bayangan lembut, atau kotak latar. Atur opasitas, rotasi, jarak huruf, dan tinggi baris, atau ketuk tampilan siap pakai di Preset."}, {"@type": "HowToStep", "name": "Unduh", "text": "Pilih PNG, JPG, atau WebP lalu tekan Unduh. Gambar tersimpan dalam kualitas penuh tanpa watermark."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Tulis Teks di Foto Online, Gratis dan Tanpa Watermark</h2>
+    <p>Alat <strong>menambahkan teks ke foto</strong> kami memungkinkan kamu menulis di gambar apa pun langsung di browser. Unggah gambar, ketik kata-katamu, pilih dari <strong>65 font Google</strong>, atur warna dan efek, lalu unduh hasilnya. <strong>Tanpa login</strong>, <strong>tanpa watermark</strong>, dan tidak perlu instal apa pun.</p>
+    <p>Semuanya berjalan di perangkatmu: fotomu <strong>tidak pernah diunggah ke server</strong>. Cepat dan menjaga gambar pribadi tetap privat. Cocok untuk kutipan di foto, keterangan, meme, thumbnail, undangan, label, dan teks apa pun di atas gambar.</p>
+
+    <h2>Cara Menulis Teks di Foto dalam 5 Langkah</h2>
+    <ol>
+      <li><strong>Unggah foto.</strong> Seret gambar ke halaman, tekan <em>Unggah foto</em>, atau tempel dengan <code>Ctrl+V</code>. Kamu juga bisa mencoba latar contoh.</li>
+      <li><strong>Ketik teksmu.</strong> Edit teks di tab <em>Teks</em>. Gunakan baris baru untuk beberapa baris, lalu seret teks ke posisi yang kamu mau.</li>
+      <li><strong>Pilih font dan warna.</strong> Buka tab <em>Font</em> untuk mencari atau menyaring berdasarkan kategori, lalu atur ukuran, warna, tebal, miring, dan perataan.</li>
+      <li><strong>Tambahkan efek.</strong> Di <em>Efek</em>, aktifkan outline, bayangan lembut, atau kotak latar. Atur opasitas, rotasi, jarak huruf, dan tinggi baris, atau ketuk tampilan siap pakai di <em>Preset</em>.</li>
+      <li><strong>Unduh.</strong> Pilih PNG, JPG, atau WebP lalu tekan <em>Unduh</em>. Gambar tersimpan dalam kualitas penuh tanpa watermark.</li>
+    </ol>
+
+    <h2>Yang Bisa Kamu Lakukan dengan Editor Teks Foto Ini</h2>
+    <ul>
+      <li><strong>Banyak lapisan teks:</strong> tambahkan teks sebanyak yang kamu mau, masing-masing dengan font dan gaya sendiri.</li>
+      <li><strong>Seret, ubah ukuran, putar:</strong> pindahkan teks dengan mouse atau jari, ubah ukuran lewat pegangan sudut, dan putar dengan pegangan bulat.</li>
+      <li><strong>65 font Google:</strong> sans-serif, serif, display, tulisan tangan, dan monospace, dimuat hanya saat dibutuhkan.</li>
+      <li><strong>Outline, bayangan, dan latar:</strong> jaga teks tetap terbaca di foto yang ramai.</li>
+      <li><strong>Preset:</strong> gaya sekali ketuk seperti Meme, Aesthetic, Neon, Kutipan, Retro, dan Elegan.</li>
+      <li><strong>Urungkan dan ulangi:</strong> bebas bereksperimen. Pintasan: <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, <code>Ctrl+D</code> untuk menduplikasi, dan <code>Delete</code> untuk menghapus.</li>
+      <li><strong>Ekspor kualitas penuh:</strong> PNG, JPG, atau WebP pada resolusi asli fotomu.</li>
+    </ul>
+
+    <h2>Font Terbaik untuk Teks di Foto</h2>
+    <p>Font yang tepat mengubah suasana gambar sepenuhnya. Berikut beberapa pilihan andal dari daftar dan kapan memakainya:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Font</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Gaya</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Terbaik untuk</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Display tebal</td><td class="py-2.5 px-4 text-text-muted">Meme, thumbnail, judul besar</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Sans-serif bersih</td><td class="py-2.5 px-4 text-text-muted">Keterangan modern, poster, judul</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Serif elegan</td><td class="py-2.5 px-4 text-text-muted">Kutipan, foto pernikahan dan perjalanan</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Script ramah</td><td class="py-2.5 px-4 text-text-muted">Musim panas, makanan, dan gaya hidup</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Kaligrafi formal</td><td class="py-2.5 px-4 text-text-muted">Undangan, nama, ucapan</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">Tulisan tangan</td><td class="py-2.5 px-4 text-text-muted">Catatan pribadi dan keterangan ala buku harian</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Monospace</td><td class="py-2.5 px-4 text-text-muted">Teknologi, kode, dan tampilan retro</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ingin ide lain? <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">Panduan memilih gaya font yang tepat</a> kami menjelaskan cara mencocokkan font dengan pesanmu.</p>
+
+    <h2>Tips agar Teks Mudah Dibaca</h2>
+    <ul>
+      <li><strong>Gunakan kontras.</strong> Teks putih di area gelap, atau gelap di area terang, paling mudah dibaca. Jika foto ramai, tambahkan outline, bayangan, atau kotak latar semi-transparan.</li>
+      <li><strong>Letakkan teks di area tenang.</strong> Langit, dinding, air, dan latar buram lebih baik daripada wajah dan pola yang detail.</li>
+      <li><strong>Batasi jumlah font.</strong> Paling banyak dua (misalnya satu tebal dan satu script) terlihat rapi. Lebih dari itu terlihat berantakan.</li>
+      <li><strong>Singkat saja.</strong> Beberapa kata kuat mengalahkan satu paragraf. Besarkan kata utama dan kecilkan sisanya.</li>
+      <li><strong>Perhatikan tepi.</strong> Sisakan margin agar teks tidak terpotong saat Instagram, WhatsApp, atau YouTube memangkas foto.</li>
+      <li><strong>Coba jarak huruf.</strong> Jarak lebar pada baris huruf kapital kecil terlihat bergaya, sedangkan jarak rapat cocok untuk font display yang tebal.</li>
+    </ul>
+
+    <h2>Penggunaan Populer Teks di Foto</h2>
+    <ul>
+      <li><strong>Postingan dan story media sosial:</strong> kutipan, keterangan, dan pengumuman untuk Instagram, Facebook, Pinterest, dan status WhatsApp.</li>
+      <li><strong>Meme:</strong> gunakan preset Meme: teks putih tebal dengan outline hitam.</li>
+      <li><strong>Thumbnail YouTube dan gambar blog:</strong> judul besar yang mencolok.</li>
+      <li><strong>Ucapan dan undangan:</strong> ulang tahun, pernikahan, perayaan, dan kartu terima kasih.</li>
+      <li><strong>Bisnis dan sekolah:</strong> label produk, poster sederhana, sertifikat, dan tugas kelas.</li>
+      <li><strong>Pribadi:</strong> tambahkan tanggal, tempat, atau keterangan pada sebuah kenangan.</li>
+    </ul>
+    <p>Jika kamu ingin teks bergaya untuk disalin dan ditempel di bio atau komentar, coba <a href="https://aestheticfonts.in/id/">generator font</a> kami dengan 500+ gaya.</p>
+
+    <h2>Mengapa Memakai Alat Ini daripada Editor yang Perlu Akun?</h2>
+    <p>Banyak editor online meminta pendaftaran, membatasi unduhan gratis, atau menempelkan logo mereka pada hasil. Alat ini sebaliknya: terbuka seketika, bekerja tanpa akun, dan memberi berkas yang bersih. Fotomu tetap di perangkat sepanjang waktu, jadi tidak ada yang perlu dihapus sesudahnya dan tidak ada risiko privasi.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"FAQ Tulis Teks di Foto"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

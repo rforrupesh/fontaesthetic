@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (th). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'th';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "ใส่ข้อความในรูปภาพออนไลน์ฟรี ไม่มีลายน้ำ";
+const description = "ใส่ข้อความบนรูปภาพออนไลน์ฟรี ฟอนต์ Google 65 แบบ ขอบ เงา และสี ดาวน์โหลดคุณภาพเต็ม ไม่ต้องล็อกอิน ไม่มีลายน้ำ ไม่ต้องอัปโหลดรูป";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "ใส่ข้อความในรูปภาพ", url: pageUrl },
+];
+
+const faqs = [{"question": "เครื่องมือนี้ฟรีจริงหรือไม่?", "answer": "ฟรี 100% ไม่มีขีดจำกัดซ่อนอยู่ เพิ่มเลเยอร์ข้อความได้ไม่จำกัดและดาวน์โหลดภาพได้เท่าที่ต้องการ ไม่มีแพ็กเกจพรีเมียม ช่วงทดลอง หรือบัตรเครดิต"}, {"question": "ภาพของฉันจะมีลายน้ำไหม?", "answer": "ไม่มี ภาพที่ดาวน์โหลดมีเฉพาะรูปและข้อความของคุณ เราไม่เคยเพิ่มโลโก้ ลายน้ำ หรือแบรนด์ใดๆ"}, {"question": "ต้องสร้างบัญชีหรือล็อกอินไหม?", "answer": "ไม่ต้อง เปิดหน้า เลือกรูป แล้วเริ่มพิมพ์ได้เลย ไม่มีอะไรให้สมัคร"}, {"question": "รูปของฉันถูกอัปโหลดไปเซิร์ฟเวอร์ของคุณไหม?", "answer": "ไม่ ตัวแก้ไขทำงานทั้งหมดในเบราว์เซอร์ รูปถูกวาดบนแคนวาสในอุปกรณ์ของคุณและไม่เคยส่งไปยังเซิร์ฟเวอร์ของเรา"}, {"question": "ใช้ฟอนต์อะไรได้บ้าง?", "answer": "ฟอนต์ Google ยอดนิยม 65 แบบ รวมถึงซานส์ มีเชิง ตกแต่ง สคริปต์ และโมโนสเปซ เช่น Poppins, Montserrat, Playfair Display, Anton, Pacifico และ Great Vibes ค้นหาตามชื่อหรือกรองตามหมวด"}, {"question": "อัปโหลดและดาวน์โหลดรูปแบบไฟล์ใดได้บ้าง?", "answer": "เปิดรูป JPG, PNG และ WebP (และรูปแบบอื่นที่เบราว์เซอร์รองรับ) ได้ และดาวน์โหลดเป็น PNG, JPG หรือ WebP PNG ให้คุณภาพดีที่สุด ส่วน JPG และ WebP ไฟล์เล็กกว่า"}, {"question": "ใช้บนมือถือได้ไหม?", "answer": "ได้ เครื่องมือสร้างมาสำหรับทั้งมือถือและเดสก์ท็อป แตะข้อความเพื่อเลือก ลากเพื่อย้าย และใช้จุดจับมุมปรับขนาดและหมุนด้วยนิ้ว"}, {"question": "ไฟล์ที่ดาวน์โหลดคุณภาพต่ำกว่ารูปต้นฉบับไหม?", "answer": "ไม่ คุณแก้ไขบนภาพตัวอย่างที่เร็ว แต่ไฟล์ดาวน์โหลดถูกสร้างที่ขนาดเดิมของรูป ภาพขนาดใหญ่มากเกินประมาณ 16 เมกะพิกเซลจะถูกย่อเล็กน้อยเพื่อให้ทุกเบราว์เซอร์ส่งออกได้"}, {"question": "เพิ่มข้อความได้มากกว่าหนึ่งข้อความไหม?", "answer": "ได้ กดเพิ่มข้อความกี่ครั้งก็ได้ แต่ละข้อความมีฟอนต์ ขนาด สี เอฟเฟกต์ และตำแหน่งของตัวเอง และคุณทำซ้ำ จัดลำดับ ย้อนกลับ และทำซ้ำได้"}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "ใส่ข้อความในรูปภาพ",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["หลายเลเยอร์ข้อความ", "ลาก ปรับขนาด หมุน", "ฟอนต์ Google 65 แบบ", "ขอบ เงา และพื้นหลัง", "พรีเซ็ต", "ย้อนกลับและทำซ้ำ", "ส่งออกคุณภาพเต็ม"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "วิธีใส่ข้อความในรูปภาพออนไลน์",
+  step: [{"@type": "HowToStep", "name": "อัปโหลดรูป", "text": "ลากรูปมาวางที่หน้านี้ กด อัปโหลดรูปภาพ หรือวางด้วย Ctrl+V จะลองพื้นหลังตัวอย่างก็ได้"}, {"@type": "HowToStep", "name": "พิมพ์ข้อความ", "text": "แก้ไขข้อความในแท็บ ข้อความ ขึ้นบรรทัดใหม่เพื่อให้มีหลายบรรทัด แล้วลากข้อความไปยังตำแหน่งที่ต้องการ"}, {"@type": "HowToStep", "name": "เลือกฟอนต์และสี", "text": "เปิดแท็บ ฟอนต์ เพื่อค้นหาหรือกรองตามหมวด แล้วเลือกขนาด สี ตัวหนา ตัวเอียง และการจัดวาง"}, {"@type": "HowToStep", "name": "เพิ่มเอฟเฟกต์", "text": "ใน เอฟเฟกต์ เปิดขอบ เงานุ่ม หรือกล่องพื้นหลัง ปรับความโปร่งใส การหมุน ระยะห่างตัวอักษร และความสูงบรรทัด หรือแตะสไตล์สำเร็จรูปใน พรีเซ็ต"}, {"@type": "HowToStep", "name": "ดาวน์โหลด", "text": "เลือก PNG, JPG หรือ WebP แล้วกด ดาวน์โหลด ภาพจะถูกบันทึกคุณภาพเต็มโดยไม่มีลายน้ำ"}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>ใส่ข้อความในรูปภาพออนไลน์ ฟรี และไม่มีลายน้ำ</h2>
+    <p>เครื่องมือ<strong>ใส่ข้อความในรูปภาพ</strong>ของเราให้คุณเขียนบนภาพใดก็ได้ในเบราว์เซอร์ อัปโหลดรูป พิมพ์ข้อความ เลือกจาก<strong>ฟอนต์ Google 65 แบบ</strong> ปรับสีและเอฟเฟกต์ แล้วดาวน์โหลดผลงาน <strong>ไม่ต้องล็อกอิน</strong> <strong>ไม่มีลายน้ำ</strong> และไม่ต้องติดตั้ง</p>
+    <p>ทุกอย่างทำงานบนอุปกรณ์ของคุณ รูปของคุณ<strong>ไม่เคยถูกอัปโหลดไปยังเซิร์ฟเวอร์</strong> จึงเร็วและรักษาความเป็นส่วนตัวของรูปส่วนตัว เหมาะกับการเขียนคำคมบนรูป แคปชัน มีม ภาพปกวิดีโอ การ์ดเชิญ ป้ายชื่อ และข้อความบนรูปทุกแบบ</p>
+
+    <h2>วิธีเขียนข้อความบนรูปใน 5 ขั้นตอน</h2>
+    <ol>
+      <li><strong>อัปโหลดรูป.</strong> ลากรูปมาวางที่หน้านี้ กด <em>อัปโหลดรูปภาพ</em> หรือวางด้วย <code>Ctrl+V</code> จะลองพื้นหลังตัวอย่างก็ได้</li>
+      <li><strong>พิมพ์ข้อความ.</strong> แก้ไขข้อความในแท็บ <em>ข้อความ</em> ขึ้นบรรทัดใหม่เพื่อให้มีหลายบรรทัด แล้วลากข้อความไปยังตำแหน่งที่ต้องการ</li>
+      <li><strong>เลือกฟอนต์และสี.</strong> เปิดแท็บ <em>ฟอนต์</em> เพื่อค้นหาหรือกรองตามหมวด แล้วเลือกขนาด สี ตัวหนา ตัวเอียง และการจัดวาง</li>
+      <li><strong>เพิ่มเอฟเฟกต์.</strong> ใน <em>เอฟเฟกต์</em> เปิดขอบ เงานุ่ม หรือกล่องพื้นหลัง ปรับความโปร่งใส การหมุน ระยะห่างตัวอักษร และความสูงบรรทัด หรือแตะสไตล์สำเร็จรูปใน <em>พรีเซ็ต</em></li>
+      <li><strong>ดาวน์โหลด.</strong> เลือก PNG, JPG หรือ WebP แล้วกด <em>ดาวน์โหลด</em> ภาพจะถูกบันทึกคุณภาพเต็มโดยไม่มีลายน้ำ</li>
+    </ol>
+
+    <h2>สิ่งที่ทำได้ด้วยตัวแก้ไขข้อความบนรูปนี้</h2>
+    <ul>
+      <li><strong>หลายเลเยอร์ข้อความ:</strong> เพิ่มข้อความได้ไม่จำกัด แต่ละอันมีฟอนต์และสไตล์ของตัวเอง</li>
+      <li><strong>ลาก ปรับขนาด หมุน:</strong> ย้ายข้อความด้วยเมาส์หรือนิ้ว ปรับขนาดจากจุดจับมุม และหมุนด้วยจุดจับทรงกลม</li>
+      <li><strong>ฟอนต์ Google 65 แบบ:</strong> ซานส์ มีเชิง ตกแต่ง ลายมือ และโมโนสเปซ โหลดเฉพาะเมื่อต้องใช้</li>
+      <li><strong>ขอบ เงา และพื้นหลัง:</strong> ทำให้ข้อความอ่านง่ายบนรูปที่ลายเยอะ</li>
+      <li><strong>พรีเซ็ต:</strong> สไตล์แตะเดียว เช่น มีม เอสเทติก นีออน คำคม เรโทร และหรูหรา</li>
+      <li><strong>ย้อนกลับและทำซ้ำ:</strong> ลองได้อย่างอิสระ คีย์ลัด: <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, <code>Ctrl+D</code> เพื่อทำซ้ำ และ <code>Delete</code> เพื่อลบ</li>
+      <li><strong>ส่งออกคุณภาพเต็ม:</strong> PNG, JPG หรือ WebP ที่ความละเอียดเดิมของรูป</li>
+    </ul>
+
+    <h2>ฟอนต์ที่ดีที่สุดสำหรับเขียนบนรูป</h2>
+    <p>ฟอนต์ที่เหมาะเปลี่ยนอารมณ์ของภาพได้ทั้งหมด นี่คือตัวเลือกที่ไว้ใจได้จากรายการและเวลาที่เหมาะจะใช้:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">ฟอนต์</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">สไตล์</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">เหมาะที่สุดกับ</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">ตกแต่งหนา</td><td class="py-2.5 px-4 text-text-muted">มีม ภาพปก พาดหัวใหญ่</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">ซานส์สะอาด</td><td class="py-2.5 px-4 text-text-muted">แคปชันทันสมัย โปสเตอร์ หัวข้อ</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">มีเชิงสง่างาม</td><td class="py-2.5 px-4 text-text-muted">คำคม ภาพแต่งงานและท่องเที่ยว</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">สคริปต์เป็นมิตร</td><td class="py-2.5 px-4 text-text-muted">ฤดูร้อน อาหาร และไลฟ์สไตล์</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">คัลลิกราฟีทางการ</td><td class="py-2.5 px-4 text-text-muted">การ์ดเชิญ ชื่อ คำอวยพร</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">ลายมือ</td><td class="py-2.5 px-4 text-text-muted">โน้ตส่วนตัวและแคปชันแบบไดอารี</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">โมโนสเปซ</td><td class="py-2.5 px-4 text-text-muted">เทค โค้ด และลุคเรโทร</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>อยากได้ไอเดียเพิ่ม? <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">คู่มือเลือกสไตล์ฟอนต์ที่เหมาะ</a>ของเราอธิบายวิธีจับคู่ฟอนต์กับข้อความที่ต้องการสื่อ</p>
+
+    <h2>เคล็ดลับให้ข้อความอ่านง่าย</h2>
+    <ul>
+      <li><strong>ใช้คอนทราสต์.</strong> ข้อความสีขาวบนพื้นที่มืด หรือสีเข้มบนพื้นที่สว่าง อ่านง่ายที่สุด ถ้ารูปลายเยอะ ให้เพิ่มขอบ เงา หรือกล่องพื้นหลังกึ่งโปร่งใส</li>
+      <li><strong>วางข้อความบนพื้นที่สงบ.</strong> ท้องฟ้า ผนัง น้ำ และพื้นหลังเบลอเหมาะกว่าใบหน้าและลวดลายละเอียด</li>
+      <li><strong>จำกัดจำนวนฟอนต์.</strong> ไม่เกินสองแบบ (เช่นแบบหนาและสคริปต์) ดูเรียบร้อย มากกว่านั้นดูรก</li>
+      <li><strong>สั้นเข้าไว้.</strong> คำเด็ดไม่กี่คำดีกว่าทั้งย่อหน้า ทำคำหลักให้ใหญ่และที่เหลือเล็กลง</li>
+      <li><strong>ระวังขอบภาพ.</strong> เว้นระยะขอบเพื่อไม่ให้ข้อความถูกตัดเมื่อ Instagram, WhatsApp หรือ YouTube ครอบตัดรูป</li>
+      <li><strong>ลองปรับระยะห่างตัวอักษร.</strong> ระยะห่างกว้างบนบรรทัดพิมพ์ใหญ่ขนาดเล็กดูมีสไตล์ ส่วนระยะแคบเหมาะกับฟอนต์ตกแต่งหนา</li>
+    </ul>
+
+    <h2>การใช้ข้อความบนรูปที่นิยม</h2>
+    <ul>
+      <li><strong>โพสต์และสตอรี่โซเชียล:</strong> คำคม แคปชัน และประกาศสำหรับ Instagram, Facebook, Pinterest และสถานะ WhatsApp</li>
+      <li><strong>มีม:</strong> ใช้พรีเซ็ตมีม: ข้อความสีขาวหนามีขอบดำ</li>
+      <li><strong>ภาพปก YouTube และภาพบล็อก:</strong> หัวข้อใหญ่ที่สะดุดตา</li>
+      <li><strong>การ์ดอวยพรและการ์ดเชิญ:</strong> วันเกิด งานแต่ง เทศกาล และการ์ดขอบคุณ</li>
+      <li><strong>ธุรกิจและโรงเรียน:</strong> ป้ายสินค้า โปสเตอร์ง่ายๆ ใบประกาศ และงานในชั้นเรียน</li>
+      <li><strong>ส่วนตัว:</strong> เพิ่มวันที่ สถานที่ หรือแคปชันให้ความทรงจำ</li>
+    </ul>
+    <p>หากอยากได้ข้อความสไตล์เก๋ให้คัดลอกไปวางในไบโอหรือคอมเมนต์ ลอง<a href="https://aestheticfonts.in/th/">เครื่องมือสร้างฟอนต์</a>ของเราที่มีมากกว่า 500 สไตล์</p>
+
+    <h2>ทำไมใช้เครื่องมือนี้แทนตัวแก้ไขที่ต้องมีบัญชี?</h2>
+    <p>ตัวแก้ไขออนไลน์หลายตัวให้สมัครสมาชิก จำกัดการดาวน์โหลดฟรี หรือประทับโลโก้บนผลงาน เครื่องมือนี้ตรงข้าม: เปิดทันที ใช้ได้โดยไม่ต้องมีบัญชี และให้ไฟล์ที่สะอาด รูปของคุณอยู่บนอุปกรณ์ตลอดเวลา จึงไม่มีอะไรต้องลบทีหลังและไม่มีความเสี่ยงด้านความเป็นส่วนตัว</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"คำถามที่พบบ่อยเกี่ยวกับการใส่ข้อความในรูปภาพ"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

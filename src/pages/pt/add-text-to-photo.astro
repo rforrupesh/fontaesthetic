@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (pt). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'pt';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Colocar texto em foto online grátis, sem marca d'água";
+const description = "Coloque texto em uma foto online grátis. 65 fontes do Google, contorno, sombra e cores, e baixe em qualidade total. Sem cadastro, sem marca d'água e sem enviar a foto.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Colocar texto em foto", url: pageUrl },
+];
+
+const faqs = [{"question": "Esta ferramenta é realmente grátis?", "answer": "Sim, 100% grátis e sem limites ocultos. Você pode adicionar quantas camadas de texto e baixar quantas imagens precisar. Sem plano premium, teste ou cartão."}, {"question": "Minha imagem terá marca d'água?", "answer": "Não. A imagem baixada contém apenas sua foto e seu texto. Nunca adicionamos logo, marca d'água ou identidade visual."}, {"question": "Preciso criar conta ou fazer login?", "answer": "Não. Abra a página, escolha uma foto e comece a digitar. Não há cadastro."}, {"question": "Minha foto é enviada ao servidor de vocês?", "answer": "Não. O editor roda inteiramente no navegador. A foto é desenhada em um canvas no seu dispositivo e nunca é enviada aos nossos servidores."}, {"question": "Quais fontes posso usar?", "answer": "65 fontes populares do Google, incluindo sem serifa, com serifa, display, script e monoespaçadas como Poppins, Montserrat, Playfair Display, Anton, Pacifico e Great Vibes. Busque por nome ou filtre por categoria."}, {"question": "Quais formatos de imagem posso enviar e baixar?", "answer": "Você pode abrir fotos JPG, PNG e WebP (e outros formatos aceitos pelo navegador) e baixar em PNG, JPG ou WebP. PNG dá a melhor qualidade; JPG e WebP geram arquivos menores."}, {"question": "Funciona no celular?", "answer": "Sim. A ferramenta foi feita para celular e computador. Toque em um texto para selecioná-lo, arraste e use as alças dos cantos para redimensionar e girar com o dedo."}, {"question": "O download terá qualidade menor que a foto original?", "answer": "Não. Você edita em uma prévia rápida, mas o download é gerado no tamanho original da foto. Imagens muito grandes, acima de cerca de 16 megapixels, são reduzidas um pouco para que todos os navegadores consigam exportar."}, {"question": "Posso adicionar mais de um texto?", "answer": "Sim. Toque em Adicionar texto quantas vezes quiser. Cada texto tem fonte, tamanho, cor, efeitos e posição próprios, e você pode duplicar, reordenar, desfazer e refazer."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Colocar texto em foto",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Várias camadas de texto", "Arrastar, redimensionar e girar", "65 fontes do Google", "Contorno, sombra e fundo", "Predefinições", "Desfazer e refazer", "Exportação em qualidade total"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Como colocar texto em uma foto online",
+  step: [{"@type": "HowToStep", "name": "Envie uma foto", "text": "Arraste uma imagem para a página, toque em Enviar uma foto ou cole com Ctrl+V. Você também pode testar um fundo de exemplo."}, {"@type": "HowToStep", "name": "Digite seu texto", "text": "Edite o texto na aba Texto. Use uma nova linha para várias linhas e arraste o texto até o lugar desejado."}, {"@type": "HowToStep", "name": "Escolha fonte e cor", "text": "Abra a aba Fontes para buscar ou filtrar por categoria e ajuste tamanho, cor, negrito, itálico e alinhamento."}, {"@type": "HowToStep", "name": "Adicione efeitos", "text": "Em Efeitos, ative contorno, sombra suave ou caixa de fundo. Ajuste opacidade, rotação, espaçamento e altura da linha, ou toque em um estilo pronto em Predefinições."}, {"@type": "HowToStep", "name": "Baixe", "text": "Escolha PNG, JPG ou WebP e toque em Baixar. A imagem é salva em qualidade total, sem marca d'água."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Colocar texto em foto online, grátis e sem marca d'água</h2>
+    <p>Nossa ferramenta para <strong>colocar texto em foto</strong> permite escrever em qualquer imagem direto no navegador. Envie uma imagem, digite suas palavras, escolha entre <strong>65 fontes do Google</strong>, ajuste cor e efeitos e baixe o resultado. <strong>Sem cadastro</strong>, <strong>sem marca d'água</strong> e sem instalar nada.</p>
+    <p>Tudo acontece no seu dispositivo: sua foto <strong>nunca é enviada a um servidor</strong>. É rápido e mantém suas imagens pessoais privadas. Serve para frases em fotos, legendas, memes, miniaturas, convites, etiquetas e qualquer texto sobre imagem.</p>
+
+    <h2>Como colocar texto em uma foto em 5 passos</h2>
+    <ol>
+      <li><strong>Envie uma foto.</strong> Arraste uma imagem para a página, toque em <em>Enviar uma foto</em> ou cole com <code>Ctrl+V</code>. Você também pode testar um fundo de exemplo.</li>
+      <li><strong>Digite seu texto.</strong> Edite o texto na aba <em>Texto</em>. Use uma nova linha para várias linhas e arraste o texto até o lugar desejado.</li>
+      <li><strong>Escolha fonte e cor.</strong> Abra a aba <em>Fontes</em> para buscar ou filtrar por categoria e ajuste tamanho, cor, negrito, itálico e alinhamento.</li>
+      <li><strong>Adicione efeitos.</strong> Em <em>Efeitos</em>, ative contorno, sombra suave ou caixa de fundo. Ajuste opacidade, rotação, espaçamento e altura da linha, ou toque em um estilo pronto em <em>Predefinições</em>.</li>
+      <li><strong>Baixe.</strong> Escolha PNG, JPG ou WebP e toque em <em>Baixar</em>. A imagem é salva em qualidade total, sem marca d'água.</li>
+    </ol>
+
+    <h2>O que você pode fazer neste editor de texto para fotos</h2>
+    <ul>
+      <li><strong>Várias camadas de texto:</strong> adicione quantos textos quiser, cada um com sua fonte e estilo.</li>
+      <li><strong>Arrastar, redimensionar e girar:</strong> mova o texto com o mouse ou o dedo, altere o tamanho pelas alças dos cantos e gire pela alça redonda.</li>
+      <li><strong>65 fontes do Google:</strong> sem serifa, com serifa, display, manuscritas e monoespaçadas, carregadas só quando necessário.</li>
+      <li><strong>Contorno, sombra e fundo:</strong> mantenha o texto legível em fotos cheias de detalhes.</li>
+      <li><strong>Predefinições:</strong> estilos de um toque como Meme, Estético, Neon, Citação, Retrô e Elegante.</li>
+      <li><strong>Desfazer e refazer:</strong> experimente à vontade. Atalhos: <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, <code>Ctrl+D</code> para duplicar e <code>Delete</code> para remover.</li>
+      <li><strong>Exportação em qualidade total:</strong> PNG, JPG ou WebP na resolução original da foto.</li>
+    </ul>
+
+    <h2>Melhores fontes para colocar em uma foto</h2>
+    <p>A fonte certa muda totalmente o clima de uma imagem. Aqui estão algumas escolhas confiáveis da lista e quando usá-las:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Fonte</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Estilo</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Ideal para</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Display em negrito</td><td class="py-2.5 px-4 text-text-muted">Memes, miniaturas, manchetes grandes</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Sem serifa limpa</td><td class="py-2.5 px-4 text-text-muted">Legendas modernas, pôsteres, títulos</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Serifa elegante</td><td class="py-2.5 px-4 text-text-muted">Frases, fotos de casamento e viagem</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Script simpática</td><td class="py-2.5 px-4 text-text-muted">Verão, comida e lifestyle</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Caligrafia formal</td><td class="py-2.5 px-4 text-text-muted">Convites, nomes, felicitações</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">Manuscrita</td><td class="py-2.5 px-4 text-text-muted">Notas pessoais e legendas estilo diário</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Monoespaçada</td><td class="py-2.5 px-4 text-text-muted">Tecnologia, código e visual retrô</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Quer mais ideias? Nosso <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">guia para escolher o estilo de fonte certo</a> explica como combinar a fonte com sua mensagem.</p>
+
+    <h2>Dicas para um texto fácil de ler</h2>
+    <ul>
+      <li><strong>Use contraste.</strong> Texto branco em área escura, ou escuro em área clara, é o mais legível. Se a foto for cheia de detalhes, adicione contorno, sombra ou caixa de fundo semitransparente.</li>
+      <li><strong>Coloque o texto em áreas calmas.</strong> Céu, paredes, água e fundos desfocados funcionam melhor que rostos e padrões detalhados.</li>
+      <li><strong>Limite as fontes.</strong> No máximo duas (por exemplo, uma grossa e uma script) ficam organizadas. Mais que isso fica bagunçado.</li>
+      <li><strong>Seja breve.</strong> Poucas palavras fortes valem mais que um parágrafo. Aumente a palavra principal e diminua o resto.</li>
+      <li><strong>Cuide das bordas.</strong> Deixe uma margem para o texto não ser cortado quando Instagram, WhatsApp ou YouTube recortarem a foto.</li>
+      <li><strong>Teste o espaçamento entre letras.</strong> Espaçamento largo em uma linha curta em maiúsculas é elegante; o apertado combina com fontes display pesadas.</li>
+    </ul>
+
+    <h2>Usos populares de texto em fotos</h2>
+    <ul>
+      <li><strong>Posts e stories:</strong> frases, legendas e avisos para Instagram, Facebook, Pinterest e status do WhatsApp.</li>
+      <li><strong>Memes:</strong> use a predefinição Meme: texto branco em negrito com contorno preto.</li>
+      <li><strong>Miniaturas do YouTube e imagens de blog:</strong> títulos grandes e marcantes.</li>
+      <li><strong>Felicitações e convites:</strong> aniversários, casamentos, festas e cartões de agradecimento.</li>
+      <li><strong>Negócios e escola:</strong> etiquetas de produto, pôsteres simples, certificados e trabalhos escolares.</li>
+      <li><strong>Pessoal:</strong> adicione uma data, um lugar ou uma legenda a uma lembrança.</li>
+    </ul>
+    <p>Se prefere texto estiloso para copiar e colar em bio ou comentário, experimente nosso <a href="https://aestheticfonts.in/pt/">gerador de fontes</a> com mais de 500 estilos.</p>
+
+    <h2>Por que usar esta ferramenta e não um editor com conta?</h2>
+    <p>Muitos editores online pedem cadastro, limitam downloads grátis ou colocam o logo deles no resultado. Esta ferramenta faz o contrário: abre na hora, funciona sem conta e entrega um arquivo limpo. Sua foto fica no seu dispositivo o tempo todo, então não há nada para apagar depois nem risco de privacidade.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"Perguntas frequentes: colocar texto em foto"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

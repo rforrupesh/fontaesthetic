@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (fr). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'fr';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Ajouter du texte sur une photo en ligne gratuitement, sans filigrane";
+const description = "Ajoutez du texte sur une photo en ligne, gratuitement. 65 polices Google, contour, ombre et couleurs, puis téléchargez en pleine qualité. Sans inscription, sans filigrane, sans envoi de la photo.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Ajouter du texte à une photo", url: pageUrl },
+];
+
+const faqs = [{"question": "Cet outil est-il vraiment gratuit ?", "answer": "Oui, 100 % gratuit, sans limite cachée. Vous pouvez ajouter autant de calques de texte et télécharger autant d'images que nécessaire. Pas d'abonnement, d'essai ni de carte bancaire."}, {"question": "Mon image aura-t-elle un filigrane ?", "answer": "Non. L'image téléchargée ne contient que votre photo et votre texte. Nous n'ajoutons jamais de logo, de filigrane ni de marque."}, {"question": "Faut-il créer un compte ou se connecter ?", "answer": "Non. Ouvrez la page, choisissez une photo et commencez à écrire. Aucune inscription."}, {"question": "Ma photo est-elle envoyée à votre serveur ?", "answer": "Non. L'éditeur fonctionne entièrement dans votre navigateur. La photo est dessinée sur un canevas de votre appareil et n'est jamais envoyée à nos serveurs."}, {"question": "Quelles polices puis-je utiliser ?", "answer": "65 polices Google populaires, dont des styles sans empattement, à empattement, display, script et monospace comme Poppins, Montserrat, Playfair Display, Anton, Pacifico et Great Vibes. Cherchez par nom ou filtrez par catégorie."}, {"question": "Quels formats d'image puis-je importer et télécharger ?", "answer": "Vous pouvez ouvrir des photos JPG, PNG et WebP (et d'autres formats pris en charge par votre navigateur) et télécharger en PNG, JPG ou WebP. Le PNG offre la meilleure qualité, JPG et WebP des fichiers plus légers."}, {"question": "Cela fonctionne-t-il sur téléphone ?", "answer": "Oui, l'outil est conçu pour le mobile comme pour l'ordinateur. Touchez un texte pour le sélectionner, faites-le glisser et utilisez les poignées d'angle pour le redimensionner et le pivoter."}, {"question": "Le téléchargement sera-t-il de moindre qualité que ma photo ?", "answer": "Non. Vous modifiez un aperçu rapide, mais le téléchargement est rendu à la taille d'origine. Les très grandes images au-delà d'environ 16 mégapixels sont légèrement réduites pour que tous les navigateurs puissent les exporter."}, {"question": "Puis-je ajouter plusieurs textes ?", "answer": "Oui. Appuyez sur Ajouter du texte autant de fois que vous voulez. Chaque texte a sa police, sa taille, sa couleur, ses effets et sa position, et vous pouvez les dupliquer, réordonner, annuler et rétablir."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Ajouter du texte à une photo",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Plusieurs calques de texte", "Glisser, redimensionner, pivoter", "65 polices Google", "Contour, ombre et fond", "Préréglages", "Annuler et rétablir", "Export pleine qualité"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Comment ajouter du texte à une photo en ligne",
+  step: [{"@type": "HowToStep", "name": "Importez une photo", "text": "Glissez une image sur la page, appuyez sur Importer une photo ou collez-la avec Ctrl+V. Vous pouvez aussi essayer un fond d'exemple."}, {"@type": "HowToStep", "name": "Tapez votre texte", "text": "Modifiez le texte dans l'onglet Texte. Utilisez un retour à la ligne pour plusieurs lignes, puis faites glisser le texte à l'endroit voulu."}, {"@type": "HowToStep", "name": "Choisissez police et couleur", "text": "Ouvrez l'onglet Polices pour chercher ou filtrer par catégorie, puis réglez taille, couleur, gras, italique et alignement."}, {"@type": "HowToStep", "name": "Ajoutez des effets", "text": "Dans Effets, activez un contour, une ombre douce ou un cadre de fond. Ajustez opacité, rotation, espacement et interligne, ou touchez un style prêt à l'emploi dans Préréglages."}, {"@type": "HowToStep", "name": "Téléchargez", "text": "Choisissez PNG, JPG ou WebP et appuyez sur Télécharger. L'image est enregistrée en pleine qualité, sans filigrane."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Ajouter du texte à une photo en ligne, gratuit et sans filigrane</h2>
+    <p>Notre outil pour <strong>ajouter du texte à une photo</strong> vous permet d'écrire sur n'importe quelle image directement dans votre navigateur. Importez une image, tapez vos mots, choisissez parmi <strong>65 polices Google</strong>, réglez couleur et effets, puis téléchargez le résultat. <strong>Sans inscription</strong>, <strong>sans filigrane</strong> et rien à installer.</p>
+    <p>Tout se passe sur votre appareil : votre photo n'est <strong>jamais envoyée à un serveur</strong>. C'est rapide et vos images personnelles restent privées. Idéal pour mettre une citation sur une photo, une légende, un mème, une miniature, une invitation, une étiquette ou tout autre texte sur une image.</p>
+
+    <h2>Comment ajouter du texte à une photo en 5 étapes</h2>
+    <ol>
+      <li><strong>Importez une photo.</strong> Glissez une image sur la page, appuyez sur <em>Importer une photo</em> ou collez-la avec <code>Ctrl+V</code>. Vous pouvez aussi essayer un fond d'exemple.</li>
+      <li><strong>Tapez votre texte.</strong> Modifiez le texte dans l'onglet <em>Texte</em>. Utilisez un retour à la ligne pour plusieurs lignes, puis faites glisser le texte à l'endroit voulu.</li>
+      <li><strong>Choisissez police et couleur.</strong> Ouvrez l'onglet <em>Polices</em> pour chercher ou filtrer par catégorie, puis réglez taille, couleur, gras, italique et alignement.</li>
+      <li><strong>Ajoutez des effets.</strong> Dans <em>Effets</em>, activez un contour, une ombre douce ou un cadre de fond. Ajustez opacité, rotation, espacement et interligne, ou touchez un style prêt à l'emploi dans <em>Préréglages</em>.</li>
+      <li><strong>Téléchargez.</strong> Choisissez PNG, JPG ou WebP et appuyez sur <em>Télécharger</em>. L'image est enregistrée en pleine qualité, sans filigrane.</li>
+    </ol>
+
+    <h2>Ce que vous pouvez faire avec cet éditeur de texte sur photo</h2>
+    <ul>
+      <li><strong>Plusieurs calques de texte:</strong> ajoutez autant de textes que vous voulez, chacun avec sa police et son style.</li>
+      <li><strong>Glisser, redimensionner, pivoter:</strong> déplacez le texte à la souris ou au doigt, changez sa taille avec les poignées d'angle et pivotez-le avec la poignée ronde.</li>
+      <li><strong>65 polices Google:</strong> polices sans empattement, à empattement, display, manuscrites et monospace, chargées seulement au besoin.</li>
+      <li><strong>Contour, ombre et fond:</strong> gardez le texte lisible sur les photos chargées.</li>
+      <li><strong>Préréglages:</strong> styles en un geste comme Mème, Esthétique, Néon, Citation, Rétro et Élégant.</li>
+      <li><strong>Annuler et rétablir:</strong> testez librement. Raccourcis : <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, <code>Ctrl+D</code> pour dupliquer et <code>Suppr</code> pour supprimer.</li>
+      <li><strong>Export pleine qualité:</strong> PNG, JPG ou WebP à la résolution d'origine de votre photo.</li>
+    </ul>
+
+    <h2>Les meilleures polices pour écrire sur une photo</h2>
+    <p>La bonne police change complètement l'ambiance d'une image. Voici quelques choix sûrs de la liste et quand les utiliser :</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Police</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Style</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Idéale pour</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Display gras</td><td class="py-2.5 px-4 text-text-muted">Mèmes, miniatures, gros titres</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Sans empattement net</td><td class="py-2.5 px-4 text-text-muted">Légendes modernes, affiches, titres</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Empattement élégant</td><td class="py-2.5 px-4 text-text-muted">Citations, photos de mariage et de voyage</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Script amical</td><td class="py-2.5 px-4 text-text-muted">Été, cuisine et lifestyle</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Calligraphie formelle</td><td class="py-2.5 px-4 text-text-muted">Invitations, prénoms, vœux</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">Écriture manuscrite</td><td class="py-2.5 px-4 text-text-muted">Notes perso et légendes façon journal</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Monospace</td><td class="py-2.5 px-4 text-text-muted">Tech, code et looks rétro</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Besoin d'idées ? Notre <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">guide pour choisir le bon style de police</a> explique comment associer une police à votre message.</p>
+
+    <h2>Conseils pour un texte facile à lire</h2>
+    <ul>
+      <li><strong>Jouez sur le contraste.</strong> Texte blanc sur zone sombre, ou sombre sur zone claire, se lit le mieux. Sur une photo chargée, ajoutez contour, ombre ou cadre semi-transparent.</li>
+      <li><strong>Placez le texte sur les zones calmes.</strong> Ciel, murs, eau et arrière-plans flous valent mieux que visages et motifs détaillés.</li>
+      <li><strong>Limitez les polices.</strong> Deux polices au maximum (par exemple une grasse et une script) restent propres. Au-delà, c'est brouillon.</li>
+      <li><strong>Restez court.</strong> Quelques mots forts valent mieux qu'un paragraphe. Agrandissez le mot principal et réduisez le reste.</li>
+      <li><strong>Soignez les bords.</strong> Laissez une marge pour que le texte ne soit pas coupé quand Instagram, WhatsApp ou YouTube recadre la photo.</li>
+      <li><strong>Essayez l'espacement des lettres.</strong> Un grand espacement sur une petite ligne en majuscules est élégant ; un espacement serré va aux polices display épaisses.</li>
+    </ul>
+
+    <h2>Utilisations courantes du texte sur photo</h2>
+    <ul>
+      <li><strong>Posts et stories:</strong> citations, légendes et annonces pour Instagram, Facebook, Pinterest et statuts WhatsApp.</li>
+      <li><strong>Mèmes:</strong> utilisez le préréglage Mème : texte blanc gras avec contour noir.</li>
+      <li><strong>Miniatures YouTube et images de blog:</strong> titres grands et percutants.</li>
+      <li><strong>Vœux et invitations:</strong> anniversaires, mariages, fêtes et cartes de remerciement.</li>
+      <li><strong>Pro et école:</strong> étiquettes produit, affiches simples, certificats et exposés.</li>
+      <li><strong>Perso:</strong> ajoutez une date, un lieu ou une légende à un souvenir.</li>
+    </ul>
+    <p>Pour du texte stylé à copier-coller dans une bio ou un commentaire, essayez notre <a href="https://aestheticfonts.in/fr/">générateur de polices</a> avec plus de 500 styles.</p>
+
+    <h2>Pourquoi cet outil plutôt qu'un éditeur avec compte ?</h2>
+    <p>Beaucoup d'éditeurs en ligne exigent une inscription, limitent les téléchargements gratuits ou apposent leur logo. Cet outil fait l'inverse : il s'ouvre aussitôt, fonctionne sans compte et donne un fichier propre. Votre photo reste sur votre appareil, il n'y a donc rien à supprimer ensuite et aucun risque pour la vie privée.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"FAQ : ajouter du texte à une photo"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

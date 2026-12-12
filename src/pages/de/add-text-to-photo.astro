@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (de). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'de';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Text auf Foto schreiben online kostenlos, ohne Wasserzeichen";
+const description = "Text auf ein Foto schreiben, online und kostenlos. 65 Google Fonts, Kontur, Schatten und Farben, Download in voller Qualität. Ohne Anmeldung, ohne Wasserzeichen, ohne Foto-Upload.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Text auf Foto schreiben", url: pageUrl },
+];
+
+const faqs = [{"question": "Ist dieses Tool wirklich kostenlos?", "answer": "Ja, zu 100 % kostenlos und ohne versteckte Grenzen. Du kannst beliebig viele Textebenen hinzufügen und so viele Bilder herunterladen, wie du brauchst. Kein Premium-Tarif, keine Testphase, keine Kreditkarte."}, {"question": "Hat mein Bild ein Wasserzeichen?", "answer": "Nein. Das heruntergeladene Bild enthält nur dein Foto und deinen Text. Wir fügen nie Logo, Wasserzeichen oder Branding hinzu."}, {"question": "Muss ich ein Konto erstellen oder mich anmelden?", "answer": "Nein. Seite öffnen, Foto wählen und loslegen. Es gibt nichts zu registrieren."}, {"question": "Wird mein Foto auf euren Server hochgeladen?", "answer": "Nein. Der Editor läuft komplett in deinem Browser. Das Foto wird auf einer Zeichenfläche auf deinem Gerät dargestellt und nie an unsere Server gesendet."}, {"question": "Welche Schriften kann ich verwenden?", "answer": "65 beliebte Google Fonts, darunter serifenlose, Serifen-, Display-, Schreib- und Monospace-Schriften wie Poppins, Montserrat, Playfair Display, Anton, Pacifico und Great Vibes. Suche nach Namen oder filtere nach Kategorie."}, {"question": "Welche Bildformate kann ich hochladen und herunterladen?", "answer": "Du kannst JPG-, PNG- und WebP-Fotos (und weitere vom Browser unterstützte Formate) öffnen und als PNG, JPG oder WebP herunterladen. PNG bietet die beste Qualität, JPG und WebP kleinere Dateien."}, {"question": "Funktioniert es auf dem Handy?", "answer": "Ja. Das Tool ist für Mobilgeräte und Desktop gebaut. Tippe auf einen Text, um ihn auszuwählen, ziehe ihn und nutze die Eckgriffe zum Skalieren und Drehen mit dem Finger."}, {"question": "Ist der Download schlechter als mein Originalfoto?", "answer": "Nein. Du bearbeitest eine schnelle Vorschau, der Download wird jedoch in der Originalgröße deines Fotos erzeugt. Sehr große Bilder über etwa 16 Megapixel werden leicht verkleinert, damit alle Browser sie exportieren können."}, {"question": "Kann ich mehr als einen Text hinzufügen?", "answer": "Ja. Drücke so oft auf Text hinzufügen, wie du möchtest. Jeder Text hat eigene Schrift, Größe, Farbe, Effekte und Position, und du kannst sie duplizieren, anordnen, rückgängig machen und wiederholen."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Text auf Foto schreiben",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Mehrere Textebenen", "Ziehen, skalieren, drehen", "65 Google Fonts", "Kontur, Schatten und Hintergrund", "Vorlagen", "Rückgängig und Wiederholen", "Export in voller Qualität"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Wie man Text online auf ein Foto schreibt",
+  step: [{"@type": "HowToStep", "name": "Foto hochladen", "text": "Ziehe ein Bild auf die Seite, klicke auf Foto hochladen oder füge es mit Strg+V ein. Du kannst auch einen Beispielhintergrund testen."}, {"@type": "HowToStep", "name": "Text eingeben", "text": "Bearbeite den Text im Reiter Text. Mit einem Zeilenumbruch erzeugst du mehrere Zeilen, dann ziehst du den Text an die gewünschte Stelle."}, {"@type": "HowToStep", "name": "Schrift und Farbe wählen", "text": "Im Reiter Schriften suchst oder filterst du nach Kategorie, danach stellst du Größe, Farbe, Fett, Kursiv und Ausrichtung ein."}, {"@type": "HowToStep", "name": "Effekte hinzufügen", "text": "Unter Effekte aktivierst du Kontur, weichen Schatten oder Hintergrundbox. Passe Deckkraft, Drehung, Buchstabenabstand und Zeilenhöhe an oder tippe auf einen fertigen Look in Vorlagen."}, {"@type": "HowToStep", "name": "Herunterladen", "text": "Wähle PNG, JPG oder WebP und drücke auf Herunterladen. Das Bild wird in voller Qualität ohne Wasserzeichen gespeichert."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Text auf Foto schreiben: online, kostenlos und ohne Wasserzeichen</h2>
+    <p>Mit unserem Tool kannst du <strong>Text in ein Foto einfügen</strong> und direkt im Browser auf jedes Bild schreiben. Bild hochladen, Text tippen, aus <strong>65 Google Fonts</strong> wählen, Farbe und Effekte anpassen und das Ergebnis herunterladen. <strong>Ohne Anmeldung</strong>, <strong>ohne Wasserzeichen</strong> und ohne Installation.</p>
+    <p>Alles läuft auf deinem Gerät: Dein Foto wird <strong>nie auf einen Server hochgeladen</strong>. Das ist schnell und schützt private Bilder. Ideal für Sprüche auf Fotos, Bildunterschriften, Memes, Thumbnails, Einladungen, Etiketten und jeden anderen Text auf einem Bild.</p>
+
+    <h2>Text auf ein Foto schreiben in 5 Schritten</h2>
+    <ol>
+      <li><strong>Foto hochladen.</strong> Ziehe ein Bild auf die Seite, klicke auf <em>Foto hochladen</em> oder füge es mit <code>Strg+V</code> ein. Du kannst auch einen Beispielhintergrund testen.</li>
+      <li><strong>Text eingeben.</strong> Bearbeite den Text im Reiter <em>Text</em>. Mit einem Zeilenumbruch erzeugst du mehrere Zeilen, dann ziehst du den Text an die gewünschte Stelle.</li>
+      <li><strong>Schrift und Farbe wählen.</strong> Im Reiter <em>Schriften</em> suchst oder filterst du nach Kategorie, danach stellst du Größe, Farbe, Fett, Kursiv und Ausrichtung ein.</li>
+      <li><strong>Effekte hinzufügen.</strong> Unter <em>Effekte</em> aktivierst du Kontur, weichen Schatten oder Hintergrundbox. Passe Deckkraft, Drehung, Buchstabenabstand und Zeilenhöhe an oder tippe auf einen fertigen Look in <em>Vorlagen</em>.</li>
+      <li><strong>Herunterladen.</strong> Wähle PNG, JPG oder WebP und drücke auf <em>Herunterladen</em>. Das Bild wird in voller Qualität ohne Wasserzeichen gespeichert.</li>
+    </ol>
+
+    <h2>Was du mit diesem Foto-Texteditor tun kannst</h2>
+    <ul>
+      <li><strong>Mehrere Textebenen:</strong> füge beliebig viele Texte hinzu, jeder mit eigener Schrift und eigenem Stil.</li>
+      <li><strong>Ziehen, skalieren, drehen:</strong> bewege den Text mit Maus oder Finger, skaliere ihn an den Eckgriffen und drehe ihn mit dem runden Griff.</li>
+      <li><strong>65 Google Fonts:</strong> Serifenlose, Serifen-, Display-, Handschrift- und Monospace-Schriften, nur bei Bedarf geladen.</li>
+      <li><strong>Kontur, Schatten und Hintergrund:</strong> halte Text auch auf unruhigen Fotos lesbar.</li>
+      <li><strong>Vorlagen:</strong> Stile auf einen Tipp wie Meme, Aesthetic, Neon, Zitat, Retro und Elegant.</li>
+      <li><strong>Rückgängig und Wiederholen:</strong> probiere frei aus. Tastenkürzel: <code>Strg+Z</code>, <code>Strg+Y</code>, <code>Strg+D</code> zum Duplizieren und <code>Entf</code> zum Löschen.</li>
+      <li><strong>Export in voller Qualität:</strong> PNG, JPG oder WebP in der Originalauflösung deines Fotos.</li>
+    </ul>
+
+    <h2>Die besten Schriften für Text auf Fotos</h2>
+    <p>Die richtige Schrift verändert die Stimmung eines Bildes komplett. Hier sind einige verlässliche Optionen aus der Liste und wofür sie sich eignen:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Schrift</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Stil</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Am besten für</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Fette Display-Schrift</td><td class="py-2.5 px-4 text-text-muted">Memes, Thumbnails, große Überschriften</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Klare Serifenlose</td><td class="py-2.5 px-4 text-text-muted">Moderne Bildunterschriften, Poster, Titel</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Elegante Serifenschrift</td><td class="py-2.5 px-4 text-text-muted">Zitate, Hochzeits- und Reisefotos</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Freundliche Schreibschrift</td><td class="py-2.5 px-4 text-text-muted">Sommer, Essen und Lifestyle-Posts</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Formelle Kalligrafie</td><td class="py-2.5 px-4 text-text-muted">Einladungen, Namen, Grüße</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">Handschrift</td><td class="py-2.5 px-4 text-text-muted">Persönliche Notizen und Tagebuch-Texte</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Monospace</td><td class="py-2.5 px-4 text-text-muted">Technik, Code und Retro-Looks</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mehr Ideen? Unser <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">Ratgeber zur Wahl des richtigen Schriftstils</a> erklärt, wie du eine Schrift zu deiner Botschaft passend wählst.</p>
+
+    <h2>Tipps für gut lesbaren Text</h2>
+    <ul>
+      <li><strong>Kontrast nutzen.</strong> Weißer Text auf dunklem Bereich oder dunkler auf hellem Bereich ist am besten lesbar. Bei unruhigen Fotos helfen Kontur, Schatten oder eine halbtransparente Hintergrundbox.</li>
+      <li><strong>Text auf ruhige Bereiche setzen.</strong> Himmel, Wände, Wasser und unscharfe Hintergründe eignen sich besser als Gesichter und detaillierte Muster.</li>
+      <li><strong>Schriften begrenzen.</strong> Höchstens zwei (zum Beispiel eine fette und eine Schreibschrift) wirken aufgeräumt. Mehr sieht unordentlich aus.</li>
+      <li><strong>Kurz halten.</strong> Wenige starke Wörter schlagen einen Absatz. Mache das Hauptwort größer und den Rest kleiner.</li>
+      <li><strong>Auf die Ränder achten.</strong> Lass etwas Rand, damit der Text nicht abgeschnitten wird, wenn Instagram, WhatsApp oder YouTube das Foto zuschneiden.</li>
+      <li><strong>Buchstabenabstand testen.</strong> Weiter Abstand bei einer kleinen Zeile in Großbuchstaben wirkt stilvoll, enger Abstand passt zu kräftigen Display-Schriften.</li>
+    </ul>
+
+    <h2>Beliebte Einsatzzwecke für Text auf Fotos</h2>
+    <ul>
+      <li><strong>Social-Media-Beiträge und Stories:</strong> Zitate, Bildunterschriften und Ankündigungen für Instagram, Facebook, Pinterest und WhatsApp-Status.</li>
+      <li><strong>Memes:</strong> nutze die Vorlage Meme: fetter weißer Text mit schwarzer Kontur.</li>
+      <li><strong>YouTube-Thumbnails und Blogbilder:</strong> große, kräftige Titel.</li>
+      <li><strong>Grüße und Einladungen:</strong> Geburtstage, Hochzeiten, Feste und Dankeskarten.</li>
+      <li><strong>Beruf und Schule:</strong> Produktetiketten, einfache Poster, Urkunden und Schulprojekte.</li>
+      <li><strong>Privat:</strong> füge einer Erinnerung ein Datum, einen Ort oder eine Beschriftung hinzu.</li>
+    </ul>
+    <p>Willst du stattdessen stilvollen Text zum Kopieren in Bio oder Kommentar, probiere unseren <a href="https://aestheticfonts.in/de/">Schriften-Generator</a> mit über 500 Stilen.</p>
+
+    <h2>Warum dieses Tool statt eines Editors mit Konto?</h2>
+    <p>Viele Online-Editoren verlangen eine Anmeldung, begrenzen kostenlose Downloads oder setzen ihr Logo auf das Ergebnis. Dieses Tool macht das Gegenteil: Es öffnet sich sofort, funktioniert ohne Konto und liefert eine saubere Datei. Dein Foto bleibt die ganze Zeit auf deinem Gerät, es gibt also nichts zu löschen und kein Datenschutzrisiko.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"FAQ: Text auf Foto schreiben"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>

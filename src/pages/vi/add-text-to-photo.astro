@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoEditorStart from '../../components/PhotoEditorStart.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import { getPath, t } from '../../i18n';
+
+// Add Text to Photo (vi). Written by hand; the editor itself loads on demand from PhotoEditorStart.
+const lang = 'vi';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const pagePath = '/add-text-to-photo/';
+const pageUrl = siteUrl + getPath(lang, pagePath);
+
+const title = "Chèn chữ vào ảnh online miễn phí, không watermark";
+const description = "Chèn chữ vào ảnh online miễn phí. 65 font Google, viền, bóng đổ và màu sắc, tải về chất lượng đầy đủ. Không cần đăng nhập, không watermark, không tải ảnh lên máy chủ.";
+
+const crumbs = [
+  { name: t(lang).nav.home, url: siteUrl + getPath(lang, '/') },
+  { name: "Chèn chữ vào ảnh", url: pageUrl },
+];
+
+const faqs = [{"question": "Công cụ này có thực sự miễn phí không?", "answer": "Có, miễn phí 100% và không có giới hạn ẩn. Bạn có thể thêm bao nhiêu lớp chữ và tải bao nhiêu ảnh tùy ý. Không có gói trả phí, dùng thử hay thẻ tín dụng."}, {"question": "Ảnh của tôi có watermark không?", "answer": "Không. Ảnh tải về chỉ chứa ảnh và chữ của bạn. Chúng tôi không bao giờ thêm logo, watermark hay thương hiệu."}, {"question": "Tôi có cần tạo tài khoản hoặc đăng nhập không?", "answer": "Không. Mở trang, chọn ảnh và bắt đầu gõ. Không có gì để đăng ký."}, {"question": "Ảnh của tôi có bị tải lên máy chủ không?", "answer": "Không. Trình chỉnh sửa chạy hoàn toàn trong trình duyệt. Ảnh được vẽ trên canvas ngay trên thiết bị của bạn và không bao giờ gửi đến máy chủ của chúng tôi."}, {"question": "Tôi dùng được những font nào?", "answer": "65 font Google phổ biến, gồm kiểu không chân, có chân, trang trí, viết tay và monospace như Poppins, Montserrat, Playfair Display, Anton, Pacifico và Great Vibes. Tìm theo tên hoặc lọc theo nhóm."}, {"question": "Tôi có thể tải lên và tải về định dạng ảnh nào?", "answer": "Bạn có thể mở ảnh JPG, PNG và WebP (và các định dạng khác mà trình duyệt hỗ trợ) và tải về dạng PNG, JPG hoặc WebP. PNG cho chất lượng tốt nhất, JPG và WebP cho tệp nhỏ hơn."}, {"question": "Có dùng được trên điện thoại không?", "answer": "Có. Công cụ được tạo cho cả di động lẫn máy tính. Chạm vào chữ để chọn, kéo để di chuyển và dùng tay nắm ở góc để đổi cỡ và xoay bằng ngón tay."}, {"question": "Ảnh tải về có chất lượng thấp hơn ảnh gốc không?", "answer": "Không. Bạn chỉnh sửa trên bản xem trước nhanh nhưng bản tải về được tạo ở kích thước gốc của ảnh. Ảnh rất lớn trên khoảng 16 megapixel được thu nhỏ nhẹ để mọi trình duyệt đều xuất được."}, {"question": "Tôi có thể thêm nhiều hơn một dòng chữ không?", "answer": "Có. Nhấn Thêm chữ bao nhiêu lần tùy thích. Mỗi dòng chữ có font, cỡ, màu, hiệu ứng và vị trí riêng, và bạn có thể nhân đôi, sắp xếp lại, hoàn tác và làm lại."}];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: "Chèn Chữ Vào Ảnh",
+  url: pageUrl,
+  inLanguage: lang,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any (runs in a web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ["Nhiều lớp chữ", "Kéo, đổi cỡ, xoay", "65 font Google", "Viền, bóng đổ và nền", "Mẫu có sẵn", "Hoàn tác và làm lại", "Xuất chất lượng đầy đủ"],
+  publisher: { '@type': 'Organization', name: 'AestheticFonts', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "Cách chèn chữ vào ảnh online",
+  step: [{"@type": "HowToStep", "name": "Tải ảnh lên", "text": "Kéo ảnh vào trang, nhấn Tải ảnh lên hoặc dán bằng Ctrl+V. Bạn cũng có thể thử một nền mẫu."}, {"@type": "HowToStep", "name": "Gõ chữ", "text": "Sửa chữ ở tab Chữ. Xuống dòng để có nhiều dòng, rồi kéo chữ tới vị trí mong muốn trên ảnh."}, {"@type": "HowToStep", "name": "Chọn font và màu", "text": "Mở tab Font để tìm hoặc lọc theo nhóm, rồi chọn cỡ chữ, màu, đậm, nghiêng và căn lề."}, {"@type": "HowToStep", "name": "Thêm hiệu ứng", "text": "Trong Hiệu ứng, bật viền, bóng đổ mềm hoặc khung nền. Chỉnh độ mờ, xoay, giãn chữ và giãn dòng, hoặc chạm một kiểu có sẵn trong Mẫu có sẵn."}, {"@type": "HowToStep", "name": "Tải về", "text": "Chọn PNG, JPG hoặc WebP rồi nhấn Tải về. Ảnh được lưu ở chất lượng đầy đủ, không watermark."}],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={pagePath}>
+  <div class="wrap pt-4"><Breadcrumb items={crumbs} /></div>
+  <PhotoEditorStart lang={lang} />
+
+  <article class="prose wrap max-w-[820px] mx-auto py-10">
+    <h2>Chèn chữ vào ảnh online, miễn phí và không watermark</h2>
+    <p>Công cụ <strong>chèn chữ vào ảnh</strong> của chúng tôi cho phép bạn viết lên bất kỳ hình ảnh nào ngay trong trình duyệt. Tải ảnh lên, gõ chữ, chọn trong <strong>65 font Google</strong>, chỉnh màu và hiệu ứng rồi tải kết quả về. <strong>Không đăng nhập</strong>, <strong>không watermark</strong> và không cần cài đặt.</p>
+    <p>Mọi thứ chạy trên thiết bị của bạn: ảnh <strong>không bao giờ được tải lên máy chủ</strong>. Nhanh và giữ riêng tư cho ảnh cá nhân. Phù hợp để ghi câu trích dẫn lên ảnh, chú thích, meme, ảnh thu nhỏ, thiệp mời, nhãn và mọi dòng chữ trên hình.</p>
+
+    <h2>Cách viết chữ lên ảnh trong 5 bước</h2>
+    <ol>
+      <li><strong>Tải ảnh lên.</strong> Kéo ảnh vào trang, nhấn <em>Tải ảnh lên</em> hoặc dán bằng <code>Ctrl+V</code>. Bạn cũng có thể thử một nền mẫu.</li>
+      <li><strong>Gõ chữ.</strong> Sửa chữ ở tab <em>Chữ</em>. Xuống dòng để có nhiều dòng, rồi kéo chữ tới vị trí mong muốn trên ảnh.</li>
+      <li><strong>Chọn font và màu.</strong> Mở tab <em>Font</em> để tìm hoặc lọc theo nhóm, rồi chọn cỡ chữ, màu, đậm, nghiêng và căn lề.</li>
+      <li><strong>Thêm hiệu ứng.</strong> Trong <em>Hiệu ứng</em>, bật viền, bóng đổ mềm hoặc khung nền. Chỉnh độ mờ, xoay, giãn chữ và giãn dòng, hoặc chạm một kiểu có sẵn trong <em>Mẫu có sẵn</em>.</li>
+      <li><strong>Tải về.</strong> Chọn PNG, JPG hoặc WebP rồi nhấn <em>Tải về</em>. Ảnh được lưu ở chất lượng đầy đủ, không watermark.</li>
+    </ol>
+
+    <h2>Bạn có thể làm gì với trình chèn chữ vào ảnh này</h2>
+    <ul>
+      <li><strong>Nhiều lớp chữ:</strong> thêm bao nhiêu dòng chữ tùy ý, mỗi dòng có font và kiểu riêng.</li>
+      <li><strong>Kéo, đổi cỡ, xoay:</strong> di chuyển chữ bằng chuột hoặc ngón tay, đổi cỡ bằng tay nắm ở góc và xoay bằng tay nắm tròn.</li>
+      <li><strong>65 font Google:</strong> font không chân, có chân, trang trí, viết tay và monospace, chỉ tải khi cần.</li>
+      <li><strong>Viền, bóng đổ và nền:</strong> giữ chữ dễ đọc trên những ảnh rối mắt.</li>
+      <li><strong>Mẫu có sẵn:</strong> kiểu một chạm như Meme, Thẩm mỹ, Neon, Trích dẫn, Cổ điển và Thanh lịch.</li>
+      <li><strong>Hoàn tác và làm lại:</strong> thoải mái thử nghiệm. Phím tắt: <code>Ctrl+Z</code>, <code>Ctrl+Y</code>, <code>Ctrl+D</code> để nhân đôi và <code>Delete</code> để xóa.</li>
+      <li><strong>Xuất chất lượng đầy đủ:</strong> PNG, JPG hoặc WebP ở độ phân giải gốc của ảnh.</li>
+    </ul>
+
+    <h2>Font đẹp nhất để chèn chữ vào ảnh</h2>
+    <p>Font phù hợp thay đổi hoàn toàn cảm xúc của bức ảnh. Dưới đây là vài lựa chọn đáng tin trong danh sách và nơi nên dùng:</p>
+    <div class="not-prose overflow-x-auto my-6">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-surface-2">
+            <th class="text-start py-3 px-4 font-semibold text-text">Font</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Kiểu</th>
+            <th class="text-start py-3 px-4 font-semibold text-text">Phù hợp nhất cho</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Anton</td><td class="py-2.5 px-4 text-text-muted">Trang trí đậm</td><td class="py-2.5 px-4 text-text-muted">Meme, ảnh thu nhỏ, tiêu đề lớn</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Montserrat</td><td class="py-2.5 px-4 text-text-muted">Không chân gọn gàng</td><td class="py-2.5 px-4 text-text-muted">Chú thích hiện đại, áp phích, tiêu đề</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Playfair Display</td><td class="py-2.5 px-4 text-text-muted">Có chân thanh lịch</td><td class="py-2.5 px-4 text-text-muted">Câu trích dẫn, ảnh cưới và du lịch</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Pacifico</td><td class="py-2.5 px-4 text-text-muted">Viết tay thân thiện</td><td class="py-2.5 px-4 text-text-muted">Mùa hè, ẩm thực và lối sống</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Great Vibes</td><td class="py-2.5 px-4 text-text-muted">Thư pháp trang trọng</td><td class="py-2.5 px-4 text-text-muted">Thiệp mời, tên, lời chúc</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Caveat</td><td class="py-2.5 px-4 text-text-muted">Chữ viết tay</td><td class="py-2.5 px-4 text-text-muted">Ghi chú cá nhân và chú thích kiểu nhật ký</td></tr>
+          <tr class="odd:bg-surface even:bg-surface-2"><td class="py-2.5 px-4 font-medium text-text">Space Mono</td><td class="py-2.5 px-4 text-text-muted">Monospace</td><td class="py-2.5 px-4 text-text-muted">Công nghệ, mã nguồn và phong cách cổ điển</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Muốn thêm ý tưởng? <a href="https://aestheticfonts.in/blog/how-to-choose-the-right-font-style/">Hướng dẫn chọn kiểu font phù hợp</a> của chúng tôi giải thích cách chọn font hợp với thông điệp.</p>
+
+    <h2>Mẹo để chữ dễ đọc</h2>
+    <ul>
+      <li><strong>Dùng độ tương phản.</strong> Chữ trắng trên vùng tối hoặc chữ tối trên vùng sáng dễ đọc nhất. Nếu ảnh rối, thêm viền, bóng đổ hoặc khung nền bán trong suốt.</li>
+      <li><strong>Đặt chữ ở vùng yên tĩnh.</strong> Bầu trời, tường, mặt nước và nền mờ hợp hơn khuôn mặt và họa tiết chi tiết.</li>
+      <li><strong>Hạn chế số font.</strong> Tối đa hai font (ví dụ một đậm và một viết tay) trông gọn gàng. Nhiều hơn sẽ rối.</li>
+      <li><strong>Giữ ngắn gọn.</strong> Vài từ mạnh hơn cả đoạn văn. Làm từ chính to hơn và phần còn lại nhỏ hơn.</li>
+      <li><strong>Chú ý mép ảnh.</strong> Chừa lề để chữ không bị cắt khi Instagram, WhatsApp hoặc YouTube cắt ảnh.</li>
+      <li><strong>Thử giãn chữ.</strong> Giãn rộng trên dòng chữ hoa nhỏ trông sang, còn giãn sát hợp với font trang trí đậm.</li>
+    </ul>
+
+    <h2>Cách dùng phổ biến của chữ trên ảnh</h2>
+    <ul>
+      <li><strong>Bài đăng và story mạng xã hội:</strong> câu trích dẫn, chú thích và thông báo cho Instagram, Facebook, Pinterest và trạng thái WhatsApp.</li>
+      <li><strong>Meme:</strong> dùng mẫu Meme: chữ trắng đậm có viền đen.</li>
+      <li><strong>Ảnh thu nhỏ YouTube và ảnh blog:</strong> tiêu đề lớn, nổi bật.</li>
+      <li><strong>Thiệp chúc và thiệp mời:</strong> sinh nhật, đám cưới, lễ hội và thiệp cảm ơn.</li>
+      <li><strong>Kinh doanh và trường học:</strong> nhãn sản phẩm, áp phích đơn giản, giấy chứng nhận và bài tập lớp.</li>
+      <li><strong>Cá nhân:</strong> thêm ngày, địa điểm hoặc chú thích cho một kỷ niệm.</li>
+    </ul>
+    <p>Nếu muốn chữ phong cách để sao chép và dán vào bio hay bình luận, hãy thử <a href="https://aestheticfonts.in/vi/">trình tạo font</a> với hơn 500 kiểu.</p>
+
+    <h2>Vì sao dùng công cụ này thay vì trình chỉnh sửa cần tài khoản?</h2>
+    <p>Nhiều trình chỉnh sửa online yêu cầu đăng ký, giới hạn lượt tải miễn phí hoặc đóng dấu logo lên kết quả. Công cụ này làm ngược lại: mở ngay, không cần tài khoản và cho tệp sạch. Ảnh của bạn luôn ở trên thiết bị nên không có gì phải xóa sau đó và không rủi ro quyền riêng tư.</p>
+  </article>
+
+  <FaqSection lang={lang} heading={"Câu hỏi thường gặp về chèn chữ vào ảnh"} items={faqs} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(webApp)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <BreadcrumbSchema items={crumbs} />
+</BaseLayout>
