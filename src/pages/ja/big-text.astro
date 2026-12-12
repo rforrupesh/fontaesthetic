@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (ja). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Hitフォントとは？", "answer": "太いサンセリフのUnicodeアルファベット𝗛𝗶𝘁の愛称で、太く大きなテキストに見えます。"}, {"question": "大きな文字はどう作りますか？", "answer": "文字を入力し、スタイルを選んでコピーをタップします。そのあとプロフィール、キャプション、チャットに貼り付けます。"}, {"question": "ブロック文字がずれるのはなぜ？", "answer": "幅の等しい文字が必要です。コードブロックや等幅フォントを使うチャットに貼ってください。"}, {"question": "InstagramやTikTokで使えますか？", "answer": "1行のスタイルはプロフィール、名前、キャプションで使えます。ブロック文字は等幅でないフォントでずれることがあります。"}, {"question": "このツールは無料ですか？", "answer": "はい。無料で登録も不要、すべてブラウザ内で動作します。"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="ja">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">ビッグテキストジェネレーター：コピペできる大きな文字</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">ビッグテキストジェネレーターは言葉を特大に見せます。𝗛𝗶𝘁フォントの太い文字、全角の大文字、囲み文字、█ ▀ ▄で描く巨大ブロック文字。「big text」と入力すると、すべてのスタイルが一度に表示されます。</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">すべて<a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>文字でできているので、インストールは不要です。結果は普通のテキストなので、プロフィール、キャプション、コメント、チャットに貼れます。</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">コピーできるブロック記号</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">コピーできる大きなアルファベット</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Hitフォントとビッグテキストとは？</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Hitフォントは、太いサンセリフのアルファベット𝗛𝗶𝘁の愛称で、SNSでは太く大きく見える文字として表示されます。ビッグテキストには、幅広、囲み、ブロックで描いた文字も含まれます。</p>
+      <p class="text-text-muted leading-[1.8]">どれも本物のフォントファイルではなく、各文字は独立したUnicode文字か小さな絵です。単純な太字は<a href="https://aestheticfonts.in/ja/bold/" class="text-primary underline underline-offset-2 hover:no-underline">太字ジェネレーター</a>、逆の効果なら<a href="https://aestheticfonts.in/ja/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">小さい文字</a>をどうぞ。</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ビッグテキストの3つの種類</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">どれだけ目立たせたいかに合わせて種類を選びましょう。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">太いアルファベット:</strong> <span class="text-text-muted">セリフ付き・なしの太字大文字、等幅、中抜きは、線が太いので大きく見えます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">囲み文字と幅広文字:</strong> <span class="text-text-muted">全角、四角、黒四角、丸囲みは、1文字ごとに1マスを使います。ほかの図形は<a href="https://aestheticfonts.in/ja/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">記号ページ</a>にあります。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ブロックで描いた文字:</strong> <span class="text-text-muted">█ ▀ ▄ のブロックでできた2行の文字が最大のサイズです。<a href="https://aestheticfonts.in/ja/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">テキストアート</a>の仲間です。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ビッグテキストのスタイル解説</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">大きさと太さで分けた14種類です。</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Hitフォントと太字大文字</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font、Big Bold Caps、Serif Bold Capsは、プロフィールやキャプションに最も使いやすいビッグテキストです。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">イタリックと等幅</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic CapsとMonospace Capsは、斜体やタイプライター風の味を加えます。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">中抜きと全角</h3><p class="text-text-muted text-sm leading-[1.7]">見出しや名前に向く輪郭付き大文字と幅広文字。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">字間あきの大文字</h3><p class="text-text-muted text-sm leading-[1.7]">文字を空白で区切った、ゆったり力強い見出し。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">四角と丸囲み</h3><p class="text-text-muted text-sm leading-[1.7]">ロゴのような言葉に使う四角、黒四角、黒丸囲み文字。</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ブロック文字</h3><p class="text-text-muted text-sm leading-[1.7]">Block LettersとWide Block Lettersは、各文字を2行のブロックで描きます。</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">4ステップで大きな文字を作る</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">数秒で完了し、スマホでもパソコンでも同じように使えます。</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">文字を入力:</strong> <span class="text-text-muted">単語、名前、短いフレーズ。ブロック文字はA〜Z、0〜9といくつかの記号に対応します。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">スタイルを比べる:</strong> <span class="text-text-muted">14種類すべてがリアルタイムで更新されます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">コピーをタップ:</strong> <span class="text-text-muted">ワンタップで改行を含む全体がコピーされます。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">好きな場所に貼る:</strong> <span class="text-text-muted">プロフィール、投稿、コメント、チャットに。</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ビッグテキストが映える場所</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ビッグテキストは短くて強い言葉向きで、段落には向きません。</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">プロフィールと表示名:</strong> <span class="text-text-muted">1語を目立たせ、残りは<a href="https://aestheticfonts.in/ja/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">プロフィール作成ツール</a>で整えましょう。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">キャプションとコメント:</strong> <span class="text-text-muted">キャプションの先頭の大きな1語が見出しになります。<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">おしゃれなSNSプロフィール用フォント</a>も参考に。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">チャットとチャンネル:</strong> <span class="text-text-muted">DiscordやTelegramでのお知らせ、タイトル、区切り。</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">バナーとポスター:</strong> <span class="text-text-muted">コードブロックに貼ったブロック文字は、手軽なテキストバナーになります。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">ビッグテキストを上手に使うコツ</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">短くする</h3><p class="text-text-muted text-sm leading-[1.7]">1〜3語なら読みやすく、ブロック文字の長い文は折り返して崩れます。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ブロック文字は等幅ボックスで</h3><p class="text-text-muted text-sm leading-[1.7]">行がそろうよう、ブロック文字はコードブロックに入れましょう。</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">空白の四角を確認</h3><p class="text-text-muted text-sm leading-[1.7]">文字が四角で表示されたら、その端末にその文字がありません。<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Unicodeの四角が出る理由</a>を参照してください。</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="ja" heading={"ビッグテキストジェネレーターのよくある質問"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (vi). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Font Hit là gì?", "answer": "Là biệt danh của bảng chữ Unicode đậm không chân, viết là 𝗛𝗶𝘁, trông như chữ dày và to hơn."}, {"question": "Làm sao tạo chữ lớn?", "answer": "Nhập văn bản, chọn kiểu rồi chạm Sao chép. Sau đó dán vào bio, chú thích hoặc tin nhắn."}, {"question": "Vì sao chữ khối bị lệch?", "answer": "Chúng cần ký tự cùng độ rộng. Hãy dán vào khung mã hoặc cuộc trò chuyện dùng font monospace."}, {"question": "Có dùng được trên Instagram và TikTok không?", "answer": "Có với các kiểu một dòng trong bio, tên và chú thích. Chữ khối có thể lệch với font tỉ lệ."}, {"question": "Trình tạo này có miễn phí không?", "answer": "Có, miễn phí, không cần đăng ký và chạy hoàn toàn trong trình duyệt."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="vi">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Trình Tạo Chữ Lớn: Chữ Cái Lớn Để Sao Chép và Dán</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Trình tạo chữ lớn làm từ ngữ của bạn trông khổng lồ: chữ đậm font 𝗛𝗶𝘁, chữ hoa toàn chiều rộng, chữ trong khung và chữ khối khổng lồ vẽ bằng █ ▀ ▄. Gõ “big text” là mọi kiểu hiện ra cùng lúc.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Mọi thứ làm từ ký tự <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> nên không cần cài đặt. Kết quả là văn bản thường để dán vào bio, chú thích, bình luận và tin nhắn.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Ký hiệu khối để sao chép</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Bảng chữ cái lớn để sao chép</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Font Hit và chữ lớn là gì?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Font Hit là biệt danh của bảng chữ cái đậm không chân 𝗛𝗶𝘁, được các ứng dụng mạng xã hội hiển thị như chữ dày và to hơn. Chữ lớn còn gồm chữ rộng, chữ trong khung và chữ vẽ bằng khối.</p>
+      <p class="text-text-muted leading-[1.8]">Không cái nào là tệp font thật: mỗi chữ là một ký tự Unicode hoặc một hình vẽ nhỏ. Với chữ đậm đơn giản xem <a href="https://aestheticfonts.in/vi/bold/" class="text-primary underline underline-offset-2 hover:no-underline">trình tạo chữ đậm</a>, còn hiệu ứng ngược lại hãy thử <a href="https://aestheticfonts.in/vi/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">chữ nhỏ</a>.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Ba loại chữ lớn</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chọn loại phù hợp với độ nổi bật bạn muốn.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bảng chữ cái dày:</strong> <span class="text-text-muted">Chữ hoa đậm có chân và không chân, monospace và nét đôi trông to hơn nhờ nét dày.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chữ trong khung và chữ rộng:</strong> <span class="text-text-muted">Toàn chiều rộng, vuông, vuông đen và trong vòng tròn mỗi chữ chiếm một ô. Nhiều hình hơn ở <a href="https://aestheticfonts.in/vi/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">trang ký hiệu</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chữ vẽ bằng khối:</strong> <span class="text-text-muted">Chữ hai hàng làm từ khối █ ▀ ▄ là lựa chọn lớn nhất. Cùng họ với <a href="https://aestheticfonts.in/vi/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">nghệ thuật chữ</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Giải thích các kiểu chữ lớn</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Mười bốn kiểu, nhóm theo độ lớn và độ đậm.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Font Hit và chữ hoa đậm</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font, Big Bold Caps và Serif Bold Caps là chữ lớn dễ dùng nhất cho bio và chú thích.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Nghiêng và monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps và Monospace Caps thêm nét nghiêng hoặc kiểu máy đánh chữ.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Nét đôi và toàn chiều rộng</h3><p class="text-text-muted text-sm leading-[1.7]">Chữ hoa viền và chữ rộng cho tiêu đề và tên.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chữ hoa giãn cách</h3><p class="text-text-muted text-sm leading-[1.7]">Chữ cách nhau bằng dấu cách, tạo tiêu đề thoáng và mạnh.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Vuông và trong vòng tròn</h3><p class="text-text-muted text-sm leading-[1.7]">Chữ vuông, vuông đen và vòng tròn đen cho từ kiểu logo.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Chữ khối</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters và Wide Block Letters vẽ mỗi ký tự bằng hai hàng khối.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cách tạo chữ lớn trong bốn bước</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chỉ mất vài giây và hoạt động như nhau trên điện thoại lẫn máy tính.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Nhập văn bản:</strong> <span class="text-text-muted">Một từ, tên hoặc câu ngắn. Chữ khối hỗ trợ A–Z, 0–9 và vài dấu.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">So sánh các kiểu:</strong> <span class="text-text-muted">Cả mười bốn kiểu cập nhật trực tiếp.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Chạm Sao chép:</strong> <span class="text-text-muted">Một chạm sao chép kết quả cùng các dòng xuống.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Dán ở bất cứ đâu:</strong> <span class="text-text-muted">Vào bio, bài đăng, bình luận hoặc tin nhắn.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Chữ lớn hợp ở đâu</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Chữ lớn dành cho từ ngắn, nổi bật, không dành cho đoạn văn.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio và tên hiển thị:</strong> <span class="text-text-muted">Làm một từ nổi bật. Hoàn thiện bằng <a href="https://aestheticfonts.in/vi/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">trình tạo bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chú thích và bình luận:</strong> <span class="text-text-muted">Một từ lớn ở đầu chú thích đóng vai tiêu đề. Xem thêm <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bio mạng xã hội phong cách</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Trò chuyện và kênh:</strong> <span class="text-text-muted">Thông báo, tiêu đề và đường phân cách mục trên Discord hoặc Telegram.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biểu ngữ và áp phích:</strong> <span class="text-text-muted">Chữ khối dán vào khung mã tạo nhanh một biểu ngữ chữ.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Mẹo để chữ lớn đẹp hơn</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Giữ ngắn gọn</h3><p class="text-text-muted text-sm leading-[1.7]">Một đến ba từ vẫn dễ đọc; câu dài bằng chữ khối sẽ bị ngắt.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Khung độ rộng cố định cho chữ khối</h3><p class="text-text-muted text-sm leading-[1.7]">Dán chữ khối vào khung mã để các hàng thẳng nhau.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kiểm tra ô vuông trống</h3><p class="text-text-muted text-sm leading-[1.7]">Nếu chữ hiện thành ô vuông, thiết bị không có glyph đó. Xem <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">vì sao xuất hiện ô vuông Unicode</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="vi" heading={"Câu hỏi thường gặp về tạo chữ lớn"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

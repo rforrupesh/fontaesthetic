@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (th). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "ฟอนต์ Hit คืออะไร?", "answer": "เป็นชื่อเล่นของตัวอักษร Unicode หนาไร้เชิง เขียนว่า 𝗛𝗶𝘁 ที่ดูเหมือนข้อความหนาและใหญ่ขึ้น"}, {"question": "ทำข้อความตัวใหญ่อย่างไร?", "answer": "พิมพ์ข้อความ เลือกสไตล์ แล้วแตะคัดลอก จากนั้นวางในไบโอ แคปชัน หรือแชท"}, {"question": "ทำไมตัวอักษรบล็อกเรียงเพี้ยน?", "answer": "ต้องใช้อักขระความกว้างเท่ากัน ลองวางในกล่องโค้ดหรือแชทที่ใช้ฟอนต์โมโนสเปซ"}, {"question": "ใช้บน Instagram และ TikTok ได้ไหม?", "answer": "ได้สำหรับสไตล์บรรทัดเดียวในไบโอ ชื่อ และแคปชัน ตัวอักษรบล็อกอาจเพี้ยนกับฟอนต์ความกว้างไม่คงที่"}, {"question": "เครื่องมือนี้ฟรีหรือไม่?", "answer": "ฟรี ไม่ต้องสมัคร และทำงานทั้งหมดในเบราว์เซอร์ของคุณ"}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="th">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">เครื่องมือสร้างข้อความตัวใหญ่ คัดลอกและวางได้</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">เครื่องมือสร้างข้อความตัวใหญ่ทำให้คำของคุณดูใหญ่โต ทั้งตัวหนาฟอนต์ 𝗛𝗶𝘁 ตัวพิมพ์ใหญ่เต็มความกว้าง ตัวอักษรในกรอบ และตัวอักษรบล็อกยักษ์ที่วาดด้วย █ ▀ ▄ พิมพ์ “big text” แล้วทุกสไตล์จะปรากฏพร้อมกัน</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">ทุกอย่างสร้างจากอักขระ <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> ไม่ต้องติดตั้งอะไร ผลลัพธ์เป็นข้อความธรรมดาที่วางในไบโอ แคปชัน คอมเมนต์ และแชทได้</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">สัญลักษณ์บล็อกให้คัดลอก</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">ตัวอักษรใหญ่ให้คัดลอก</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ฟอนต์ Hit และข้อความตัวใหญ่คืออะไร?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">ฟอนต์ Hit คือชื่อเล่นของตัวอักษรหนาไร้เชิง 𝗛𝗶𝘁 ที่แอปโซเชียลแสดงเป็นตัวหนาและดูใหญ่ขึ้น ข้อความตัวใหญ่ยังรวมถึงตัวอักษรกว้าง ในกรอบ และวาดด้วยบล็อก</p>
+      <p class="text-text-muted leading-[1.8]">ไม่มีแบบไหนเป็นไฟล์ฟอนต์จริง แต่ละตัวอักษรเป็นอักขระ Unicode หรือภาพวาดเล็กๆ หากต้องการตัวหนาธรรมดาดู<a href="https://aestheticfonts.in/th/bold/" class="text-primary underline underline-offset-2 hover:no-underline">เครื่องมือสร้างตัวหนา</a> ส่วนเอฟเฟกต์ตรงข้ามลอง<a href="https://aestheticfonts.in/th/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">ข้อความตัวเล็ก</a></p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ข้อความตัวใหญ่สามแบบ</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">เลือกแบบที่ตรงกับความเด่นที่ต้องการ</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ตัวอักษรหนา:</strong> <span class="text-text-muted">ตัวพิมพ์ใหญ่หนามีเชิงและไร้เชิง โมโนสเปซ และเส้นคู่ ดูใหญ่ขึ้นเพราะเส้นหนา</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ตัวอักษรในกรอบและกว้าง:</strong> <span class="text-text-muted">เต็มความกว้าง สี่เหลี่ยม สี่เหลี่ยมดำ และในวงกลม ตัวละหนึ่งช่อง ดูรูปทรงเพิ่มที่<a href="https://aestheticfonts.in/th/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">หน้าสัญลักษณ์</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ตัวอักษรวาดด้วยบล็อก:</strong> <span class="text-text-muted">ตัวอักษรสองบรรทัดจากบล็อก █ ▀ ▄ เป็นตัวเลือกที่ใหญ่ที่สุด อยู่ในตระกูลเดียวกับ<a href="https://aestheticfonts.in/th/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">ศิลปะข้อความ</a></span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">อธิบายสไตล์ตัวอักษรใหญ่</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">สิบสี่สไตล์ จัดกลุ่มตามความใหญ่และความหนา</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ฟอนต์ Hit และตัวพิมพ์ใหญ่หนา</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font, Big Bold Caps และ Serif Bold Caps เป็นข้อความตัวใหญ่ที่ง่ายที่สุดสำหรับไบโอและแคปชัน</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวเอียงและโมโนสเปซ</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps และ Monospace Caps เพิ่มความเอียงหรือความเป็นพิมพ์ดีด</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">เส้นคู่และเต็มความกว้าง</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวพิมพ์ใหญ่เส้นขอบและตัวอักษรกว้าง สำหรับหัวข้อและชื่อ</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวพิมพ์ใหญ่เว้นระยะ</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวอักษรคั่นด้วยช่องว่าง ให้หัวข้อโปร่งและหนักแน่น</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">สี่เหลี่ยมและวงกลม</h3><p class="text-text-muted text-sm leading-[1.7]">ตัวอักษรสี่เหลี่ยม สี่เหลี่ยมดำ และวงกลมดำ สำหรับคำสไตล์โลโก้</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">ตัวอักษรบล็อก</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters และ Wide Block Letters วาดแต่ละตัวด้วยบล็อกสองบรรทัด</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">สร้างข้อความตัวใหญ่ใน 4 ขั้นตอน</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ใช้เวลาไม่กี่วินาที และทำงานเหมือนกันทั้งบนมือถือและคอมพิวเตอร์</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">พิมพ์ข้อความ:</strong> <span class="text-text-muted">หนึ่งคำ ชื่อ หรือประโยคสั้นๆ ตัวอักษรบล็อกรองรับ A–Z, 0–9 และเครื่องหมายบางตัว</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">เปรียบเทียบสไตล์:</strong> <span class="text-text-muted">ทั้งสิบสี่สไตล์อัปเดตทันที</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">แตะคัดลอก:</strong> <span class="text-text-muted">แตะครั้งเดียวคัดลอกผลลัพธ์พร้อมการขึ้นบรรทัดใหม่</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">วางได้ทุกที่:</strong> <span class="text-text-muted">ในไบโอ โพสต์ คอมเมนต์ หรือแชท</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ข้อความตัวใหญ่เหมาะกับที่ไหน</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">ข้อความตัวใหญ่เหมาะกับคำสั้นๆ ที่เด่น ไม่ใช่ย่อหน้ายาว</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">ไบโอและชื่อที่แสดง:</strong> <span class="text-text-muted">ทำให้คำหนึ่งคำเด่น แล้วเติมส่วนที่เหลือด้วย<a href="https://aestheticfonts.in/th/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">ตัวสร้างไบโอ</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">แคปชันและคอมเมนต์:</strong> <span class="text-text-muted">คำใหญ่ต้นแคปชันทำหน้าที่เป็นพาดหัว ดูเพิ่มที่<a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">ฟอนต์ไบโอโซเชียลสุดเก๋</a></span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">แชทและช่อง:</strong> <span class="text-text-muted">ประกาศ ชื่อหัวข้อ และตัวแบ่งส่วนใน Discord หรือ Telegram</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">แบนเนอร์และโปสเตอร์:</strong> <span class="text-text-muted">ตัวอักษรบล็อกที่วางในกล่องโค้ดกลายเป็นแบนเนอร์ข้อความอย่างรวดเร็ว</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">เคล็ดลับให้ข้อความตัวใหญ่ดีขึ้น</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">สั้นเข้าไว้</h3><p class="text-text-muted text-sm leading-[1.7]">หนึ่งถึงสามคำยังอ่านง่าย ประโยคยาวด้วยตัวอักษรบล็อกจะขึ้นบรรทัดใหม่และเสียรูป</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ใช้กล่องความกว้างคงที่กับบล็อก</h3><p class="text-text-muted text-sm leading-[1.7]">วางตัวอักษรบล็อกในกล่องโค้ดเพื่อให้ทุกบรรทัดเรียงตรง</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">ตรวจสอบช่องสี่เหลี่ยมว่าง</h3><p class="text-text-muted text-sm leading-[1.7]">ถ้าตัวอักษรแสดงเป็นสี่เหลี่ยม แปลว่าอุปกรณ์ไม่มีกลิฟนั้น ดู<a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">ทำไมจึงเห็นกล่อง Unicode</a></p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="th" heading={"คำถามที่พบบ่อยเกี่ยวกับข้อความตัวใหญ่"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

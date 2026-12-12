@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (tr). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Hit yazı tipi nedir?", "answer": "Daha kalın ve büyük görünen, tırnaksız kalın Unicode alfabesinin 𝗛𝗶𝘁 şeklinde yazılan lakabıdır."}, {"question": "Büyük yazıyı nasıl yaparım?", "answer": "Metnini yaz, bir stil seç ve Kopyala'ya dokun. Sonra biyografine, açıklamana veya sohbete yapıştır."}, {"question": "Blok harfler neden kayık görünüyor?", "answer": "Eşit genişlikli karakter gerekir. Kod bloğuna ya da sabit genişlikli yazı tipi kullanan sohbete yapıştır."}, {"question": "Instagram ve TikTok'ta çalışır mı?", "answer": "Tek satırlı stiller biyografi, ad ve açıklamalarda çalışır. Blok harfler orantılı yazı tiplerinde kayabilir."}, {"question": "Oluşturucu ücretsiz mi?", "answer": "Evet, ücretsiz, kayıt gerektirmez ve tamamen tarayıcında çalışır."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="tr">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Büyük Yazı Oluşturucu: Kopyala-Yapıştır Büyük Harfler</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Büyük yazı oluşturucu kelimelerini kocaman gösterir: kalın 𝗛𝗶𝘁 yazı tipi harfleri, tam genişlikli büyük harfler, kutulu harfler ve █ ▀ ▄ ile çizilmiş dev blok harfler. “big text” yaz, tüm stiller bir arada görünür.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Her şey <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> karakterlerinden oluşur, kurulum gerekmez. Sonuç; biyografi, açıklama, yorum ve sohbetlere yapıştırabileceğin düz metindir.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Kopyalanacak blok sembolleri</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Kopyalanacak büyük alfabeler</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Hit yazı tipi ve büyük yazı nedir?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Hit yazı tipi, sosyal uygulamaların daha kalın ve büyük gösterdiği, tırnaksız kalın 𝗛𝗶𝘁 alfabesinin lakabıdır. Büyük yazı ayrıca geniş, kutulu ve bloklarla çizilmiş harfleri de kapsar.</p>
+      <p class="text-text-muted leading-[1.8]">Hiçbiri gerçek bir yazı tipi dosyası değildir: her harf ayrı bir Unicode karakteri veya küçük bir çizimdir. Sade kalın yazı için <a href="https://aestheticfonts.in/tr/bold/" class="text-primary underline underline-offset-2 hover:no-underline">kalın yazı oluşturucuya</a>, ters etki için <a href="https://aestheticfonts.in/tr/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">küçük yazıya</a> bak.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Üç tür büyük yazı</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Metnin ne kadar gür olmasını istiyorsan ona uygun türü seç.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kalın alfabeler:</strong> <span class="text-text-muted">Serifli ve serifsiz kalın büyük harfler, eş aralıklı ve çift çizgili harfler kalın çizgileri sayesinde daha büyük görünür.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Kutulu ve geniş harfler:</strong> <span class="text-text-muted">Tam genişlik, kare, siyah kare ve daireli harfler birer hücre kaplar. Daha fazla şekil <a href="https://aestheticfonts.in/tr/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">semboller sayfasında</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bloklarla çizilmiş harfler:</strong> <span class="text-text-muted">█ ▀ ▄ bloklarından yapılmış iki satırlı harfler en büyük seçenektir. <a href="https://aestheticfonts.in/tr/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">metin sanatı</a> ailesindendir.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Büyük yazı stilleri açıklanıyor</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Büyüklüğüne ve kalınlığına göre gruplanmış on dört stil.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Hit yazı tipi ve kalın büyük harfler</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font, Big Bold Caps ve Serif Bold Caps biyografi ve açıklamalar için en kolay büyük yazıdır.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">İtalik ve eş aralıklı</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps ve Monospace Caps eğik ya da daktilo havası katar.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Çift çizgi ve tam genişlik</h3><p class="text-text-muted text-sm leading-[1.7]">Başlık ve isimler için çizgili büyük harfler ve geniş harfler.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Aralıklı büyük harfler</h3><p class="text-text-muted text-sm leading-[1.7]">Boşlukla ayrılmış harfler, havadar ve gür bir başlık verir.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Kare ve daireli</h3><p class="text-text-muted text-sm leading-[1.7]">Logo gibi kelimeler için kare, siyah kare ve siyah daireli harfler.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Blok harfler</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters ve Wide Block Letters her karakteri iki blok satırıyla çizer.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dört adımda büyük yazı</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Birkaç saniye sürer, telefonda ve bilgisayarda aynı çalışır.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Metnini yaz:</strong> <span class="text-text-muted">Bir kelime, isim veya kısa cümle. Blok harfler A–Z, 0–9 ve birkaç işareti destekler.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Stilleri karşılaştır:</strong> <span class="text-text-muted">On dördü de canlı güncellenir.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Kopyala'ya dokun:</strong> <span class="text-text-muted">Tek dokunuş satır sonlarıyla birlikte sonucu kopyalar.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">İstediğin yere yapıştır:</strong> <span class="text-text-muted">Biyografi, gönderi, yorum veya sohbet olabilir.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Büyük yazı nerede iyi görünür</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Büyük yazı kısa ve gür kelimeler içindir, paragraflar için değil.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biyografiler ve görünen adlar:</strong> <span class="text-text-muted">Bir kelimeyi öne çıkar. Gerisini <a href="https://aestheticfonts.in/tr/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">biyografi oluşturucu</a> ile tamamla.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Açıklamalar ve yorumlar:</strong> <span class="text-text-muted">Açıklamanın başındaki büyük bir kelime başlık işi görür. Daha fazlası <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">şık sosyal biyografi yazı tipleri</a> sayfasında.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Sohbetler ve kanallar:</strong> <span class="text-text-muted">Discord veya Telegram'da duyurular, başlıklar ve bölüm ayırıcıları.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Afişler ve posterler:</strong> <span class="text-text-muted">Kod bloğuna yapıştırılan blok harfler hızlı bir metin afişi olur.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Daha iyi büyük yazı için ipuçları</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kısa tut</h3><p class="text-text-muted text-sm leading-[1.7]">Bir ila üç kelime okunur kalır; blok harflerle uzun cümleler kırılır.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Bloklar için sabit genişlikli kutu</h3><p class="text-text-muted text-sm leading-[1.7]">Satırların hizalanması için blok harfleri kod bloğuna koy.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Boş kutulara bak</h3><p class="text-text-muted text-sm leading-[1.7]">Bir harf kare görünüyorsa cihazda o karakter yoktur. Bkz. <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode kutuları neden çıkar</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="tr" heading={"Büyük yazı oluşturucu SSS"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

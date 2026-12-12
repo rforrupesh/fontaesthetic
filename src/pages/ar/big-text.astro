@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (ar). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "ما هو خط Hit؟", "answer": "لقب الأبجدية العريضة بلا زوائد في Unicode، تُكتب 𝗛𝗶𝘁، وتبدو كنص أسمك وأكبر."}, {"question": "كيف أصنع نصًا كبيرًا؟", "answer": "اكتب نصك واختر نمطًا ثم المس نسخ. بعدها الصقه في النبذة أو التعليق أو المحادثة."}, {"question": "لماذا تبدو الحروف الكتلية مختلة؟", "answer": "تحتاج إلى رموز متساوية العرض. الصقها في مربع كود أو محادثة تستخدم خطًا ثابت العرض."}, {"question": "هل يعمل على إنستغرام وتيك توك؟", "answer": "نعم للأنماط ذات السطر الواحد في النبذات والأسماء والتعليقات. وقد تختل الحروف الكتلية مع الخطوط النسبية."}, {"question": "هل المولّد مجاني؟", "answer": "نعم، مجاني بلا تسجيل ويعمل بالكامل في متصفحك."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="ar">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">مولّد النص الكبير: حروف كبيرة للنسخ واللصق</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">يجعل مولّد النص الكبير كلماتك تبدو ضخمة: حروف عريضة من خط 𝗛𝗶𝘁 وأحرف كبيرة كاملة العرض وحروف داخل مربعات وحروف كتلية عملاقة مرسومة بـ █ ▀ ▄. اكتب «big text» لتظهر كل الأنماط معًا.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">كل شيء مصنوع من رموز <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> فلا حاجة لتثبيت شيء. والنتيجة نص عادي يمكن لصقه في النبذات والتعليقات والمحادثات.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">رموز كتلية للنسخ</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">أبجديات كبيرة للنسخ</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">ما هو خط Hit والنص الكبير؟</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">خط Hit هو لقب الأبجدية العريضة بلا زوائد 𝗛𝗶𝘁 التي تعرضها تطبيقات التواصل كنص أسمك وأكبر. ويشمل النص الكبير أيضًا الحروف العريضة والمؤطرة والمرسومة بالكتل.</p>
+      <p class="text-text-muted leading-[1.8]">لا شيء منها ملف خط حقيقي: كل حرف رمز Unicode أو رسم صغير. للنص العريض البسيط انظر <a href="https://aestheticfonts.in/ar/bold/" class="text-primary underline underline-offset-2 hover:no-underline">مولّد النص العريض</a>، وللتأثير المعاكس جرّب <a href="https://aestheticfonts.in/ar/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">النص الصغير</a>.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">ثلاثة أنواع من النص الكبير</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">اختر النوع الذي يناسب قوة الظهور التي تريدها.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">أبجديات سميكة:</strong> <span class="text-text-muted">الأحرف الكبيرة العريضة بزوائد وبدونها والأحادية المسافة وذات الخط المزدوج تبدو أكبر بسبب سماكة الخطوط.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">حروف مؤطرة وعريضة:</strong> <span class="text-text-muted">الكاملة العرض والمربعة والمربعة السوداء والمحاطة بدوائر تشغل كل منها خلية. المزيد من الأشكال في <a href="https://aestheticfonts.in/ar/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">صفحة الرموز</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">حروف مرسومة بالكتل:</strong> <span class="text-text-muted">الحروف ذات الصفين المصنوعة من كتل █ ▀ ▄ هي الخيار الأكبر. وهي من عائلة <a href="https://aestheticfonts.in/ar/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">فن النص</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">شرح أنماط النص الكبير</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">أربعة عشر نمطًا مجمّعة حسب الحجم والسماكة.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">خط Hit والأحرف الكبيرة العريضة</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font وBig Bold Caps وSerif Bold Caps أسهل نص كبير للنبذات والتعليقات.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">مائل وأحادي المسافة</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps وMonospace Caps تضيفان ميلًا أو طابع الآلة الكاتبة.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">خط مزدوج وعرض كامل</h3><p class="text-text-muted text-sm leading-[1.7]">أحرف كبيرة بحدود وحروف عريضة للعناوين والأسماء.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">أحرف كبيرة متباعدة</h3><p class="text-text-muted text-sm leading-[1.7]">حروف تفصلها مسافات لعنوان رحب وقوي.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">مربعة ودائرية</h3><p class="text-text-muted text-sm leading-[1.7]">حروف مربعة ومربعة سوداء ودائرية سوداء لكلمات بطابع الشعار.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">حروف كتلية</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters وWide Block Letters ترسمان كل حرف في صفين من الكتل.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">كيف تصنع نصًا كبيرًا في أربع خطوات</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">تستغرق ثوانٍ وتعمل بالطريقة نفسها على الهاتف والحاسوب.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">اكتب نصك:</strong> <span class="text-text-muted">كلمة أو اسم أو جملة قصيرة. تدعم الحروف الكتلية A–Z و0–9 وبعض العلامات.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">قارن الأنماط:</strong> <span class="text-text-muted">تتحدث الأنماط الأربعة عشر مباشرة.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">المس نسخ:</strong> <span class="text-text-muted">لمسة واحدة تنسخ النتيجة مع فواصل الأسطر.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">الصقه في أي مكان:</strong> <span class="text-text-muted">في النبذة أو المنشور أو التعليق أو المحادثة.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">أين يبدو النص الكبير أجمل</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">النص الكبير للكلمات القصيرة القوية، لا للفقرات.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">النبذات وأسماء العرض:</strong> <span class="text-text-muted">اجعل كلمة واحدة تبرز. وأكمل بـ<a href="https://aestheticfonts.in/ar/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">صانع النبذة</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">التعليقات والردود:</strong> <span class="text-text-muted">كلمة كبيرة في بداية التعليق تعمل كعنوان. المزيد في <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">خطوط أنيقة لنبذات التواصل</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">المحادثات والقنوات:</strong> <span class="text-text-muted">إعلانات وعناوين وفواصل أقسام في ديسكورد أو تيليغرام.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">اللافتات والملصقات:</strong> <span class="text-text-muted">الحروف الكتلية الملصوقة في مربع كود تصنع لافتة نصية سريعة.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">نصائح لنص كبير أفضل</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">اجعله قصيرًا</h3><p class="text-text-muted text-sm leading-[1.7]">من كلمة إلى ثلاث تبقى مقروءة؛ والجمل الطويلة بالحروف الكتلية تنكسر.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">استخدم مربعًا ثابت العرض للكتل</h3><p class="text-text-muted text-sm leading-[1.7]">الصق الحروف الكتلية في مربع كود لتصطف الأسطر.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">تحقق من المربعات الفارغة</h3><p class="text-text-muted text-sm leading-[1.7]">إن ظهر حرف كمربع فالجهاز لا يملك ذلك الرمز. راجع <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">لماذا تظهر مربعات Unicode</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="ar" heading={"أسئلة شائعة عن مولّد النص الكبير"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

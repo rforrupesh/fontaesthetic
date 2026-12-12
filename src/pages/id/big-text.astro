@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (id). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "Apa itu font Hit?", "answer": "Julukan untuk alfabet Unicode tebal sans-serif, ditulis 𝗛𝗶𝘁, yang tampak seperti teks lebih tebal dan besar."}, {"question": "Bagaimana cara membuat teks besar?", "answer": "Ketik teks, pilih gaya, lalu ketuk Salin. Setelah itu tempel di bio, keterangan, atau obrolan."}, {"question": "Mengapa huruf blok tampak berantakan?", "answer": "Butuh karakter berlebar sama. Tempel di blok kode atau obrolan yang memakai font monospace."}, {"question": "Apakah bisa di Instagram dan TikTok?", "answer": "Bisa untuk gaya satu baris di bio, nama, dan keterangan. Huruf blok bisa bergeser pada font proporsional."}, {"question": "Apakah generatornya gratis?", "answer": "Ya, gratis, tanpa daftar, dan berjalan sepenuhnya di browsermu."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="id">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Generator Teks Besar: Huruf Besar untuk Disalin dan Ditempel</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Generator teks besar membuat katamu tampak raksasa: huruf tebal font 𝗛𝗶𝘁, huruf kapital lebar penuh, huruf berkotak, dan huruf blok raksasa yang digambar dengan █ ▀ ▄. Ketik “big text” dan semua gaya muncul sekaligus.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Semuanya dibuat dari karakter <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, jadi tidak perlu instal apa pun. Hasilnya teks biasa yang bisa ditempel di bio, keterangan, komentar, dan obrolan.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Simbol blok untuk disalin</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alfabet besar untuk disalin</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">Apa itu font Hit dan teks besar?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Font Hit adalah julukan untuk alfabet tebal sans-serif 𝗛𝗶𝘁 yang ditampilkan aplikasi sosial sebagai teks lebih tebal dan tampak lebih besar. Teks besar juga mencakup huruf lebar, berkotak, dan digambar dengan blok.</p>
+      <p class="text-text-muted leading-[1.8]">Tidak satu pun berupa berkas font sungguhan: setiap huruf adalah karakter Unicode atau gambar kecil. Untuk huruf tebal biasa lihat <a href="https://aestheticfonts.in/id/bold/" class="text-primary underline underline-offset-2 hover:no-underline">generator teks tebal</a>, dan untuk efek sebaliknya coba <a href="https://aestheticfonts.in/id/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">teks kecil</a>.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Tiga jenis teks besar</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Pilih jenis sesuai seberapa lantang teks yang kamu mau.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Alfabet tebal:</strong> <span class="text-text-muted">Huruf kapital tebal ber-serif dan sans-serif, monospace, dan garis ganda tampak lebih besar karena goresannya tebal.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Huruf berkotak dan lebar:</strong> <span class="text-text-muted">Lebar penuh, persegi, persegi hitam, dan berlingkar masing-masing memakai satu sel. Bentuk lain ada di <a href="https://aestheticfonts.in/id/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">halaman simbol</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Huruf gambar blok:</strong> <span class="text-text-muted">Huruf dua baris dari blok █ ▀ ▄ adalah pilihan terbesar. Satu keluarga dengan <a href="https://aestheticfonts.in/id/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">seni teks</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Penjelasan gaya teks besar</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Empat belas gaya, dikelompokkan berdasarkan seberapa besar dan tebal tampilannya.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Font Hit dan kapital tebal</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font, Big Bold Caps, dan Serif Bold Caps adalah teks besar paling mudah untuk bio dan keterangan.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Miring dan monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps dan Monospace Caps memberi kesan miring atau mesin ketik.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Garis ganda dan lebar penuh</h3><p class="text-text-muted text-sm leading-[1.7]">Kapital berkontur dan huruf lebar untuk judul dan nama.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Kapital berspasi</h3><p class="text-text-muted text-sm leading-[1.7]">Huruf dipisah spasi, memberi judul yang lega dan tegas.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Persegi dan berlingkar</h3><p class="text-text-muted text-sm leading-[1.7]">Huruf persegi, persegi hitam, dan lingkar hitam untuk kata ala logo.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Huruf blok</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters dan Wide Block Letters menggambar tiap karakter dalam dua baris blok.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cara Membuat Teks Besar dalam Empat Langkah</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Hanya butuh beberapa detik dan berjalan sama di ponsel maupun komputer.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Ketik teksmu:</strong> <span class="text-text-muted">Satu kata, nama, atau kalimat pendek. Huruf blok mendukung A–Z, 0–9, dan beberapa tanda.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Bandingkan gaya:</strong> <span class="text-text-muted">Keempat belasnya berubah langsung.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Ketuk Salin:</strong> <span class="text-text-muted">Satu ketukan menyalin hasil beserta baris barunya.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Tempel di mana saja:</strong> <span class="text-text-muted">Di bio, postingan, komentar, atau obrolan.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Di Mana Teks Besar Tampil Terbaik</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Teks besar untuk kata pendek yang lantang, bukan paragraf.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bio dan nama tampilan:</strong> <span class="text-text-muted">Buat satu kata menonjol. Lengkapi dengan <a href="https://aestheticfonts.in/id/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">pembuat bio</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Keterangan dan komentar:</strong> <span class="text-text-muted">Satu kata besar di awal keterangan berfungsi sebagai judul. Lebih banyak di <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">font bio sosial yang stylish</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Obrolan dan kanal:</strong> <span class="text-text-muted">Pengumuman, judul, dan pemisah bagian di Discord atau Telegram.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Banner dan poster:</strong> <span class="text-text-muted">Huruf blok yang ditempel di blok kode menjadi banner teks cepat.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips Teks Besar yang Lebih Baik</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Singkat saja</h3><p class="text-text-muted text-sm leading-[1.7]">Satu sampai tiga kata tetap terbaca; kalimat panjang dengan huruf blok akan terpotong.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Kotak lebar tetap untuk blok</h3><p class="text-text-muted text-sm leading-[1.7]">Taruh huruf blok dalam blok kode agar setiap baris sejajar.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Cek kotak kosong</h3><p class="text-text-muted text-sm leading-[1.7]">Jika huruf tampil sebagai kotak, perangkat tidak punya glif itu. Lihat <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">mengapa kotak Unicode muncul</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="id" heading={"FAQ Generator Teks Besar"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

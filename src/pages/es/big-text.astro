@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (es). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../../components/BigTextPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [{"question": "¿Qué es la fuente Hit?", "answer": "Es el apodo del alfabeto Unicode en negrita sin serifa, escrito 𝗛𝗶𝘁, que parece un texto más grueso y grande."}, {"question": "¿Cómo hago texto grande?", "answer": "Escribe tu texto, elige un estilo y pulsa Copiar. Luego pégalo en tu bio, descripción o chat."}, {"question": "¿Por qué las letras en bloque salen desalineadas?", "answer": "Necesitan caracteres de ancho igual. Pégalas en un bloque de código o en un chat con fuente monoespaciada."}, {"question": "¿Funciona en Instagram y TikTok?", "answer": "Sí los estilos de una línea en biografías, nombres y descripciones. Las letras en bloque pueden desalinearse con fuentes proporcionales."}, {"question": "¿El generador es gratis?", "answer": "Sí, gratis, sin registro y funciona por completo en tu navegador."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="es">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Generador de texto grande: letras grandes para copiar y pegar</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">Un generador de texto grande hace que tus palabras se vean enormes: letras gruesas de la fuente 𝗛𝗶𝘁, mayúsculas de ancho completo, letras en cuadro y letras gigantes en bloque dibujadas con █ ▀ ▄. Escribe «big text» y aparecen todos los estilos.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Todo está hecho con caracteres <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a>, sin instalar nada. El resultado es texto normal para pegar en biografías, descripciones, comentarios y chats.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Símbolos de bloque para copiar</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Alfabetos grandes para copiar</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">¿Qué es la fuente Hit y el texto grande?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">La fuente Hit es el apodo del alfabeto en negrita sin serifa 𝗛𝗶𝘁, que las redes muestran como texto más grueso y grande. El texto grande incluye también letras anchas, en cuadro o dibujadas con bloques.</p>
+      <p class="text-text-muted leading-[1.8]">Ninguna es un archivo de fuente real: cada letra es un carácter Unicode o un pequeño dibujo. Para negrita simple mira el <a href="https://aestheticfonts.in/es/bold/" class="text-primary underline underline-offset-2 hover:no-underline">generador de texto en negrita</a>, y para el efecto contrario el <a href="https://aestheticfonts.in/es/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">texto pequeño</a>.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Tres tipos de texto grande</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Elige el tipo según cuánto quieras que destaque el texto.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Alfabetos gruesos:</strong> <span class="text-text-muted">Mayúsculas en negrita con y sin serifa, monoespaciadas y de doble trazo parecen más grandes por su trazo grueso.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Letras en cuadro y anchas:</strong> <span class="text-text-muted">Ancho completo, cuadradas, cuadradas negras y circuladas ocupan una celda cada una. Más formas en la <a href="https://aestheticfonts.in/es/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">página de símbolos</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Letras dibujadas con bloques:</strong> <span class="text-text-muted">Las letras de dos filas hechas con bloques █ ▀ ▄ son las más grandes. Pertenecen a la familia del <a href="https://aestheticfonts.in/es/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">arte de texto</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Estilos de texto grande explicados</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Catorce estilos agrupados por lo grandes y gruesos que se ven.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Fuente Hit y mayúsculas en negrita</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font, Big Bold Caps y Serif Bold Caps: el texto grande más fácil para biografías y descripciones.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Cursiva y monoespaciada</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps y Monospace Caps dan un toque inclinado o de máquina de escribir.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Doble trazo y ancho completo</h3><p class="text-text-muted text-sm leading-[1.7]">Mayúsculas con contorno y letras anchas para títulos y nombres.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Mayúsculas espaciadas</h3><p class="text-text-muted text-sm leading-[1.7]">Letras separadas por espacios, que dan un titular aireado y marcado.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Cuadradas y circuladas</h3><p class="text-text-muted text-sm leading-[1.7]">Letras cuadradas, cuadradas negras y circuladas negras para palabras tipo logo.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Letras en bloque</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters y Wide Block Letters dibujan cada carácter en dos filas de bloques.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Cómo hacer texto grande en cuatro pasos</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Lleva unos segundos y funciona igual en móvil y ordenador.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Escribe tu texto:</strong> <span class="text-text-muted">Una palabra, nombre o frase corta. Las letras en bloque admiten A–Z, 0–9 y algunos signos.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Compara los estilos:</strong> <span class="text-text-muted">Los catorce se actualizan en vivo.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Pulsa Copiar:</strong> <span class="text-text-muted">Un toque copia el resultado con los saltos de línea.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Pégalo donde quieras:</strong> <span class="text-text-muted">En una bio, publicación, comentario o chat.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Dónde luce mejor el texto grande</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">El texto grande es para palabras cortas y llamativas, no para párrafos.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Biografías y nombres visibles:</strong> <span class="text-text-muted">Haz que una palabra destaque. Completa con el <a href="https://aestheticfonts.in/es/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">creador de bios</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Descripciones y comentarios:</strong> <span class="text-text-muted">Una palabra grande al inicio funciona como titular. Más en <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">fuentes con estilo para bios</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chats y canales:</strong> <span class="text-text-muted">Anuncios, títulos y separadores de secciones en Discord o Telegram.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Banners y carteles:</strong> <span class="text-text-muted">Las letras en bloque pegadas en un bloque de código hacen un banner rápido.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Consejos para un mejor texto grande</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Que sea corto</h3><p class="text-text-muted text-sm leading-[1.7]">De una a tres palabras se leen bien; frases largas en bloque se cortan.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Cuadro monoespaciado para bloques</h3><p class="text-text-muted text-sm leading-[1.7]">Pega las letras en bloque dentro de un bloque de código para que las filas alineen.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Revisa los cuadros vacíos</h3><p class="text-text-muted text-sm leading-[1.7]">Si una letra sale como cuadro, el dispositivo no tiene ese glifo. Mira <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">por qué aparecen cuadros Unicode</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="es" heading={"Preguntas frecuentes del generador de texto grande"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>

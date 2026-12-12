@@ -1,0 +1,104 @@
+---
+// Article for the Big Text page (en). Written by hand; the tool above it comes from BigTextPage.
+import BigTextPage from '../components/BigTextPage.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+const faq = [{"question": "What is the Hit font?", "answer": "It is the nickname for the heavy sans-serif bold Unicode alphabet, written 𝗛𝗶𝘁, which looks like thick, bigger text."}, {"question": "How do I make big text?", "answer": "Type your text, choose a style and tap Copy. Then paste it into your bio, caption or chat."}, {"question": "Why do block letters look broken?", "answer": "They need equal-width characters. Paste them into a code block or a chat that uses a monospace font."}, {"question": "Does big text work on Instagram and TikTok?", "answer": "Yes for the one-line styles in bios, names and captions. Block letters may misalign in proportional fonts."}, {"question": "Is the generator free?", "answer": "Yes. It is free, needs no sign-up and runs entirely in your browser."}];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+
+<BigTextPage lang="en">
+  <article class="wrap max-w-[900px] mx-auto py-10 text-text">
+    <!-- Intro -->
+    <header class="text-center mb-12">
+      <h2 class="text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold mb-4">Big Text Generator: Copy and Paste Big Letters</h2>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8] mb-3">A big text generator makes your words look huge: heavy 𝗛𝗶𝘁 font letters, wide fullwidth capitals, boxed letters and giant block letters drawn with █ ▀ ▄. Type “big text” above and every style appears at once.</p>
+      <p class="text-text-muted text-[1.05rem] leading-[1.8]">Everything is made from <a href="https://aestheticfonts.in/blog/what-is-unicode-font/" class="text-primary underline underline-offset-2 hover:no-underline">Unicode</a> characters, so nothing needs installing. The result is plain text that you can paste into bios, captions, comments and chats.</p>
+    </header>
+
+    <!-- Examples to copy -->
+    <section class="mb-12 grid gap-4">
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Block Symbols to Copy</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">▀█▀ █▬█ █ ▄█▀ ▌█▐ ░▒▓█ ■ ◼ ⬛ ▲ ◆ ★</p>
+      </div>
+      <div class="card px-5 py-4">
+        <h3 class="text-base font-semibold mb-2">Big Alphabets to Copy</h3>
+        <p class="text-[1.5rem] leading-[1.6] break-all select-all" dir="ltr">𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 ＡＢＣＤＥＦＧ 🄰🄱🄲🄳🄴 🅰🅱🅲🅳🅴</p>
+      </div>
+    </section>
+
+    <!-- What is -->
+    <section class="mb-12 rounded-2xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-3">What Is Hit Font and Big Text?</h2>
+      <p class="text-text-muted leading-[1.8] mb-3">Hit font is the nickname for the heavy sans-serif bold alphabet 𝗛𝗶𝘁 that social apps display as a thicker, bigger-looking text. Big text also covers wide, boxed and block-drawn letters that take more space on screen.</p>
+      <p class="text-text-muted leading-[1.8]">None of them is a real font file. Each letter is a separate Unicode character or a small drawing. For plain bold lettering see the <a href="https://aestheticfonts.in/bold/" class="text-primary underline underline-offset-2 hover:no-underline">bold text generator</a>, and for the opposite effect try <a href="https://aestheticfonts.in/small-text/" class="text-primary underline underline-offset-2 hover:no-underline">small text</a>.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Three Kinds of Big Text</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Pick the kind that matches how loud you want the text to be.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Heavy alphabets:</strong> <span class="text-text-muted">Sans-serif bold, serif bold, monospace and double-struck capitals look bigger because the strokes are thick.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Boxed and wide letters:</strong> <span class="text-text-muted">Fullwidth, squared, black squared and circled letters take a full cell each. More shapes are on the <a href="https://aestheticfonts.in/symbols/" class="text-primary underline underline-offset-2 hover:no-underline">symbols page</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Block-drawn letters:</strong> <span class="text-text-muted">Two-row letters made of █ ▀ ▄ blocks are the biggest option. They belong to the same family as <a href="https://aestheticfonts.in/text-art/" class="text-primary underline underline-offset-2 hover:no-underline">text art</a>.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Styles -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Big Text Styles Explained</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Fourteen styles, grouped by how big and bold they look.</p>
+      <div class="grid gap-3 md:grid-cols-2">
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Hit font and bold caps</h3><p class="text-text-muted text-sm leading-[1.7]">Hit Font, Big Bold Caps and Serif Bold Caps are the easiest big text for bios and captions.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Italic and monospace</h3><p class="text-text-muted text-sm leading-[1.7]">Bold Italic Caps and Monospace Caps add a slanted or typewriter feel.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Double-struck and fullwidth</h3><p class="text-text-muted text-sm leading-[1.7]">Outlined capitals and wide letters for headings and names.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Spaced caps</h3><p class="text-text-muted text-sm leading-[1.7]">Letters separated by spaces, which reads as a bold, airy headline.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Squared and circled</h3><p class="text-text-muted text-sm leading-[1.7]">Squared, black squared and black circled letters for logo-like words.</p></div>
+        <div class="card px-5 py-4"><h3 class="text-base font-semibold mb-1.5">Block letters</h3><p class="text-text-muted text-sm leading-[1.7]">Block Letters and Wide Block Letters draw each character in two rows of blocks.</p></div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">How to Make Big Text in Four Steps</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">It takes a few seconds and works the same on phone and desktop.</p>
+      <ol class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">1.</span> <span><strong class="font-semibold">Type your text:</strong> <span class="text-text-muted">Enter a word, name or short phrase. Block letters support A to Z, 0 to 9 and a few marks.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">2.</span> <span><strong class="font-semibold">Compare the styles:</strong> <span class="text-text-muted">All fourteen update live as you type.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">3.</span> <span><strong class="font-semibold">Tap Copy:</strong> <span class="text-text-muted">One tap copies the full result, line breaks included.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span class="font-semibold text-primary">4.</span> <span><strong class="font-semibold">Paste it anywhere:</strong> <span class="text-text-muted">Use it in a bio, post, comment or chat.</span></span></li>
+      </ol>
+    </section>
+
+    <!-- Where to use -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-3">Where Big Text Looks Best</h2>
+      <p class="text-text-muted leading-[1.8] mb-5">Big text is for short, loud words, not for paragraphs.</p>
+      <ul class="list-none p-0 m-0 flex flex-col gap-3">
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Bios and display names:</strong> <span class="text-text-muted">Make one word stand out. Finish the rest with the <a href="https://aestheticfonts.in/bio-maker/" class="text-primary underline underline-offset-2 hover:no-underline">bio maker</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Captions and comments:</strong> <span class="text-text-muted">A big word at the start of a caption works as a headline. More in <a href="https://aestheticfonts.in/blog/stylish-social-bio-fonts/" class="text-primary underline underline-offset-2 hover:no-underline">stylish social bio fonts</a>.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Chats and channels:</strong> <span class="text-text-muted">Announcements, titles and section dividers in Discord or Telegram.</span></span></li>
+        <li class="card px-5 py-3.5 text-sm leading-[1.7] flex gap-3"><span><strong class="font-semibold">Banners and posters:</strong> <span class="text-text-muted">Block letters pasted into a code block make a quick text banner.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- Tips -->
+    <section class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Tips for Better Big Text</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Keep it short</h3><p class="text-text-muted text-sm leading-[1.7]">One to three words stay readable; long sentences in block letters wrap and break.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Use a monospace box for blocks</h3><p class="text-text-muted text-sm leading-[1.7]">Wrap block letters in a code block so every row lines up.</p></div>
+        <div class="rounded-2xl border border-border bg-surface p-5"><h3 class="text-base font-semibold mb-1.5">Check the empty boxes</h3><p class="text-text-muted text-sm leading-[1.7]">If a letter shows as a square, the device lacks that glyph. See <a href="https://aestheticfonts.in/blog/unicode-empty-boxes/" class="text-primary underline underline-offset-2 hover:no-underline">why Unicode boxes appear</a>.</p></div>
+      </div>
+    </section>
+  </article>
+
+  <FaqSection lang="en" heading={"Big Text Generator FAQ"} items={faq} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BigTextPage>
