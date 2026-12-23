@@ -22,16 +22,20 @@ const logoUrl = `${siteUrl}${base}logo.svg`;
 >
   <FontTool lang={lang} />
 
+
 <article class="prose wrap max-w-[820px] mx-auto py-10">
 
 
 <h2 id="copy-and-paste-fonts">Copy and Paste Fonts</h2>
-<p>Create different fancy text styles and cool fonts with our free Font Generator. Turn ordinary text into stylish Unicode letters, add symbols and emojis, and copy your favorite designs in seconds.</p>
 
-<figure class="not-prose my-6">
-  <img src="/images/font-generator-preview.webp" alt="Font generator showing text in different fancy styles" width="1200" height="675" fetchpriority="high" class="w-full h-auto aspect-video object-cover bg-surface border border-border rounded-lg">
-  <figcaption class="mt-2 text-center text-xs text-text-muted">Type once and see many font styles</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center my-6">
+  <p>Create different fancy text styles and cool fonts with our free Font Generator. Turn ordinary text into stylish Unicode letters, add symbols and emojis, and copy your favorite designs in seconds.</p>
+
+  <figure class="not-prose my-0">
+    <img src="/images/font-generator-preview.webp" alt="Font generator showing text in different fancy styles" width="1200" height="675" fetchpriority="high" class="w-full h-auto aspect-video object-cover bg-surface border border-border rounded-lg">
+    <figcaption class="mt-2 text-center text-xs text-text-muted">Type once and see many font styles</figcaption>
+  </figure>
+</div>
 
 <h2 id="what-is-a-font-generator">What Is a Font Generator?</h2>
 
@@ -41,31 +45,35 @@ const logoUrl = `${siteUrl}${base}logo.svg`;
 
 <h2 id="how-to-generate-fancy-text">How to Generate Fancy Text?</h2>
 
-<div class="not-prose grid grid-cols-1 gap-4 my-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start my-6">
 
-  <div class="bg-surface border border-border rounded-lg p-5 hover:border-primary/50 transition-colors">
-    <h3 class="text-base font-semibold text-text mb-1" id="1-type-your-text">1. Type Your Text</h3>
-    <p class="text-sm text-text-muted leading-relaxed">Enter your name, word, or sentence in the input box. The generator will automatically create different font styles as you type. You only need to enter your text once to see multiple designs.</p>
+  <div class="not-prose grid grid-cols-1 gap-4">
+
+    <div class="bg-surface border border-border rounded-lg p-5 hover:border-primary/50 transition-colors">
+      <h3 class="text-base font-semibold text-text mb-1" id="1-type-your-text">1. Type Your Text</h3>
+      <p class="text-sm text-text-muted leading-relaxed">Enter your name, word, or sentence in the input box. The generator will automatically create different font styles as you type. You only need to enter your text once to see multiple designs.</p>
+    </div>
+
+    <div class="bg-surface border border-border rounded-lg p-5 hover:border-primary/50 transition-colors">
+      <h3 class="text-base font-semibold text-text mb-1" id="2-pick-a-style">2. Pick a Style</h3>
+      <p class="text-sm text-text-muted leading-relaxed">Scroll through the available designs and choose the one you like. You can explore styles such as <a href="https://aestheticfonts.in/cursive/">𝒞𝓊𝓇𝓈𝒾𝓋ℯ</a>, <a href="https://aestheticfonts.in/bold/">𝐁𝐨𝐥𝐝 𝐒𝐞𝐫𝐢𝐟</a>, 𝔻𝕠𝕦𝕓𝕝𝕖 𝕊𝕥𝕣𝕦𝕔𝕜, 🆂🆀🆄🅰🆁🅴, Ⓑⓤⓑⓑⓛⓔ, 【B】【o】【x】 and Ｖａｐｏｒｗａｖｅ, along with more than 190 other styles.</p>
+      <p class="text-sm text-text-muted leading-relaxed">Use the font categories to find similar designs quickly. You can also explore random styles to discover something different.</p>
+    </div>
+
+    <div class="bg-surface border border-border rounded-lg p-5 hover:border-primary/50 transition-colors">
+      <h3 class="text-base font-semibold text-text mb-1" id="3-copy-and-paste-your-fancy-text">3. Copy and Paste Your Fancy Text</h3>
+      <p class="text-sm text-text-muted leading-relaxed">Click the copy button to copy your selected design. You can then paste it into any supported app or website. You can also select the text manually and use Ctrl + C to copy it.</p>
+      <p class="text-sm text-text-muted leading-relaxed">Most platforms support many Unicode styles, although some characters may appear differently depending on the app, device, or font support.</p>
+    </div>
+
   </div>
 
-  <div class="bg-surface border border-border rounded-lg p-5 hover:border-primary/50 transition-colors">
-    <h3 class="text-base font-semibold text-text mb-1" id="2-pick-a-style">2. Pick a Style</h3>
-    <p class="text-sm text-text-muted leading-relaxed">Scroll through the available designs and choose the one you like. You can explore styles such as <a href="https://aestheticfonts.in/cursive/">𝒞𝓊𝓇𝓈𝒾𝓋ℯ</a>, <a href="https://aestheticfonts.in/bold/">𝐁𝐨𝐥𝐝 𝐒𝐞𝐫𝐢𝐟</a>, 𝔻𝕠𝕦𝕓𝕝𝕖 𝕊𝕥𝕣𝕦𝕔𝕜, 🆂🆀🆄🅰🆁🅴, Ⓑⓤⓑⓑⓛⓔ, 【B】【o】【x】 and Ｖａｐｏｒｗａｖｅ, along with more than 190 other styles.</p>
-    <p class="text-sm text-text-muted leading-relaxed">Use the font categories to find similar designs quickly. You can also explore random styles to discover something different.</p>
-  </div>
-
-  <div class="bg-surface border border-border rounded-lg p-5 hover:border-primary/50 transition-colors">
-    <h3 class="text-base font-semibold text-text mb-1" id="3-copy-and-paste-your-fancy-text">3. Copy and Paste Your Fancy Text</h3>
-    <p class="text-sm text-text-muted leading-relaxed">Click the copy button to copy your selected design. You can then paste it into any supported app or website. You can also select the text manually and use Ctrl + C to copy it.</p>
-    <p class="text-sm text-text-muted leading-relaxed">Most platforms support many Unicode styles, although some characters may appear differently depending on the app, device, or font support.</p>
-  </div>
+  <figure class="not-prose my-0 md:sticky md:top-6">
+    <img src="/images/how-to-copy-paste-fonts.webp" alt="Three steps to type, pick and copy fancy text" width="1200" height="675" loading="lazy" class="w-full h-auto aspect-video object-cover bg-surface border border-border rounded-lg">
+    <figcaption class="mt-2 text-center text-xs text-text-muted">Type, pick a style and copy</figcaption>
+  </figure>
 
 </div>
-
-<figure class="not-prose my-6">
-  <img src="/images/how-to-copy-paste-fonts.webp" alt="Three steps to type, pick and copy fancy text" width="1200" height="675" loading="lazy" class="w-full h-auto aspect-video object-cover bg-surface border border-border rounded-lg">
-  <figcaption class="mt-2 text-center text-xs text-text-muted">Type, pick a style and copy</figcaption>
-</figure>
 
 <h2 id="why-use-our-font-generator-tool">Why Use Our Font Generator Tool?</h2>
 
@@ -195,12 +203,14 @@ const logoUrl = `${siteUrl}${base}logo.svg`;
 
 </div>
 
-<p>Keep in mind that some Unicode styles may not display correctly on every platform. For important information, simple and readable text is usually the better choice.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center my-6">
+  <p>Keep in mind that some Unicode styles may not display correctly on every platform. For important information, simple and readable text is usually the better choice.</p>
 
-<figure class="not-prose my-6">
-  <img src="/images/fancy-fonts-examples.webp" alt="Fancy fonts used in a social bio, chat message and gaming name" width="1200" height="675" loading="lazy" class="w-full h-auto aspect-video object-cover bg-surface border border-border rounded-lg">
-  <figcaption class="mt-2 text-center text-xs text-text-muted">Examples of fancy text in bios, chats and game names</figcaption>
-</figure>
+  <figure class="not-prose my-0">
+    <img src="/images/fancy-fonts-examples.webp" alt="Fancy fonts used in a social bio, chat message and gaming name" width="1200" height="675" loading="lazy" class="w-full h-auto aspect-video object-cover bg-surface border border-border rounded-lg">
+    <figcaption class="mt-2 text-center text-xs text-text-muted">Examples of fancy text in bios, chats and game names</figcaption>
+  </figure>
+</div>
 
 <h2 id="our-more-free-design-online-text-tool-for-you">Our More Free Design Online Text Tool For You</h2>
 
@@ -210,6 +220,7 @@ const logoUrl = `${siteUrl}${base}logo.svg`;
 </div>
 
 </article>
+
 
 <FaqSection lang={lang} />
   <SchemaOrg lang={lang} pageUrl={pageUrl} siteUrl={siteUrl + base} logoUrl={logoUrl} />
