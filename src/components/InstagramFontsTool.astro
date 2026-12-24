@@ -9,7 +9,7 @@ const T = instagramFontsText(Astro.props.lang);
 const rows = INSTAGRAM_STYLES.map((s) => ({ slug: s.slug, name: s.name, out: s.convert(T.sample) }));
 const i18n = { copied: T.copied, copy: T.copy, sample: T.sample };
 ---
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" />
 <section class="ig-root py-8 pb-6" data-i18n={JSON.stringify(i18n)}>
   <div class="wrap">
     <div class="max-w-[700px] mx-auto">
