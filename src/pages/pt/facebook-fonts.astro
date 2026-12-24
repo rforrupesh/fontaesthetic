@@ -3,14 +3,16 @@
 import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
 import FaqSection from '../../components/FaqSection.astro';
 
+
 const faq = [
-  { question: 'Como posso mudar a fonte da minha publicação no Facebook?', answer: 'Você pode usar nosso gerador de fontes do Facebook para mudar a fonte da sua publicação. Basta digitar seu texto, copiar um estilo bonito e colar na sua publicação, status ou story.' },
-  { question: 'Posso usar fontes do Facebook no meu nome de perfil?', answer: 'Sim, você pode usar texto decorativo no seu nome de perfil. Mantenha simples e legível para que seus amigos encontrem você facilmente na busca. As regras de nome do Facebook podem recusar alguns caracteres decorativos, então teste antes de salvar.' },
-  { question: 'O gerador de fontes do Facebook é grátis?', answer: 'Sim, o gerador de fontes do Facebook é totalmente grátis. Você não precisa pagar nada para começar a criar texto bonito com ele.' },
-  { question: 'Posso copiar e colar texto decorativo no meu comentário do Facebook?', answer: 'Sim, você pode copiar qualquer estilo de fonte desta página e colar no seu comentário, publicação, grupo ou conversa no Messenger onde quiser usar.' },
-  { question: 'Como posso conseguir uma fonte cursiva para o Facebook?', answer: 'Você pode escolher um estilo cursivo ou script da lista acima. Basta copiar e colar na sua publicação ou comentário.' },
-  { question: 'Por que algumas fontes do Facebook aparecem como quadrados no meu celular?', answer: 'Alguns celulares não suportam todos os conjuntos de caracteres Unicode. Se você vir quadrados, escolha um estilo mais simples como negrito ou itálico.' },
+  { question: 'Como coloco texto em negrito em uma publicação do Facebook?', answer: 'O Facebook não tem botão de negrito para publicações, então digite sua linha na ferramenta acima, copie o estilo Negrito e cole na sua publicação. As letras continuam em negrito porque são caracteres Unicode, não formatação.' },
+  { question: 'Posso colocar um nome estiloso no meu perfil do Facebook?', answer: 'Sim, letras fancy funcionam em um nome de perfil para a maioria das pessoas. As regras de nome do Facebook podem recusar alguns símbolos, e as trocas de nome são limitadas, então teste primeiro o estilo em uma publicação ou comentário antes de salvar como seu nome.' },
+  { question: 'Essas fontes funcionam em comentários do Facebook e no Messenger?', answer: 'Sim. O mesmo texto copiado funciona em comentários, publicações de grupo, publicações de página e conversas do Messenger, porque todos aceitam caracteres Unicode.' },
+  { question: 'Este gerador de fontes do Facebook é grátis?', answer: 'Sim, é totalmente grátis, sem cadastro e sem aplicativo para instalar. Tudo funciona no seu navegador, então você pode criar quantos estilos quiser.' },
+  { question: 'Qual fonte fica melhor em uma bio ou apresentação do Facebook?', answer: 'Cursivo e letras pequenas ficam limpos na linha de apresentação abaixo do seu nome. Seja curto, uma linha fancy é suficiente, e deixe o resto em letras normais para os visitantes lerem rápido.' },
+  { question: 'Por que as letras fancy viram quadrados no Facebook?', answer: 'O celular ou computador que lê sua publicação não tem esse caractere Unicode. Escolha um estilo comum como negrito, itálico ou letras em círculo, eles aparecem bem em quase todos os aparelhos.' },
 ];
+
 ---
 
 <FacebookFontsPage lang="pt">
@@ -20,25 +22,25 @@ const faq = [
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
         <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Fontes do Facebook para copiar e colar</h2>
-        <p class="mt-4 leading-7 text-gray-700">Nossa ferramenta <strong>gerador de fontes do Facebook</strong> torna fácil criar texto decorativo grátis para suas publicações, comentários e nome de perfil do Facebook. Com apenas um clique, você pode copiar e colar texto bonito onde quiser. A ferramenta também permite gerar <strong>fontes para publicações do Facebook</strong> ilimitadas para seu status, story e legendas de reels usando nossas <a href="/pt/" class="font-semibold text-violet-700 underline">fontes para copiar e colar</a>.</p>
+        <p class="mt-4 leading-7 text-gray-700">O Facebook te dá uma fonte simples para tudo. Nosso <strong>gerador de fontes do Facebook</strong> resolve isso. Digite sua publicação, status ou nome uma vez, e a ferramenta transforma em negrito, cursivo, blue box e muitos outros estilos para copiar e colar em qualquer lugar do Facebook. Sem aplicativo, sem cadastro, e funciona igual no celular e no computador.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fonts-generator-preview.webp" alt="Gerador de fontes do Facebook mostrando fontes decorativas para publicações para copiar e colar" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Gerador de fontes do Facebook com estilos em negrito e cursivo para copiar e colar" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>O que é um gerador de fontes do Facebook?</h2>
-    <p class="mt-4 leading-7 text-gray-700">Uma ferramenta que transforma letras normais em caracteres Unicode bonitos é conhecida como gerador de fontes do Facebook. Esses caracteres fazem parte da tabela Unicode. Esses textos decorativos podem ser usados em lugares onde o Facebook não permite formatar seu texto, como sua intro, sua bio e a legenda da sua foto de capa.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Como escrever em negrito e itálico no Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">Não há botão de negrito ou itálico em uma publicação, comentário ou bio do Facebook. É por isso que as pessoas procuram um gerador de fontes. O truque é simples. Esses estilos não são fontes de verdade. São caracteres Unicode que já parecem negrito, itálico ou decorativos, então o Facebook mostra exatamente como você cola.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">Fontes de texto ou símbolos de texto?</h3>
-    <p class="mt-3 leading-7 text-gray-700">Esses caracteres bonitos não são fontes de verdade. São caracteres Unicode separados que apenas parecem uma fonte. É por isso que você pode copiá-los diretamente, e o design vai junto com seu texto.</p>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Por que o estilo continua depois de colar</h3>
+    <p class="mt-3 leading-7 text-gray-700">A formatação normal some quando você cola texto no Facebook. As letras Unicode não, porque o desenho faz parte do próprio caractere. Seus amigos veem o mesmo texto fancy no feed, na sua publicação de grupo e até no Messenger.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">Estilos de fonte que você pode copiar</h3>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Estilos populares para publicações e comentários</h3>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/pt/bold/" class="font-semibold text-violet-700 underline">Negrito</a> e fontes itálicas</h4>
+        <h4 class="font-bold text-gray-900"><a href="/pt/bold/" class="font-semibold text-violet-700 underline">Negrito</a> e itálico</h4>
         <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -66,7 +68,7 @@ const faq = [
         <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/pt/upside-down-text/" class="font-semibold text-violet-700 underline">Fontes de cabeça para baixo</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/pt/upside-down-text/" class="font-semibold text-violet-700 underline">Texto de cabeça para baixo</a></h4>
         <p class="mt-2 text-gray-700">ǝɯɐu</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -74,7 +76,7 @@ const faq = [
         <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/pt/symbols/" class="font-semibold text-violet-700 underline">Símbolos</a> e fontes emoji</h4>
+        <h4 class="font-bold text-gray-900"><a href="/pt/symbols/" class="font-semibold text-violet-700 underline">Símbolos</a> e emojis</h4>
         <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
       </div>
     </div>
@@ -83,19 +85,19 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <div class="grid items-start gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Como mudar a fonte no Facebook?</h2>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Como mudar sua fonte no Facebook</h2>
 
-        <h3 class="mt-6 font-bold text-gray-900">1. Digite seu texto</h3>
-        <p class="mt-2 leading-7 text-gray-700">Digite seu nome ou a linha da sua publicação na caixa acima para gerar estilos de texto.</p>
+        <h3 class="mt-6 font-bold text-gray-900">1. Escreva sua publicação ou seu nome</h3>
+        <p class="mt-2 leading-7 text-gray-700">Digite a linha que você quer estilizar na caixa no topo desta página. Pode ser um status, um comentário, um desejo de aniversário ou seu nome de perfil.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">2. Escolha um estilo de fonte</h3>
-        <p class="mt-2 leading-7 text-gray-700">A ferramenta vai gerar muitas variações de fonte para você. Você pode escolher a que mais gostar, ou misturar dois estilos em uma única linha.</p>
+        <h3 class="mt-5 font-bold text-gray-900">2. Escolha entre os estilos ao vivo</h3>
+        <p class="mt-2 leading-7 text-gray-700">Cada estilo atualiza enquanto você digita. O negrito é o melhor quando você quer atenção no feed. Cursivo e letras pequenas ficam mais suaves em um nome ou apresentação.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">3. Copie e cole</h3>
-        <p class="mt-2 leading-7 text-gray-700">Você pode copiar o estilo diretamente clicando no botão Copiar. Depois de copiar, cole na sua publicação, comentário ou campo de nome em Editar perfil e use onde quiser.</p>
+        <h3 class="mt-5 font-bold text-gray-900">3. Copie e cole no Facebook</h3>
+        <p class="mt-2 leading-7 text-gray-700">Toque no botão de copiar ao lado do estilo que você gosta e cole na sua publicação, comentário, grupo ou campo Editar perfil. É só isso, o visual fancy continua.</p>
       </div>
       <figure class="md:sticky md:top-6">
-        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Como mudar a fonte no Facebook copiando e colando em três passos" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Três passos para mudar a fonte no Facebook copiando e colando" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
@@ -103,54 +105,54 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Recursos extras deste gerador de fontes</h2>
-        <p class="mt-4 leading-7 text-gray-700">Aqui estão alguns recursos do nosso gerador de fontes que fazem dele uma escolha única.</p>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Um nome estiloso para seu perfil do Facebook</h2>
+        <p class="mt-4 leading-7 text-gray-700">Um nome estiloso deixa seu perfil fácil de notar em comentários e listas de amigos. Mas o Facebook é rigoroso com nomes. Alguns símbolos são recusados, e você não pode trocar de nome toda hora.</p>
 
-        <h3 class="mt-6 font-bold text-gray-900">Muitas variações de fonte</h3>
-        <p class="mt-2 leading-7 text-gray-700">Outro recurso da nossa ferramenta é a disponibilidade de muitas categorias de fontes. Você pode escolher uma categoria como negrito, cursiva ou gótica e selecionar um design diferente para seu perfil, sua página ou nome do seu grupo.</p>
+        <h3 class="mt-6 font-bold text-gray-900">Teste o nome antes de salvar</h3>
+        <p class="mt-2 leading-7 text-gray-700">Primeiro cole o nome estiloso em uma publicação ou comentário e olhe no seu celular. Se cada letra aparece bem e seus amigos ainda conseguem ler, use no Editar perfil.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">Símbolos para publicações</h3>
-        <p class="mt-2 leading-7 text-gray-700">Nossa ferramenta permite adicionar pequenos símbolos ao seu texto copiando-os diretamente. Um ou dois símbolos são suficientes para sua publicação, seu desejo de aniversário ou sua mensagem no Messenger parecer completa.</p>
+        <h3 class="mt-5 font-bold text-gray-900">Fontes para a bio e a apresentação</h3>
+        <p class="mt-2 leading-7 text-gray-700">A linha de apresentação abaixo do seu nome é um lugar mais seguro para texto fancy. Uma linha cursiva com um símbolo pequeno como ♡ ou ★ fica completa, e não há regra de nome para se preocupar.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">Estilos limpos e organizados</h3>
-        <p class="mt-2 leading-7 text-gray-700">Alguns estilos são parecidos com letras normais e mais fáceis de ler. Eles são úteis quando você quer um visual limpo para seu nome.</p>
+        <h3 class="mt-5 font-bold text-gray-900">Nomes de página e grupo</h3>
+        <p class="mt-2 leading-7 text-gray-700">Donos de páginas e administradores de grupos também usam esses estilos em títulos e avisos. Um título em negrito em um grupo é lido primeiro quando os membros rolam a tela.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Exemplos de variações de fontes e símbolos para um perfil" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Exemplos de nome estiloso e fonte de bio para um perfil do Facebook" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Onde usar as fontes do Facebook?</h2>
-    <p class="mt-4 leading-7 text-gray-700">Esses estilos de fonte podem ser usados para várias coisas. Algumas das principais são as seguintes. Você também pode usar na sua página do Facebook, em grupos e em anúncios do Marketplace. O mesmo texto também funciona em outras redes sociais como WhatsApp, Instagram e X.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Onde as pessoas usam fontes fancy no Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">O mesmo texto copiado funciona em quase todo o Facebook. Estes são os lugares onde as pessoas mais usam. Também funciona no WhatsApp, Instagram e X se você quiser o mesmo estilo lá.</p>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Publicações do Facebook</h3>
-        <p class="mt-3 leading-7 text-gray-700">Você pode usar essas fontes na sua publicação para dar um visual decorado. Deixe uma linha decorativa e o resto simples, para que as pessoas possam ler facilmente. Funciona bem para status, citações e publicações de aniversário.</p>
-      </div>
-
-      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Nome de perfil</h3>
-        <p class="mt-3 leading-7 text-gray-700">Da mesma forma, você pode usar essas fontes para criar um nome de perfil diferente. Isso dá ao seu perfil sua própria identidade. Você também pode estilizar sua linha de intro e o nome da sua página.</p>
+        <h3 class="text-lg font-bold text-gray-900">Publicações e status</h3>
+        <p class="mt-3 leading-7 text-gray-700">Uma primeira linha em negrito para a rolagem no feed. Citações, publicações de aniversário e status de bom dia ficam melhores com uma linha fancy e o resto simples.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
         <h3 class="text-lg font-bold text-gray-900">Comentários</h3>
-        <p class="mt-3 leading-7 text-gray-700">Você pode usar texto em negrito no seu comentário para chamar atenção para o ponto importante. Isso ajuda seu comentário a se destacar enquanto as pessoas rolam o feed.</p>
+        <p class="mt-3 leading-7 text-gray-700">Em uma seção longa de comentários, o texto estiloso se destaca. As pessoas usam para desejos, parabéns e respostas engraçadas em publicações virais.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Páginas e grupos</h3>
-        <p class="mt-3 leading-7 text-gray-700">Você pode usar texto cursivo na publicação da sua página ou grupo para dar um visual suave e divertido. Também é útil para avisos de grupo, publicações de página e nomes de eventos.</p>
+        <h3 class="text-lg font-bold text-gray-900">Stories e legendas de reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Linhas cursivas curtas combinam com texto de story e legendas de reels. Seja curto, porque linhas fancy longas são difíceis de ler em tela pequena.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Messenger e Marketplace</h3>
+        <p class="mt-3 leading-7 text-gray-700">Os estilos colam limpos nas conversas do Messenger também. Vendedores também colocam uma linha em negrito no topo dos anúncios do Marketplace para o título ser notado.</p>
       </div>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Quais fontes vão funcionar na sua publicação?</h2>
-    <p class="mt-4 leading-7 text-gray-700">A maioria dessas fontes vai funcionar na sua publicação. O Facebook bloqueou alguns caracteres decorativos, então alguns estilos podem não aparecer direito. Você pode testar facilmente um estilo colocando ele na sua publicação e vendo se funciona. Para seu nome de perfil, o Facebook pode pedir para você confirmar a mudança, então escolha um estilo que continue legível.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Por que algumas letras viram quadrados no Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">Quadrados vazios significam que o celular do leitor não tem esse caractere Unicode. Celulares antigos perdem primeiro os fancy. Negrito, itálico, letras em círculo e blue box são seguros em quase todos os aparelhos, então use esses quando sua publicação é para todo mundo. Guarde os estilos muito decorativos para seu próprio perfil, onde você pode conferir como ficam.</p>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
@@ -159,7 +161,7 @@ const faq = [
     <div class="mt-5 flex flex-wrap gap-3">
       <a href="/pt/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fontes do Instagram</a>
       <a href="/pt/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Criador de bio estética</a>
-      <a href="/pt/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Adicionar texto a foto</a>
+      <a href="/pt/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Adicionar texto a uma foto</a>
       <a href="/pt/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fontes estéticas</a>
       <a href="/pt/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fontes cool</a>
       <a href="/pt/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fontes fofas</a>
@@ -171,6 +173,7 @@ const faq = [
   </section>
 
 </article>
+
 
   <FaqSection lang="pt" heading="Perguntas frequentes sobre fontes do Facebook" items={faq} />
 </FacebookFontsPage>

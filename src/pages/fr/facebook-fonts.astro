@@ -3,14 +3,16 @@
 import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
 import FaqSection from '../../components/FaqSection.astro';
 
+
 const faq = [
-  { question: 'Comment changer la police de ma publication Facebook ?', answer: 'Vous pouvez utiliser notre générateur de polices Facebook pour changer la police de votre publication. Tapez simplement votre texte, copiez un style élégant et collez-le dans votre publication, votre statut ou votre story.' },
-  { question: 'Puis-je utiliser des polices Facebook dans mon nom de profil ?', answer: 'Oui, vous pouvez utiliser du texte fantaisie dans votre nom de profil. Gardez-le simple et lisible pour que vos amis vous trouvent facilement dans la recherche. Les règles de nom de Facebook peuvent refuser certains caractères fantaisie, alors testez-le avant d\'enregistrer.' },
-  { question: 'Le générateur de polices Facebook est-il gratuit ?', answer: 'Oui, le générateur de polices Facebook est entièrement gratuit. Vous n\'avez rien à payer pour commencer à créer du texte élégant avec lui.' },
-  { question: 'Puis-je copier-coller du texte fantaisie dans mon commentaire Facebook ?', answer: 'Oui, vous pouvez copier n\'importe quel style de police de cette page et le coller dans votre commentaire, votre publication, votre groupe ou une conversation Messenger, où vous voulez l\'utiliser.' },
-  { question: 'Comment obtenir une police cursive pour Facebook ?', answer: 'Vous pouvez choisir un style cursif ou script dans la liste ci-dessus. Copiez-le simplement et collez-le dans votre publication ou votre commentaire.' },
-  { question: 'Pourquoi certaines polices Facebook s\'affichent-elles en carrés sur mon téléphone ?', answer: 'Certains téléphones ne prennent pas en charge tous les jeux de caractères Unicode. Si vous voyez des carrés, choisissez un style plus simple comme le gras ou l\'italique.' },
+  { question: 'Comment mettre du texte en gras dans une publication Facebook ?', answer: 'Facebook n\'a pas de bouton gras pour les publications, alors tapez votre ligne dans l\'outil ci-dessus, copiez le style Gras et collez-le dans votre publication. Les lettres restent en gras car ce sont des caractères Unicode, pas une mise en forme.' },
+  { question: 'Puis-je mettre un nom stylé sur mon profil Facebook ?', answer: 'Oui, les lettres fancy fonctionnent dans un nom de profil pour la plupart des gens. Les règles de nom de Facebook peuvent refuser certains symboles, et les changements de nom sont limités, alors testez d\'abord le style dans une publication ou un commentaire avant de l\'enregistrer comme nom.' },
+  { question: 'Ces polices fonctionnent-elles dans les commentaires Facebook et Messenger ?', answer: 'Oui. Le même texte copié fonctionne dans les commentaires, les publications de groupe, les publications de page et les discussions Messenger, car ils acceptent tous les caractères Unicode.' },
+  { question: 'Ce générateur de polices Facebook est-il gratuit ?', answer: 'Oui, il est entièrement gratuit, sans inscription et sans application à installer. Tout fonctionne dans votre navigateur, vous pouvez créer autant de styles que vous voulez.' },
+  { question: 'Quelle police est la plus belle pour une bio ou une intro Facebook ?', answer: 'Le cursif et les petites capitales sont propres dans la ligne d\'intro sous votre nom. Restez court, une ligne fancy suffit, et laissez le reste en lettres normales pour que les visiteurs lisent vite.' },
+  { question: 'Pourquoi les lettres fancy deviennent-elles des cases sur Facebook ?', answer: 'Le téléphone ou l\'ordinateur qui lit votre publication n\'a pas ce caractère Unicode. Choisissez un style courant comme le gras, l\'italique ou les lettres cerclées, ils s\'affichent correctement sur presque tous les appareils.' },
 ];
+
 ---
 
 <FacebookFontsPage lang="fr">
@@ -20,25 +22,25 @@ const faq = [
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
         <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Polices Facebook à copier-coller</h2>
-        <p class="mt-4 leading-7 text-gray-700">Notre outil <strong>générateur de polices Facebook</strong> permet de créer facilement du texte fantaisie gratuit pour vos publications, commentaires et nom de profil Facebook. En un seul clic, vous pouvez copier-coller du texte élégant où vous voulez. L'outil permet aussi de générer des <strong>polices de publication Facebook</strong> illimitées pour votre statut, votre story et vos légendes de reels grâce à nos <a href="/fr/" class="font-semibold text-violet-700 underline">polices à copier-coller</a>.</p>
+        <p class="mt-4 leading-7 text-gray-700">Facebook vous donne une seule police simple pour tout. Notre <strong>générateur de polices Facebook</strong> règle ça. Tapez votre publication, votre statut ou votre nom une fois, et l'outil le transforme en gras, cursif, blue box et bien d'autres styles à copier-coller partout sur Facebook. Sans application, sans inscription, et ça marche pareil sur téléphone et ordinateur.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fonts-generator-preview.webp" alt="Générateur de polices Facebook montrant des polices fantaisie pour publications à copier-coller" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Générateur de polices Facebook avec des styles gras et cursif à copier-coller" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Qu'est-ce qu'un générateur de polices Facebook ?</h2>
-    <p class="mt-4 leading-7 text-gray-700">Un outil qui transforme des lettres normales en caractères Unicode élégants s'appelle un générateur de polices Facebook. Ces caractères font partie de la table Unicode. Ces textes fantaisie peuvent être utilisés aux endroits où Facebook ne permet pas de mettre en forme votre texte, comme votre intro, votre bio et la légende de votre photo de couverture.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Comment écrire en gras et en italique sur Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">Il n'y a pas de bouton gras ou italique dans une publication, un commentaire ou une bio Facebook. C'est pour ça que les gens cherchent un générateur de polices. L'astuce est simple. Ces styles ne sont pas de vraies polices. Ce sont des caractères Unicode qui ont déjà l'air gras, italique ou décoratif, alors Facebook les affiche exactement comme vous les collez.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">Polices de texte ou symboles de texte ?</h3>
-    <p class="mt-3 leading-7 text-gray-700">Ces caractères élégants ne sont pas de vraies polices. Ce sont des caractères Unicode séparés qui ressemblent seulement à une police. C'est pourquoi vous pouvez les copier directement, et le design suivra votre texte.</p>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Pourquoi le style reste après le collage</h3>
+    <p class="mt-3 leading-7 text-gray-700">La mise en forme normale disparaît quand vous collez du texte dans Facebook. Les lettres Unicode non, car le design fait partie du caractère lui-même. Vos amis voient le même texte fancy dans leur fil, dans votre publication de groupe et même dans Messenger.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">Styles de police à copier</h3>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Styles populaires pour publications et commentaires</h3>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/fr/bold/" class="font-semibold text-violet-700 underline">Gras</a> et polices italiques</h4>
+        <h4 class="font-bold text-gray-900"><a href="/fr/bold/" class="font-semibold text-violet-700 underline">Gras</a> et italique</h4>
         <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -66,7 +68,7 @@ const faq = [
         <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/fr/upside-down-text/" class="font-semibold text-violet-700 underline">Polices à l'envers</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/fr/upside-down-text/" class="font-semibold text-violet-700 underline">Texte à l'envers</a></h4>
         <p class="mt-2 text-gray-700">ǝɯɐu</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -74,7 +76,7 @@ const faq = [
         <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/fr/symbols/" class="font-semibold text-violet-700 underline">Symboles</a> et polices emoji</h4>
+        <h4 class="font-bold text-gray-900"><a href="/fr/symbols/" class="font-semibold text-violet-700 underline">Symboles</a> et emojis</h4>
         <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
       </div>
     </div>
@@ -83,19 +85,19 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <div class="grid items-start gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Comment changer la police sur Facebook ?</h2>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Comment changer de police sur Facebook</h2>
 
-        <h3 class="mt-6 font-bold text-gray-900">1. Tapez votre texte</h3>
-        <p class="mt-2 leading-7 text-gray-700">Entrez votre nom ou votre ligne de publication dans la case ci-dessus pour générer des styles de texte.</p>
+        <h3 class="mt-6 font-bold text-gray-900">1. Écrivez votre publication ou votre nom</h3>
+        <p class="mt-2 leading-7 text-gray-700">Tapez la ligne à styliser dans la case en haut de cette page. Ça peut être un statut, un commentaire, un souhait d'anniversaire ou votre nom de profil.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">2. Choisissez un style de police</h3>
-        <p class="mt-2 leading-7 text-gray-700">L'outil générera de nombreuses variations de police pour vous. Vous pouvez choisir celle qui vous convient, ou mélanger deux styles sur une même ligne.</p>
+        <h3 class="mt-5 font-bold text-gray-900">2. Choisissez parmi les styles en direct</h3>
+        <p class="mt-2 leading-7 text-gray-700">Chaque style se met à jour pendant que vous tapez. Le gras est le meilleur pour attirer l'œil dans le fil. Le cursif et les petites capitales sont plus doux dans un nom ou une intro.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">3. Copiez et collez</h3>
-        <p class="mt-2 leading-7 text-gray-700">Vous pouvez copier le style directement en cliquant sur le bouton Copier. Après la copie, collez-le dans votre publication, votre commentaire ou le champ de nom dans Modifier le profil et utilisez-le où vous voulez.</p>
+        <h3 class="mt-5 font-bold text-gray-900">3. Copiez-collez sur Facebook</h3>
+        <p class="mt-2 leading-7 text-gray-700">Appuyez sur le bouton Copier à côté du style qui vous plaît, puis collez-le dans votre publication, commentaire, groupe ou champ Modifier le profil. C'est tout, le look fancy reste.</p>
       </div>
       <figure class="md:sticky md:top-6">
-        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Comment changer la police sur Facebook par copier-coller en trois étapes" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Trois étapes pour changer de police sur Facebook en copier-coller" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
@@ -103,59 +105,59 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Fonctions supplémentaires de ce générateur de polices</h2>
-        <p class="mt-4 leading-7 text-gray-700">Voici quelques fonctions de notre générateur de polices qui en font un choix unique.</p>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Un nom stylé pour votre profil Facebook</h2>
+        <p class="mt-4 leading-7 text-gray-700">Un nom stylé rend votre profil facile à repérer dans les commentaires et les listes d'amis. Mais Facebook est strict avec les noms. Certains symboles sont refusés, et vous ne pouvez pas changer de nom sans arrêt.</p>
 
-        <h3 class="mt-6 font-bold text-gray-900">De nombreuses variations de police</h3>
-        <p class="mt-2 leading-7 text-gray-700">Une autre fonction de notre outil est la disponibilité de nombreuses catégories de polices. Vous pouvez choisir une catégorie comme gras, cursif ou gothique et sélectionner un design différent pour votre profil, votre page ou le nom de votre groupe.</p>
+        <h3 class="mt-6 font-bold text-gray-900">Testez le nom avant de l'enregistrer</h3>
+        <p class="mt-2 leading-7 text-gray-700">Collez d'abord le nom stylé dans une publication ou un commentaire et regardez-le sur votre téléphone. Si chaque lettre s'affiche bien et que vos amis peuvent encore le lire, utilisez-le dans Modifier le profil.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">Symboles pour publications</h3>
-        <p class="mt-2 leading-7 text-gray-700">Notre outil vous permet d'ajouter de petits symboles à votre texte en les copiant directement. Un ou deux symboles suffisent pour que votre publication, votre souhait d'anniversaire ou votre message Messenger paraisse complet.</p>
+        <h3 class="mt-5 font-bold text-gray-900">Polices pour la bio et la ligne d'intro</h3>
+        <p class="mt-2 leading-7 text-gray-700">La ligne d'intro sous votre nom est un endroit plus sûr pour le texte fancy. Une ligne cursive avec un petit symbole comme ♡ ou ★ paraît complète, et aucune règle de nom à craindre.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">Styles nets et propres</h3>
-        <p class="mt-2 leading-7 text-gray-700">Certains styles sont proches des lettres normales et plus faciles à lire. Ils sont utiles quand vous voulez un aspect net pour votre nom.</p>
+        <h3 class="mt-5 font-bold text-gray-900">Noms de page et de groupe</h3>
+        <p class="mt-2 leading-7 text-gray-700">Les propriétaires de page et les admins de groupe utilisent aussi ces styles dans les titres et les annonces. Un titre en gras dans un groupe se lit en premier quand les membres font défiler.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Exemples de variations de polices et de symboles pour un profil" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Exemples de nom stylé et de police de bio pour un profil Facebook" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Où utiliser les polices Facebook ?</h2>
-    <p class="mt-4 leading-7 text-gray-700">Ces styles de police peuvent être utilisés à plusieurs fins. Voici les principales. Vous pouvez aussi les utiliser sur votre page Facebook, dans les groupes et sur les annonces Marketplace. Le même texte fonctionne aussi sur d'autres réseaux sociaux comme WhatsApp, Instagram et X.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Où les gens utilisent les polices fancy sur Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">Le même texte copié fonctionne presque partout sur Facebook. Voici les endroits où les gens l'utilisent le plus. Ça marche aussi sur WhatsApp, Instagram et X si vous voulez le même style là-bas.</p>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Publications Facebook</h3>
-        <p class="mt-3 leading-7 text-gray-700">Vous pouvez utiliser ces polices dans votre publication pour lui donner un aspect décoré. Gardez une ligne en fantaisie et le reste simple, pour que les gens puissent la lire facilement. Cela marche bien pour les statuts, les citations et les publications d'anniversaire.</p>
-      </div>
-
-      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Nom de profil</h3>
-        <p class="mt-3 leading-7 text-gray-700">De même, vous pouvez utiliser ces polices pour créer un nom de profil différent. Cela donne à votre profil sa propre identité. Vous pouvez aussi styliser votre ligne d'intro et le nom de votre page.</p>
+        <h3 class="text-lg font-bold text-gray-900">Publications et statuts</h3>
+        <p class="mt-3 leading-7 text-gray-700">Une première ligne en gras arrête le défilement dans le fil. Les citations, les publications d'anniversaire et les statuts de bonjour sont plus beaux avec une ligne fancy et le reste simple.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
         <h3 class="text-lg font-bold text-gray-900">Commentaires</h3>
-        <p class="mt-3 leading-7 text-gray-700">Vous pouvez utiliser du texte en gras dans votre commentaire pour attirer l'attention sur le point important. Cela aide votre commentaire à se démarquer pendant que les gens font défiler leur fil d'actualité.</p>
+        <p class="mt-3 leading-7 text-gray-700">Dans une longue section de commentaires, le texte stylé ressort. Les gens l'utilisent pour les souhaits, les félicitations et les réponses drôles sur les publications virales.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Pages et groupes</h3>
-        <p class="mt-3 leading-7 text-gray-700">Vous pouvez utiliser du texte cursif dans la publication de votre page ou de votre groupe pour lui donner un aspect doux et amusant. C'est aussi utile pour les annonces de groupe, les publications de page et les noms d'événements.</p>
+        <h3 class="text-lg font-bold text-gray-900">Stories et légendes de reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Les lignes cursives courtes vont bien au texte de story et aux légendes de reels. Restez court, car les longues lignes fancy sont dures à lire sur un petit écran.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Messenger et Marketplace</h3>
+        <p class="mt-3 leading-7 text-gray-700">Les styles se collent proprement dans les discussions Messenger aussi. Les vendeurs mettent aussi une ligne en gras en haut de leurs annonces Marketplace pour que le titre se remarque.</p>
       </div>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Quelles polices fonctionneront dans votre publication ?</h2>
-    <p class="mt-4 leading-7 text-gray-700">La plupart de ces polices fonctionneront dans votre publication. Facebook a bloqué certains caractères fantaisie, donc quelques styles peuvent ne pas s'afficher correctement. Vous pouvez facilement tester un style en le mettant dans votre publication et en voyant s'il fonctionne. Pour votre nom de profil, Facebook peut vous demander de confirmer le changement, alors choisissez un style qui reste lisible.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Pourquoi certaines lettres s'affichent en cases sur Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">Les cases vides veulent dire que le téléphone du lecteur n'a pas ce caractère Unicode. Les anciens téléphones perdent d'abord les fancy. Le gras, l'italique, les lettres cerclées et blue box sont sûrs sur presque tous les appareils, alors utilisez-les quand votre publication est pour tout le monde. Gardez les styles très décoratifs pour votre propre profil, où vous pouvez vérifier leur rendu.</p>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Autres outils</h2>
-    <p class="mt-4 leading-7 text-gray-700">Découvrez d'autres de nos outils populaires.</p>
+    <p class="mt-4 leading-7 text-gray-700">Découvrez plus de nos outils populaires.</p>
     <div class="mt-5 flex flex-wrap gap-3">
       <a href="/fr/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Polices Instagram</a>
       <a href="/fr/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Créateur de bio esthétique</a>
@@ -171,6 +173,7 @@ const faq = [
   </section>
 
 </article>
+
 
   <FaqSection lang="fr" heading="FAQ – Polices Facebook" items={faq} />
 </FacebookFontsPage>

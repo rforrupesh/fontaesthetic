@@ -4,12 +4,12 @@ import FaqSection from '../components/FaqSection.astro';
 
 
 const faq = [
-  { question: 'How can I change the font on my Facebook post?', answer: 'You can use our Facebook Fonts Generator to change the font on your post. Just type your text, copy a stylish style and paste it in your post, status or story.' },
-  { question: 'Can I use Facebook fonts in my profile name?', answer: 'Yes, you can use fancy text in your profile name. Keep it simple and readable so your friends can find you easily in search. Facebook name rules may reject some fancy characters, so test it before saving.' },
-  { question: 'Is the Facebook Fonts Generator free to use?', answer: 'Yes, the Facebook Fonts Generator is completely free to use. You don\'t have to pay any money in order to start creating stylish text with it.' },
-  { question: 'Can I copy and paste fancy text in my Facebook comment?', answer: 'Yes, you can copy any font style from this page and paste it in your comment, post, group or Messenger chat wherever you want to use it.' },
-  { question: 'How can I get a cursive font for Facebook?', answer: 'You can pick a cursive or script style from the list above. Just copy it and paste it in your post or comment.' },
-  { question: 'Why do some Facebook fonts show as boxes on my phone?', answer: 'Some phones do not support every Unicode character set. If you see boxes, pick a simpler style like bold or italic.' },
+  { question: 'How do I make bold text on a Facebook post?', answer: 'Facebook has no bold button for posts, so type your line in the tool above, copy the Bold style and paste it into your post. The letters stay bold because they are Unicode characters, not formatting.' },
+  { question: 'Can I put a stylish name on my Facebook profile?', answer: 'Yes, fancy letters work in a profile name for most people. Facebook name rules can reject some symbols, and name changes are limited, so first test the style in a post or comment before you save it as your name.' },
+  { question: 'Do these fonts work in Facebook comments and Messenger?', answer: 'Yes. The same copied text works in comments, group posts, page posts and Messenger chats, because all of them accept Unicode characters.' },
+  { question: 'Is this Facebook font generator free?', answer: 'Yes, it is fully free with no sign-up and no app to install. Everything runs in your browser, so you can make as many styles as you want.' },
+  { question: 'Which font looks best for a Facebook bio or intro?', answer: 'Cursive and small caps look clean in the intro line under your name. Keep it short, one fancy line is enough, and leave the rest in normal letters so visitors can read it fast.' },
+  { question: 'Why do fancy letters turn into boxes on Facebook?', answer: 'The phone or computer reading your post does not have that Unicode character. Pick a common style like bold, italic or circled letters, those show correctly on almost every device.' },
 ];
 
 ---
@@ -21,22 +21,22 @@ const faq = [
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
         <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebook Fonts Copy and Paste</h2>
-        <p class="mt-4 leading-7 text-gray-700">Our <strong>Facebook Fonts Generator</strong> tool makes it easy to generate fancy text for your Facebook posts, comments and profile name for free. With just one click, you can copy and paste stylish text wherever you want. The tool also allows you to generate unlimited <strong>Facebook post fonts</strong> for your status, story and reel captions by using our <a href="/" class="font-semibold text-violet-700 underline">copy and paste fonts</a>.</p>
+        <p class="mt-4 leading-7 text-gray-700">Facebook gives you one plain font for everything. Our <strong>Facebook Fonts Generator</strong> fixes that. Type your post, status or name once, and the tool turns it into bold, cursive, blue box and many more styles you can copy and paste anywhere on Facebook. No app, no sign-up, and it works the same on phone and computer.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fonts-generator-preview.webp" alt="Facebook fonts generator showing fancy post fonts to copy and paste" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Facebook fonts generator with bold and cursive styles to copy and paste" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>What Is a Facebook Fonts Generator?</h2>
-    <p class="mt-4 leading-7 text-gray-700">A tool that changes normal letters into stylish Unicode characters is known as a Facebook Fonts Generator. These characters are part of the Unicode table. These fancy texts can be used at places where Facebook does not allow you to format your text, like your intro, bio and cover photo caption.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>How to Make Bold and Italic Text on Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">There is no bold or italic button in a Facebook post, comment or bio. That is why people search for a font generator. The trick is simple. These styles are not real fonts at all. They are Unicode characters that already look bold, italic or decorative, so Facebook shows them exactly as you paste them.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">Text Fonts or Text Symbols?</h3>
-    <p class="mt-3 leading-7 text-gray-700">These stylish characters are not actual fonts. They are separate Unicode characters that only look like a font. That is why you can copy them directly, and the design will go with your text.</p>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Why the Style Stays After Pasting</h3>
+    <p class="mt-3 leading-7 text-gray-700">Normal formatting gets removed when you paste text into Facebook. Unicode letters do not, because the design is part of the character itself. Your friends see the same fancy text on their feed, in your group post and even in Messenger.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">Font Styles You Can Copy</h3>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Popular Styles for Posts and Comments</h3>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
         <h4 class="font-bold text-gray-900"><a href="/bold/" class="font-semibold text-violet-700 underline">Bold</a> and Italic Fonts</h4>
@@ -84,19 +84,19 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <div class="grid items-start gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>How to Change Font on Facebook?</h2>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>How to Change Your Font Style on Facebook</h2>
 
-        <h3 class="mt-6 font-bold text-gray-900">1. Type Your Text</h3>
-        <p class="mt-2 leading-7 text-gray-700">Enter your name or post line in the box above to generate text styles.</p>
+        <h3 class="mt-6 font-bold text-gray-900">1. Write Your Post or Name</h3>
+        <p class="mt-2 leading-7 text-gray-700">Type the line you want to style in the box at the top of this page. It can be a status, a comment, a birthday wish or your profile name.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">2. Pick a Font Style</h3>
-        <p class="mt-2 leading-7 text-gray-700">The tool will generate many font variations for you. You can choose the one you are comfortable with, or mix and match two styles in a single line.</p>
+        <h3 class="mt-5 font-bold text-gray-900">2. Choose From the Live Styles</h3>
+        <p class="mt-2 leading-7 text-gray-700">Every style updates as you type. Bold is best when you want attention in the feed. Cursive and small caps look softer in a name or intro.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">3. Copy and Paste It</h3>
-        <p class="mt-2 leading-7 text-gray-700">You can copy the style directly by clicking on the copy button. After copying, paste it in your post, comment or Edit Profile name field and use it wherever you want.</p>
+        <h3 class="mt-5 font-bold text-gray-900">3. Copy and Paste on Facebook</h3>
+        <p class="mt-2 leading-7 text-gray-700">Tap the copy button next to the style you like, then paste it into your post, comment, group or Edit Profile field. That is all, the fancy look stays.</p>
       </div>
       <figure class="md:sticky md:top-6">
-        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="How to change font on Facebook by copy and paste in three steps" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Three steps to change font style on Facebook with copy and paste" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
@@ -104,54 +104,54 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Extra Features of This Font Generator</h2>
-        <p class="mt-4 leading-7 text-gray-700">Here are some features of our font generator tool that make it a unique choice.</p>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Stylish Name for Your Facebook Profile</h2>
+        <p class="mt-4 leading-7 text-gray-700">A stylish name makes your profile easy to spot in comments and friend lists. But Facebook is strict with names. Some symbols get rejected, and you cannot change your name again and again.</p>
 
-        <h3 class="mt-6 font-bold text-gray-900">Many Font Variations</h3>
-        <p class="mt-2 leading-7 text-gray-700">Another feature of our tool is the availability of many font categories. You can pick a category like bold, cursive or gothic and choose a different design for your profile, page or group name.</p>
+        <h3 class="mt-6 font-bold text-gray-900">Test the Name Before You Save It</h3>
+        <p class="mt-2 leading-7 text-gray-700">First paste the styled name in a post or comment and look at it on your phone. If every letter shows correctly and your friends can still read it, then use it in Edit Profile.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">Post Symbols</h3>
-        <p class="mt-2 leading-7 text-gray-700">Our tool allows you to add small symbols with your text by directly copying them. One or two symbols are enough to make your post, birthday wish or Messenger message look complete.</p>
+        <h3 class="mt-5 font-bold text-gray-900">Bio and Intro Line Fonts</h3>
+        <p class="mt-2 leading-7 text-gray-700">The intro line under your name is a safer place for fancy text. One cursive line with a small symbol like ♡ or ★ looks complete, and there is no name rule to worry about.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">Neat and Clean Styles</h3>
-        <p class="mt-2 leading-7 text-gray-700">Some styles are close to normal letters and easier to read. These are useful when you want a neat look for your name.</p>
+        <h3 class="mt-5 font-bold text-gray-900">Page and Group Names</h3>
+        <p class="mt-2 leading-7 text-gray-700">Page owners and group admins also use these styles in titles and announcement posts. A bold heading in a group post gets read first when members scroll.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Examples of font variations and post symbols for a profile" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Stylish name and bio font examples for a Facebook profile" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Where to Use Facebook Fonts?</h2>
-    <p class="mt-4 leading-7 text-gray-700">These font styles can be used for several purposes. Some of the major ones include the following. You can also use them on your Facebook page, in groups and on Marketplace listings. The same text also works on other social networks like WhatsApp, Instagram and X.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Where People Use Fancy Fonts on Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">The same copied text works almost everywhere on Facebook. These are the places people use it most. It also works on WhatsApp, Instagram and X if you want the same style there.</p>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Facebook Posts</h3>
-        <p class="mt-3 leading-7 text-gray-700">You can use these fonts in your post to give it a decorated look. Keep one line fancy and the rest simple, so people can read it easily. It works well for status updates, quotes and birthday posts.</p>
-      </div>
-
-      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Profile Name</h3>
-        <p class="mt-3 leading-7 text-gray-700">Similarly, you can use these fonts to create a different profile name. This gives your profile its own identity. You can also style your intro line and the name on your page.</p>
+        <h3 class="text-lg font-bold text-gray-900">Posts and Status Updates</h3>
+        <p class="mt-3 leading-7 text-gray-700">A bold first line stops the scroll in the feed. Quotes, birthday posts and good morning status lines look better with one fancy line and the rest plain.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
         <h3 class="text-lg font-bold text-gray-900">Comments</h3>
-        <p class="mt-3 leading-7 text-gray-700">You can use bold text in your comment to draw attention to the important point. This helps your comment stand out while people are scrolling through their feed.</p>
+        <p class="mt-3 leading-7 text-gray-700">In a long comment section, styled text stands out. People use it for wishes, congratulations and funny replies on viral posts.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Pages and Groups</h3>
-        <p class="mt-3 leading-7 text-gray-700">You can use cursive text in your page or group post to give it a soft and fun look. It is also useful for group announcements, page posts and event names.</p>
+        <h3 class="text-lg font-bold text-gray-900">Stories and Reel Captions</h3>
+        <p class="mt-3 leading-7 text-gray-700">Short cursive lines suit story text and reel captions. Keep them short, because long fancy lines are hard to read on a small screen.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Messenger and Marketplace</h3>
+        <p class="mt-3 leading-7 text-gray-700">The styles paste cleanly into Messenger chats too. Sellers also put a bold line at the top of Marketplace listings so the title gets noticed.</p>
       </div>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Which Fonts Will Work in Your Post?</h2>
-    <p class="mt-4 leading-7 text-gray-700">Most of these fonts will work in your post. Facebook has blocked some fancy characters, so a few styles may not appear properly. You can easily test a style by putting it in your post and seeing if it works. For your profile name, Facebook may ask you to confirm the change, so pick a style that stays readable.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Why Some Letters Show as Boxes on Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">Empty boxes mean the reader's phone does not have that Unicode character. Old phones miss the fancy ones first. Bold, italic, circled and blue box letters are safe on almost every device, so use those when your post is for everyone. Save the heavy decorative styles for your own profile, where you can check how they look.</p>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">

@@ -5,12 +5,12 @@ import FaqSection from '../../components/FaqSection.astro';
 
 
 const faq = [
-  { question: 'كيف يمكنني تغيير الخط في منشوري على فيسبوك؟', answer: 'يمكنك استخدام مولّد خطوط فيسبوك لتغيير الخط في منشورك. اكتب نصك، وانسخ نمطًا أنيقًا، ثم الصقه في منشورك أو حالتك أو قصتك.' },
-  { question: 'هل يمكنني استخدام خطوط فيسبوك في اسم ملفي الشخصي؟', answer: 'نعم، يمكنك استخدام النص المزخرف في اسم ملفك الشخصي. اجعله بسيطًا وسهل القراءة حتى يجدك أصدقاؤك بسهولة في البحث. قد ترفض قواعد أسماء فيسبوك بعض الأحرف المزخرفة، لذا جرّبه قبل الحفظ.' },
-  { question: 'هل مولّد خطوط فيسبوك مجاني؟', answer: 'نعم، مولّد خطوط فيسبوك مجاني تمامًا. لا تحتاج إلى دفع أي مال لبدء إنشاء نص أنيق به.' },
-  { question: 'هل يمكنني نسخ النص المزخرف ولصقه في تعليقي على فيسبوك؟', answer: 'نعم، يمكنك نسخ أي نمط خط من هذه الصفحة ولصقه في تعليقك أو منشورك أو مجموعتك أو محادثة Messenger أينما تريد استخدامه.' },
-  { question: 'كيف يمكنني الحصول على خط متصل لفيسبوك؟', answer: 'يمكنك اختيار نمط متصل أو مخطوط من القائمة أعلاه. انسخه والصقه في منشورك أو تعليقك.' },
-  { question: 'لماذا تظهر بعض خطوط فيسبوك كمربعات على هاتفي؟', answer: 'بعض الهواتف لا تدعم كل مجموعات أحرف Unicode. إذا رأيت مربعات، اختر نمطًا أبسط مثل العريض أو المائل.' },
+  { question: 'كيف أجعل النص عريضًا في منشور فيسبوك؟', answer: 'لا يوجد في فيسبوك زر للنص العريض في المنشورات، لذا اكتب سطرك في الأداة أعلاه وانسخ النمط العريض والصقه في منشورك. تبقى الحروف عريضة لأنها رموز Unicode وليست تنسيقًا.' },
+  { question: 'هل يمكنني وضع اسم أنيق على ملفي الشخصي في فيسبوك؟', answer: 'نعم، تعمل الحروف المزخرفة في اسم الملف الشخصي لدى معظم الناس. قد ترفض قواعد أسماء فيسبوك بعض الرموز، وتغيير الاسم محدود، لذا جرّب النمط أولًا في منشور أو تعليق قبل حفظه كاسمك.' },
+  { question: 'هل تعمل هذه الخطوط في تعليقات فيسبوك وماسنجر؟', answer: 'نعم. يعمل النص المنسوخ نفسه في التعليقات ومنشورات المجموعات ومنشورات الصفحات ومحادثات ماسنجر، لأنها جميعًا تقبل رموز Unicode.' },
+  { question: 'هل مولّد خطوط فيسبوك هذا مجاني؟', answer: 'نعم، إنه مجاني تمامًا وبدون تسجيل وبدون تطبيق لتثبيته. كل شيء يعمل في متصفحك، لذا يمكنك صنع أنماط كثيرة كما تريد.' },
+  { question: 'ما الخط الأجمل لنبذة فيسبوك أو سطر التعريف؟', answer: 'يبدو الخط المتصل والحروف الصغيرة نظيفين في سطر التعريف تحت اسمك. اجعله قصيرًا، فسطر مزخرف واحد يكفي، واترك الباقي بحروف عادية حتى يقرأه الزوار بسرعة.' },
+  { question: 'لماذا تتحول الحروف المزخرفة إلى مربعات على فيسبوك؟', answer: 'الهاتف أو الكمبيوتر الذي يقرأ منشورك لا يحتوي على رمز Unicode ذلك. اختر نمطًا شائعًا مثل العريض أو المائل أو الحروف داخل دوائر، فهي تظهر بشكل صحيح على كل الأجهزة تقريبًا.' },
 ];
 
 ---
@@ -21,26 +21,26 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>خطوط فيسبوك للنسخ واللصق</h2>
-        <p class="mt-4 leading-7 text-gray-700">أداة <strong>مولّد خطوط فيسبوك</strong> تجعل إنشاء نص مزخرف لمنشوراتك وتعليقاتك واسم ملفك الشخصي على فيسبوك مجانًا أمرًا سهلًا. بنقرة واحدة فقط، يمكنك نسخ نص أنيق ولصقه أينما تريد. تتيح لك الأداة أيضًا إنشاء <strong>خطوط منشورات فيسبوك</strong> غير محدودة لحالتك وقصتك وتعليقات الريلز باستخدام <a href="/ar/" class="font-semibold text-violet-700 underline">خطوط النسخ واللصق</a> لدينا.</p>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>خطوط فيسبوك نسخ ولصق</h2>
+        <p class="mt-4 leading-7 text-gray-700">يمنحك فيسبوك خطًا عاديًا واحدًا لكل شيء. أداتنا <strong>مولّد خطوط فيسبوك</strong> تحل هذه المشكلة. اكتب منشورك أو حالتك أو اسمك مرة واحدة، وستحوله الأداة إلى أنماط عريضة ومتصلة ومربعات زرقاء وأنماط كثيرة أخرى يمكنك نسخها ولصقها في أي مكان على فيسبوك. بدون تطبيق وبدون تسجيل، ويعمل بنفس الطريقة على الهاتف والكمبيوتر.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fonts-generator-preview.webp" alt="مولّد خطوط فيسبوك يعرض خطوط منشورات مزخرفة للنسخ واللصق" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="مولّد خطوط فيسبوك بأنماط عريضة ومتصلة للنسخ واللصق" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ما هو مولّد خطوط فيسبوك؟</h2>
-    <p class="mt-4 leading-7 text-gray-700">الأداة التي تحوّل الحروف العادية إلى أحرف Unicode أنيقة تُعرف باسم مولّد خطوط فيسبوك. هذه الأحرف جزء من جدول Unicode. ويمكن استخدام هذه النصوص المزخرفة في الأماكن التي لا يسمح لك فيها فيسبوك بتنسيق نصك، مثل نبذتك وسيرتك الذاتية وتعليق صورة الغلاف.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>كيف تصنع نصًا عريضًا ومائلًا على فيسبوك</h2>
+    <p class="mt-4 leading-7 text-gray-700">لا يوجد زر للنص العريض أو المائل في منشور فيسبوك أو تعليقه أو نبذته. لهذا يبحث الناس عن مولّد خطوط. الحيلة بسيطة. هذه الأنماط ليست خطوطًا حقيقية أصلًا. إنها رموز Unicode تبدو عريضة أو مائلة أو مزخرفة من الأساس، لذا يعرضها فيسبوك كما تلصقها تمامًا.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">خطوط نصية أم رموز نصية؟</h3>
-    <p class="mt-3 leading-7 text-gray-700">هذه الأحرف الأنيقة ليست خطوطًا حقيقية. إنها أحرف Unicode منفصلة تبدو فقط مثل الخط. لهذا يمكنك نسخها مباشرة، وسينتقل التصميم مع نصك.</p>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">لماذا يبقى النمط بعد اللصق</h3>
+    <p class="mt-3 leading-7 text-gray-700">يُحذف التنسيق العادي عند لصق النص في فيسبوك. أما حروف Unicode فلا، لأن التصميم جزء من الرمز نفسه. يرى أصدقاؤك النص المزخرف نفسه في صفحتهم الرئيسية وفي منشور مجموعتك وحتى في ماسنجر.</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">أنماط خطوط يمكنك نسخها</h3>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">أنماط شائعة للمنشورات والتعليقات</h3>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ar/bold/" class="font-semibold text-violet-700 underline">الخط العريض</a> والمائل</h4>
+        <h4 class="font-bold text-gray-900"><a href="/ar/bold/" class="font-semibold text-violet-700 underline">العريض</a> والمائل</h4>
         <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -56,19 +56,19 @@ const faq = [
         <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ar/gothic-font/" class="font-semibold text-violet-700 underline">خط الفراكتور</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/ar/gothic-font/" class="font-semibold text-violet-700 underline">خط فراكتور</a></h4>
         <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ar/underline/" class="font-semibold text-violet-700 underline">خطوط تحتها خط</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/ar/underline/" class="font-semibold text-violet-700 underline">الخطوط المسطرة</a></h4>
         <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ar/strikethrough/" class="font-semibold text-violet-700 underline">خطوط يتوسطها خط</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/ar/strikethrough/" class="font-semibold text-violet-700 underline">الخطوط المشطوبة</a></h4>
         <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ar/upside-down-text/" class="font-semibold text-violet-700 underline">خطوط مقلوبة</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/ar/upside-down-text/" class="font-semibold text-violet-700 underline">الخطوط المقلوبة</a></h4>
         <p class="mt-2 text-gray-700">ǝɯɐu</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -76,7 +76,7 @@ const faq = [
         <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ar/symbols/" class="font-semibold text-violet-700 underline">الرموز</a> وخطوط الإيموجي</h4>
+        <h4 class="font-bold text-gray-900"><a href="/ar/symbols/" class="font-semibold text-violet-700 underline">الرموز</a> والإيموجي</h4>
         <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
       </div>
     </div>
@@ -85,19 +85,19 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <div class="grid items-start gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>كيف تغيّر الخط على فيسبوك؟</h2>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>كيف تغيّر نمط خطك على فيسبوك</h2>
 
-        <h3 class="mt-6 font-bold text-gray-900">1. اكتب نصك</h3>
-        <p class="mt-2 leading-7 text-gray-700">أدخل اسمك أو سطر منشورك في المربع أعلاه لإنشاء أنماط النص.</p>
+        <h3 class="mt-6 font-bold text-gray-900">١. اكتب منشورك أو اسمك</h3>
+        <p class="mt-2 leading-7 text-gray-700">اكتب السطر الذي تريد تزخرفه في المربع أعلى هذه الصفحة. يمكن أن يكون حالة أو تعليقًا أو تهنئة بعيد ميلاد أو اسم ملفك الشخصي.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">2. اختر نمط الخط</h3>
-        <p class="mt-2 leading-7 text-gray-700">ستنشئ الأداة العديد من أشكال الخطوط لك. يمكنك اختيار الشكل الذي يناسبك، أو مزج نمطين في سطر واحد.</p>
+        <h3 class="mt-5 font-bold text-gray-900">٢. اختر من الأنماط المباشرة</h3>
+        <p class="mt-2 leading-7 text-gray-700">يتحدث كل نمط أثناء الكتابة. العريض هو الأفضل عندما تريد لفت الانتباه في الصفحة الرئيسية. ويبدو الخط المتصل والحروف الصغيرة ألطف في الاسم أو سطر التعريف.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">3. انسخه والصقه</h3>
-        <p class="mt-2 leading-7 text-gray-700">يمكنك نسخ النمط مباشرة بالنقر على زر النسخ. بعد النسخ، الصقه في منشورك أو تعليقك أو حقل الاسم في تعديل الملف الشخصي واستخدمه أينما تريد.</p>
+        <h3 class="mt-5 font-bold text-gray-900">٣. انسخ والصق على فيسبوك</h3>
+        <p class="mt-2 leading-7 text-gray-700">اضغط زر النسخ بجانب النمط الذي يعجبك، ثم الصقه في منشورك أو تعليقك أو مجموعتك أو حقل تعديل الملف الشخصي. هذا كل شيء، وسيبقى المظهر المزخرف.</p>
       </div>
       <figure class="md:sticky md:top-6">
-        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="كيف تغيّر الخط على فيسبوك بالنسخ واللصق في ثلاث خطوات" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="ثلاث خطوات لتغيير نمط الخط على فيسبوك بالنسخ واللصق" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
@@ -105,54 +105,54 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ميزات إضافية في مولّد الخطوط هذا</h2>
-        <p class="mt-4 leading-7 text-gray-700">إليك بعض ميزات أداة مولّد الخطوط لدينا التي تجعلها خيارًا فريدًا.</p>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>اسم أنيق لملفك الشخصي على فيسبوك</h2>
+        <p class="mt-4 leading-7 text-gray-700">الاسم الأنيق يجعل ملفك الشخصي سهل الملاحظة في التعليقات وقوائم الأصدقاء. لكن فيسبوك صارم مع الأسماء. تُرفض بعض الرموز، ولا يمكنك تغيير اسمك مرارًا وتكرارًا.</p>
 
-        <h3 class="mt-6 font-bold text-gray-900">أشكال خطوط كثيرة</h3>
-        <p class="mt-2 leading-7 text-gray-700">ميزة أخرى في أداتنا هي توفر فئات خطوط كثيرة. يمكنك اختيار فئة مثل العريض أو المتصل أو القوطي واختيار تصميم مختلف لملفك الشخصي أو صفحتك أو اسم مجموعتك.</p>
+        <h3 class="mt-6 font-bold text-gray-900">جرّب الاسم قبل حفظه</h3>
+        <p class="mt-2 leading-7 text-gray-700">الصق الاسم المزخرف أولًا في منشور أو تعليق وانظر إليه على هاتفك. إذا ظهر كل حرف بشكل صحيح وما زال أصدقاؤك يستطيعون قراءته، فاستخدمه في تعديل الملف الشخصي.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">رموز المنشورات</h3>
-        <p class="mt-2 leading-7 text-gray-700">تتيح لك أداتنا إضافة رموز صغيرة مع نصك بنسخها مباشرة. رمز واحد أو رمزان يكفيان لجعل منشورك أو تهنئة عيد ميلاد أو رسالة Messenger تبدو مكتملة.</p>
+        <h3 class="mt-5 font-bold text-gray-900">خطوط النبذة وسطر التعريف</h3>
+        <p class="mt-2 leading-7 text-gray-700">سطر التعريف تحت اسمك مكان أكثر أمانًا للنص المزخرف. سطر واحد بالخط المتصل مع رمز صغير مثل ♡ أو ★ يبدو مكتملًا، ولا توجد قاعدة أسماء تقلق بشأنها.</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">أنماط أنيقة ونظيفة</h3>
-        <p class="mt-2 leading-7 text-gray-700">بعض الأنماط قريبة من الحروف العادية وأسهل في القراءة. وهي مفيدة عندما تريد مظهرًا أنيقًا لاسمك.</p>
+        <h3 class="mt-5 font-bold text-gray-900">أسماء الصفحات والمجموعات</h3>
+        <p class="mt-2 leading-7 text-gray-700">يستخدم أصحاب الصفحات ومسؤولو المجموعات هذه الأنماط أيضًا في العناوين ومنشورات الإعلانات. العنوان العريض في منشور المجموعة يُقرأ أولًا عندما يتصفح الأعضاء.</p>
       </div>
       <figure>
-        <img src="/images/facebook-fancy-fonts-examples.webp" alt="أمثلة على أشكال الخطوط ورموز المنشورات للملف الشخصي" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="أمثلة على اسم أنيق وخطوط نبذة لملف فيسبوك الشخصي" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>أين تستخدم خطوط فيسبوك؟</h2>
-    <p class="mt-4 leading-7 text-gray-700">يمكن استخدام أنماط الخطوط هذه لأغراض عديدة. ومن أهمها ما يلي. يمكنك أيضًا استخدامها على صفحة فيسبوك الخاصة بك، وفي المجموعات، وفي قوائم Marketplace. والنص نفسه يعمل أيضًا على شبكات اجتماعية أخرى مثل واتساب وإنستغرام وX.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>أين يستخدم الناس الخطوط المزخرفة على فيسبوك</h2>
+    <p class="mt-4 leading-7 text-gray-700">يعمل النص المنسوخ نفسه في كل مكان تقريبًا على فيسبوك. هذه هي الأماكن التي يستخدمه فيها الناس أكثر. ويعمل أيضًا على واتساب وإنستغرام وX إذا أردت النمط نفسه هناك.</p>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">منشورات فيسبوك</h3>
-        <p class="mt-3 leading-7 text-gray-700">يمكنك استخدام هذه الخطوط في منشورك لإعطائه مظهرًا مزخرفًا. اجعل سطرًا واحدًا مزخرفًا وبقية النص بسيطة، حتى يقرأه الناس بسهولة. وهو يعمل جيدًا لتحديثات الحالة والاقتباسات ومنشورات أعياد الميلاد.</p>
-      </div>
-
-      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">اسم الملف الشخصي</h3>
-        <p class="mt-3 leading-7 text-gray-700">وبالمثل، يمكنك استخدام هذه الخطوط لإنشاء اسم ملف شخصي مختلف. وهذا يعطي ملفك الشخصي هويته الخاصة. يمكنك أيضًا تزيين سطر نبذتك والاسم على صفحتك.</p>
+        <h3 class="text-lg font-bold text-gray-900">المنشورات وتحديثات الحالة</h3>
+        <p class="mt-3 leading-7 text-gray-700">السطر الأول العريض يوقف التمرير في الصفحة الرئيسية. تبدو الاقتباسات ومنشورات عيد الميلاد وسطور حالة صباح الخير أجمل بسطر مزخرف واحد والباقي عادي.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
         <h3 class="text-lg font-bold text-gray-900">التعليقات</h3>
-        <p class="mt-3 leading-7 text-gray-700">يمكنك استخدام النص العريض في تعليقك للفت الانتباه إلى النقطة المهمة. وهذا يساعد تعليقك على الظهور بينما يتصفح الناس خلاصتهم.</p>
+        <p class="mt-3 leading-7 text-gray-700">في قسم تعليقات طويل، يبرز النص المزخرف. يستخدمه الناس للتهاني والمباركات والردود المضحكة على المنشورات المنتشرة.</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">الصفحات والمجموعات</h3>
-        <p class="mt-3 leading-7 text-gray-700">يمكنك استخدام النص المتصل في منشور صفحتك أو مجموعتك لإعطائه مظهرًا ناعمًا وممتعًا. وهو مفيد أيضًا لإعلانات المجموعات ومنشورات الصفحات وأسماء المناسبات.</p>
+        <h3 class="text-lg font-bold text-gray-900">القصص وتعليقات الريلز</h3>
+        <p class="mt-3 leading-7 text-gray-700">السطور القصيرة بالخط المتصل تناسب نص القصة وتعليقات الريلز. اجعلها قصيرة، لأن السطور المزخرفة الطويلة صعبة القراءة على شاشة صغيرة.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">ماسنجر وماركت بليس</h3>
+        <p class="mt-3 leading-7 text-gray-700">تُلصق الأنماط بشكل نظيف في محادثات ماسنجر أيضًا. ويضع البائعون سطرًا عريضًا أعلى إعلانات ماركت بليس حتى يُلاحظ العنوان.</p>
       </div>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ما الخطوط التي ستعمل في منشورك؟</h2>
-    <p class="mt-4 leading-7 text-gray-700">معظم هذه الخطوط ستعمل في منشورك. لقد حظر فيسبوك بعض الأحرف المزخرفة، لذا قد لا تظهر بعض الأنماط بشكل صحيح. يمكنك بسهولة اختبار نمط بوضعه في منشورك ورؤية ما إذا كان يعمل. وبالنسبة لاسم ملفك الشخصي، قد يطلب منك فيسبوك تأكيد التغيير، لذا اختر نمطًا يبقى سهل القراءة.</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>لماذا تظهر بعض الحروف كمربعات على فيسبوك</h2>
+    <p class="mt-4 leading-7 text-gray-700">المربعات الفارغة تعني أن هاتف القارئ لا يحتوي على رمز Unicode ذلك. الهواتف القديمة تفقد الرموز المزخرفة أولًا. الحروف العريضة والمائلة وداخل الدوائر والمربعات الزرقاء آمنة على كل الأجهزة تقريبًا، فاستخدمها عندما يكون منشورك للجميع. واحتفظ بالأنماط المزخرفة الثقيلة لملفك الشخصي، حيث يمكنك التحقق من شكلها.</p>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">

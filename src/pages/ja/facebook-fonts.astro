@@ -5,12 +5,12 @@ import FaqSection from '../../components/FaqSection.astro';
 
 
 const faq = [
-  { question: 'Facebookの投稿のフォントはどうやって変えますか？', answer: 'Facebookフォントジェネレーターを使えば、投稿のフォントを変えられます。テキストを入力して、おしゃれなスタイルをコピーし、投稿、ステータス、ストーリーに貼り付けてください。' },
-  { question: 'プロフィール名にFacebookフォントを使えますか？', answer: 'はい、プロフィール名におしゃれなテキストを使えます。友達が検索で簡単に見つけられるように、シンプルで読みやすくしておきましょう。Facebookの名前のルールで一部の装飾文字が拒否されることがあるので、保存する前にテストしてください。' },
-  { question: 'Facebookフォントジェネレーターは無料ですか？', answer: 'はい、Facebookフォントジェネレーターは完全に無料で使えます。おしゃれなテキストを作り始めるのにお金はかかりません。' },
-  { question: 'Facebookのコメントにおしゃれなテキストをコピー＆ペーストできますか？', answer: 'はい、このページのどのフォントスタイルもコピーして、コメント、投稿、グループ、Messengerのチャットなど使いたい場所に貼り付けられます。' },
-  { question: 'Facebook用の筆記体フォントはどうやって手に入れますか？', answer: '上のリストから筆記体やスクリプトのスタイルを選べます。コピーして投稿やコメントに貼り付けてください。' },
-  { question: '一部のFacebookフォントがスマホで四角く表示されるのはなぜですか？', answer: '一部のスマホはすべてのUnicode文字に対応していません。四角く見えたら、太字や斜体などシンプルなスタイルを選んでください。' },
+  { question: 'Facebookの投稿で太字にするにはどうすればいいですか？', answer: 'Facebookの投稿には太字ボタンがないので、上のツールに文章を入力して、太字スタイルをコピーして投稿に貼り付けてください。文字は書式ではなくUnicode文字なので、太字のまま残ります。' },
+  { question: 'Facebookのプロフィールにおしゃれな名前を付けられますか？', answer: 'はい、ほとんどの人にとって、プロフィール名に装飾文字を使うことができます。Facebookの名前のルールで一部の記号が拒否されることがあり、名前の変更にも制限があるので、名前として保存する前に、まず投稿やコメントでスタイルを試してください。' },
+  { question: 'これらのフォントはFacebookのコメントやMessengerでも使えますか？', answer: 'はい。コピーした同じテキストは、コメント、グループの投稿、ページの投稿、Messengerのチャットでも使えます。すべてUnicode文字を受け付けるからです。' },
+  { question: 'このFacebookフォントジェネレーターは無料ですか？', answer: 'はい、登録もアプリのインストールも不要で、完全に無料です。すべてブラウザで動作するので、好きなだけスタイルを作れます。' },
+  { question: 'Facebookのプロフィールや自己紹介にはどのフォントが一番合いますか？', answer: '筆記体とスモールキャップスは、名前の下の自己紹介の行にきれいに収まります。短く保ち、装飾は1行だけにして、残りは普通の文字にすると、訪問者がすぐに読めます。' },
+  { question: 'なぜ装飾文字がFacebookで四角になってしまうのですか？', answer: '投稿を読むスマートフォンやコンピューターに、そのUnicode文字がないからです。太字、斜体、丸文字のような一般的なスタイルを選んでください。ほぼすべてのデバイスで正しく表示されます。' },
 ];
 
 ---
@@ -22,22 +22,22 @@ const faq = [
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
         <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookフォントのコピー＆ペースト</h2>
-        <p class="mt-4 leading-7 text-gray-700">私たちの<strong>Facebookフォントジェネレーター</strong>を使えば、Facebookの投稿、コメント、プロフィール名用のおしゃれなテキストを無料で簡単に作れます。ワンクリックで、おしゃれなテキストを好きな場所にコピー＆ペーストできます。このツールでは、<a href="/ja/" class="font-semibold text-violet-700 underline">コピー＆ペーストフォント</a>を使って、ステータス、ストーリー、リールのキャプション用に<strong>Facebook投稿用フォント</strong>を無制限に作ることもできます。</p>
+        <p class="mt-4 leading-7 text-gray-700">Facebookでは、すべてに1つのシンプルなフォントしか使えません。私たちの<strong>Facebookフォントジェネレーター</strong>がそれを解決します。投稿、ステータス、名前を一度入力すると、ツールが太字、筆記体、ブルーボックスなど、Facebookのどこにでもコピー＆ペーストできる多くのスタイルに変換します。アプリも登録も不要で、スマートフォンでもコンピューターでも同じように使えます。</p>
       </div>
       <figure>
-        <img src="/images/facebook-fonts-generator-preview.webp" alt="コピー＆ペーストできるおしゃれな投稿用フォントを表示するFacebookフォントジェネレーター" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="太字と筆記体のスタイルをコピー＆ペーストできるFacebookフォントジェネレーター" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookフォントジェネレーターとは？</h2>
-    <p class="mt-4 leading-7 text-gray-700">普通の文字をおしゃれなUnicode文字に変えるツールをFacebookフォントジェネレーターと呼びます。これらの文字はUnicode表の一部です。このおしゃれなテキストは、Facebookでテキストの書式設定ができない場所、たとえば自己紹介、プロフィール文、カバー写真のキャプションでも使えます。</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookで太字と斜体のテキストを作る方法</h2>
+    <p class="mt-4 leading-7 text-gray-700">Facebookの投稿、コメント、プロフィールには、太字や斜体のボタンがありません。だから人々はフォントジェネレーターを探します。仕組みはシンプルです。これらのスタイルは本物のフォントではありません。すでに太字、斜体、装飾的に見えるUnicode文字なので、Facebookは貼り付けたそのままの姿で表示します。</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">テキストフォント、それともテキスト記号？</h3>
-    <p class="mt-3 leading-7 text-gray-700">これらのおしゃれな文字は本物のフォントではありません。フォントのように見えるだけの、別のUnicode文字です。だから直接コピーでき、デザインがテキストと一緒に付いていきます。</p>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">貼り付けた後もスタイルが残る理由</h3>
+    <p class="mt-3 leading-7 text-gray-700">普通の書式は、Facebookにテキストを貼り付けると取り除かれます。Unicode文字はそうではありません。デザインが文字そのものの一部だからです。友達は、フィードでも、グループの投稿でも、Messengerでも、同じ装飾テキストを見ます。</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">コピーできるフォントスタイル</h3>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">投稿とコメントに人気のスタイル</h3>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
         <h4 class="font-bold text-gray-900"><a href="/ja/bold/" class="font-semibold text-violet-700 underline">太字</a>と斜体フォント</h4>
@@ -56,7 +56,7 @@ const faq = [
         <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/ja/gothic-font/" class="font-semibold text-violet-700 underline">フラクトゥールフォント</a></h4>
+        <h4 class="font-bold text-gray-900"><a href="/ja/gothic-font/" class="font-semibold text-violet-700 underline">Frakturフォント</a></h4>
         <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -85,19 +85,19 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <div class="grid items-start gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookでフォントを変える方法は？</h2>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookでフォントスタイルを変更する方法</h2>
 
-        <h3 class="mt-6 font-bold text-gray-900">1. テキストを入力する</h3>
-        <p class="mt-2 leading-7 text-gray-700">名前や投稿の一文を上のボックスに入力して、テキストスタイルを作りましょう。</p>
+        <h3 class="mt-6 font-bold text-gray-900">1. 投稿や名前を書く</h3>
+        <p class="mt-2 leading-7 text-gray-700">このページの上部のボックスに、装飾したい行を入力してください。ステータス、コメント、誕生日のお祝い、プロフィール名など、どれでも大丈夫です。</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">2. フォントスタイルを選ぶ</h3>
-        <p class="mt-2 leading-7 text-gray-700">ツールがたくさんのフォントのバリエーションを作ります。気に入ったものを選ぶことも、1行に2つのスタイルを混ぜることもできます。</p>
+        <h3 class="mt-5 font-bold text-gray-900">2. ライブスタイルから選ぶ</h3>
+        <p class="mt-2 leading-7 text-gray-700">入力するたびに、すべてのスタイルが更新されます。フィードで注目されたいときは太字が一番です。筆記体とスモールキャップスは、名前や自己紹介で柔らかく見えます。</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">3. コピー＆ペーストする</h3>
-        <p class="mt-2 leading-7 text-gray-700">コピーボタンをクリックすれば、スタイルを直接コピーできます。コピーしたら、投稿、コメント、プロフィール編集の名前欄に貼り付けて、好きな場所で使いましょう。</p>
+        <h3 class="mt-5 font-bold text-gray-900">3. Facebookにコピー＆ペーストする</h3>
+        <p class="mt-2 leading-7 text-gray-700">気に入ったスタイルの横にあるコピーボタンをタップして、投稿、コメント、グループ、プロフィール編集の欄に貼り付けてください。それだけで、装飾された見た目が残ります。</p>
       </div>
       <figure class="md:sticky md:top-6">
-        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="3ステップのコピー＆ペーストでFacebookのフォントを変える方法" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="コピー＆ペーストでFacebookのフォントスタイルを変更する3つのステップ" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
@@ -105,54 +105,54 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>このフォントジェネレーターの追加機能</h2>
-        <p class="mt-4 leading-7 text-gray-700">私たちのフォントジェネレーターを特別な選択肢にしている機能をいくつか紹介します。</p>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookプロフィールのおしゃれな名前</h2>
+        <p class="mt-4 leading-7 text-gray-700">おしゃれな名前は、コメントや友達リストでプロフィールを見つけやすくします。でも、Facebookは名前に厳しいです。一部の記号は拒否され、名前を何度も変更することはできません。</p>
 
-        <h3 class="mt-6 font-bold text-gray-900">たくさんのフォントのバリエーション</h3>
-        <p class="mt-2 leading-7 text-gray-700">私たちのツールのもう一つの機能は、たくさんのフォントカテゴリがあることです。太字、筆記体、ゴシックなどのカテゴリを選んで、プロフィール、ページ、グループ名用に違うデザインを選べます。</p>
+        <h3 class="mt-6 font-bold text-gray-900">保存する前に名前を試す</h3>
+        <p class="mt-2 leading-7 text-gray-700">まず、装飾した名前を投稿やコメントに貼り付けて、スマートフォンで確認してください。すべての文字が正しく表示され、友達がまだ読めるなら、プロフィール編集で使ってください。</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">投稿用の記号</h3>
-        <p class="mt-2 leading-7 text-gray-700">私たちのツールでは、小さな記号を直接コピーしてテキストに付けられます。記号を1つか2つ付けるだけで、投稿、誕生日のお祝い、Messengerのメッセージが完成したように見えます。</p>
+        <h3 class="mt-5 font-bold text-gray-900">プロフィールと自己紹介の行のフォント</h3>
+        <p class="mt-2 leading-7 text-gray-700">名前の下の自己紹介の行は、装飾テキストにとってより安全な場所です。♡や★のような小さな記号を付けた筆記体の1行で完成して見え、名前のルールを心配する必要もありません。</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">きれいでシンプルなスタイル</h3>
-        <p class="mt-2 leading-7 text-gray-700">一部のスタイルは普通の文字に近く、読みやすくなっています。名前をすっきり見せたいときに便利です。</p>
+        <h3 class="mt-5 font-bold text-gray-900">ページとグループの名前</h3>
+        <p class="mt-2 leading-7 text-gray-700">ページの所有者やグループの管理者も、タイトルやお知らせの投稿にこれらのスタイルを使います。グループの投稿の太字の見出しは、メンバーがスクロールするときに最初に読まれます。</p>
       </div>
       <figure>
-        <img src="/images/facebook-fancy-fonts-examples.webp" alt="プロフィール用のフォントのバリエーションと投稿用記号の例" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Facebookプロフィールのおしゃれな名前とプロフィールフォントの例" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebookフォントはどこで使えますか？</h2>
-    <p class="mt-4 leading-7 text-gray-700">これらのフォントスタイルはいろいろな目的に使えます。主なものを次に紹介します。Facebookページ、グループ、Marketplaceの出品にも使えます。同じテキストはWhatsApp、Instagram、Xなど他のSNSでも使えます。</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>人々がFacebookで装飾フォントを使う場所</h2>
+    <p class="mt-4 leading-7 text-gray-700">コピーした同じテキストは、Facebookのほぼどこでも使えます。これらは人々が最もよく使う場所です。同じスタイルを使いたい場合は、WhatsApp、Instagram、Xでも使えます。</p>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">Facebookの投稿</h3>
-        <p class="mt-3 leading-7 text-gray-700">これらのフォントを投稿に使うと、飾り付けたような見た目になります。1行だけおしゃれにして、残りはシンプルにすると、みんなが読みやすくなります。ステータスの更新、名言、誕生日の投稿にもよく合います。</p>
-      </div>
-
-      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">プロフィール名</h3>
-        <p class="mt-3 leading-7 text-gray-700">同じように、これらのフォントで違うプロフィール名を作れます。これでプロフィールに独自の個性が出ます。自己紹介の一文やページの名前もおしゃれにできます。</p>
+        <h3 class="text-lg font-bold text-gray-900">投稿とステータスの更新</h3>
+        <p class="mt-3 leading-7 text-gray-700">太字の最初の行は、フィードのスクロールを止めます。名言、誕生日の投稿、おはようのステータスは、装飾を1行だけにして残りをシンプルにすると、より良く見えます。</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
         <h3 class="text-lg font-bold text-gray-900">コメント</h3>
-        <p class="mt-3 leading-7 text-gray-700">コメントで太字テキストを使うと、大事なポイントに注目を集められます。みんながフィードをスクロールしているときに、あなたのコメントが目立ちます。</p>
+        <p class="mt-3 leading-7 text-gray-700">長いコメント欄では、装飾されたテキストが目立ちます。人々は、お祝い、おめでとう、バイラル投稿への面白い返信に使います。</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">ページとグループ</h3>
-        <p class="mt-3 leading-7 text-gray-700">ページやグループの投稿で筆記体テキストを使うと、やわらかく楽しい見た目になります。グループのお知らせ、ページの投稿、イベント名にも便利です。</p>
+        <h3 class="text-lg font-bold text-gray-900">ストーリーとリールのキャプション</h3>
+        <p class="mt-3 leading-7 text-gray-700">短い筆記体の行は、ストーリーのテキストやリールのキャプションに合います。長い装飾の行は小さい画面で読みにくいので、短く保ってください。</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">MessengerとMarketplace</h3>
+        <p class="mt-3 leading-7 text-gray-700">スタイルはMessengerのチャットにもきれいに貼り付けられます。販売者は、タイトルが目立つように、Marketplaceの出品の上部に太字の行を置くこともあります。</p>
       </div>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>どのフォントが投稿で使えますか？</h2>
-    <p class="mt-4 leading-7 text-gray-700">これらのフォントのほとんどは投稿で使えます。Facebookは一部の装飾文字をブロックしているので、スタイルによっては正しく表示されないことがあります。スタイルを投稿に入れてみれば、使えるかどうか簡単にテストできます。プロフィール名の場合、Facebookから変更の確認を求められることがあるので、読みやすいスタイルを選びましょう。</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>一部の文字がFacebookで四角に表示される理由</h2>
+    <p class="mt-4 leading-7 text-gray-700">空の四角は、読む人のスマートフォンにそのUnicode文字がないことを意味します。古いスマートフォンは、装飾的なものから先に失います。太字、斜体、丸文字、ブルーボックスの文字は、ほぼすべてのデバイスで安全なので、投稿がみんな向けのときはそれらを使ってください。重い装飾スタイルは、見た目を確認できる自分のプロフィール用に取っておいてください。</p>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
@@ -160,7 +160,7 @@ const faq = [
     <p class="mt-4 leading-7 text-gray-700">人気のツールをさらに見つけましょう。</p>
     <div class="mt-5 flex flex-wrap gap-3">
       <a href="/ja/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Instagramフォント</a>
-      <a href="/ja/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">エステティックBioメーカー</a>
+      <a href="/ja/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">エステティックバイオメーカー</a>
       <a href="/ja/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">写真にテキストを追加</a>
       <a href="/ja/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">エステティックフォント</a>
       <a href="/ja/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">クールフォント</a>

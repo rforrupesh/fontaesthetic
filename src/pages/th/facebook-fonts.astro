@@ -5,12 +5,12 @@ import FaqSection from '../../components/FaqSection.astro';
 
 
 const faq = [
-  { question: 'ฉันจะเปลี่ยนฟอนต์ในโพสต์ Facebook ได้อย่างไร?', answer: 'คุณสามารถใช้เครื่องมือสร้างฟอนต์ Facebook ของเราเพื่อเปลี่ยนฟอนต์ในโพสต์ของคุณได้ แค่พิมพ์ข้อความ คัดลอกสไตล์สวยๆ แล้ววางลงในโพสต์ สถานะ หรือสตอรี่ของคุณ' },
-  { question: 'ฉันใช้ฟอนต์ Facebook ในชื่อโปรไฟล์ได้ไหม?', answer: 'ได้ คุณสามารถใช้ข้อความแฟนซีในชื่อโปรไฟล์ของคุณได้ ทำให้เรียบง่ายและอ่านง่าย เพื่อให้เพื่อนๆ ค้นหาคุณเจอได้ง่าย กฎชื่อของ Facebook อาจปฏิเสธอักขระแฟนซีบางตัว ดังนั้นลองทดสอบก่อนบันทึก' },
-  { question: 'เครื่องมือสร้างฟอนต์ Facebook ใช้ฟรีไหม?', answer: 'ใช่ เครื่องมือสร้างฟอนต์ Facebook ใช้ฟรีทั้งหมด คุณไม่ต้องจ่ายเงินเลยเพื่อเริ่มสร้างข้อความสวยๆ ด้วยเครื่องมือนี้' },
-  { question: 'ฉันคัดลอกและวางข้อความแฟนซีในคอมเมนต์ Facebook ได้ไหม?', answer: 'ได้ คุณสามารถคัดลอกสไตล์ฟอนต์ใดก็ได้จากหน้านี้ แล้ววางในคอมเมนต์ โพสต์ กลุ่ม หรือแชท Messenger ของคุณที่ไหนก็ได้ที่คุณต้องการใช้' },
-  { question: 'ฉันจะได้ฟอนต์ตัวเขียนสำหรับ Facebook ได้อย่างไร?', answer: 'คุณสามารถเลือกสไตล์ตัวเขียนหรือสคริปต์จากรายการด้านบนได้ แค่คัดลอกแล้ววางในโพสต์หรือคอมเมนต์ของคุณ' },
-  { question: 'ทำไมฟอนต์ Facebook บางตัวแสดงเป็นกล่องบนโทรศัพท์ของฉัน?', answer: 'โทรศัพท์บางเครื่องไม่รองรับชุดอักขระ Unicode ทุกชุด หากคุณเห็นกล่อง ให้เลือกสไตล์ที่เรียบง่ายกว่า เช่น ตัวหนาหรือตัวเอียง' },
+  { question: 'ทำตัวหนาในโพสต์ Facebook ยังไง?', answer: 'Facebook ไม่มีปุ่มตัวหนาสำหรับโพสต์ เลยพิมพ์ข้อความในเครื่องมือด้านบน คัดลอกสไตล์ตัวหนาแล้ววางในโพสต์ของคุณ ตัวอักษรจะยังหนาอยู่เพราะเป็นอักขระ Unicode ไม่ใช่การจัดรูปแบบ' },
+  { question: 'ใส่ชื่อสวยๆ ในโปรไฟล์ Facebook ได้ไหม?', answer: 'ได้ ตัวอักษรสวยๆ ใช้ในชื่อโปรไฟล์ได้สำหรับคนส่วนใหญ่ กฎชื่อของ Facebook อาจปฏิเสธสัญลักษณ์บางตัว และการเปลี่ยนชื่อมีจำกัด เลยลองสไตล์ในโพสต์หรือคอมเมนต์ก่อนบันทึกเป็นชื่อของคุณ' },
+  { question: 'ฟอนต์เหล่านี้ใช้ในคอมเมนต์ Facebook และ Messenger ได้ไหม?', answer: 'ได้ ข้อความที่คัดลอกใช้ได้ทั้งในคอมเมนต์ โพสต์กลุ่ม โพสต์เพจ และแชท Messenger เพราะทั้งหมดรองรับอักขระ Unicode' },
+  { question: 'เครื่องมือสร้างฟอนต์ Facebook นี้ฟรีไหม?', answer: 'ฟรีทั้งหมด ไม่ต้องสมัครและไม่ต้องติดตั้งแอป ทุกอย่างทำงานในเบราว์เซอร์ของคุณ เลยสร้างสไตล์ได้มากเท่าที่ต้องการ' },
+  { question: 'ฟอนต์ไหนสวยที่สุดสำหรับไบโอหรือคำแนะนำตัวบน Facebook?', answer: 'ตัวเขียนและตัวพิมพ์เล็กดูสะอาดในบรรทัดแนะนำตัวใต้ชื่อของคุณ เก็บให้สั้น บรรทัดสวยๆ บรรทัดเดียวพอ ที่เหลือใช้ตัวอักษรปกติเพื่อให้ผู้เข้าชมอ่านได้เร็ว' },
+  { question: 'ทำไมตัวอักษรสวยๆ กลายเป็นกล่องบน Facebook?', answer: 'โทรศัพท์หรือคอมพิวเตอร์ที่อ่านโพสต์ของคุณไม่มีอักขระ Unicode ตัวนั้น เลือกสไตล์ทั่วไปอย่างตัวหนา ตัวเอียง หรือตัวอักษรในวงกลม จะแสดงถูกต้องบนเกือบทุกอุปกรณ์' },
 ];
 
 ---
@@ -22,22 +22,22 @@ const faq = [
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
         <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ฟอนต์ Facebook คัดลอกและวาง</h2>
-        <p class="mt-4 leading-7 text-gray-700">เครื่องมือ <strong>สร้างฟอนต์ Facebook</strong> ของเราทำให้การสร้างข้อความแฟนซีสำหรับโพสต์ คอมเมนต์ และชื่อโปรไฟล์ Facebook ของคุณเป็นเรื่องง่ายและฟรี แค่คลิกเดียว คุณก็คัดลอกและวางข้อความสวยๆ ได้ทุกที่ที่คุณต้องการ เครื่องมือนี้ยังให้คุณสร้าง<strong>ฟอนต์โพสต์ Facebook</strong>ได้ไม่จำกัดสำหรับสถานะ สตอรี่ และแคปชั่นรีลของคุณโดยใช้<a href="/th/" class="font-semibold text-violet-700 underline">ฟอนต์คัดลอกและวาง</a>ของเรา</p>
+        <p class="mt-4 leading-7 text-gray-700">Facebook ให้ฟอนต์ธรรมดาแบบเดียวสำหรับทุกอย่าง เครื่องมือ <strong>สร้างฟอนต์ Facebook</strong> ของเราแก้ปัญหานี้ พิมพ์โพสต์ สถานะ หรือชื่อของคุณครั้งเดียว แล้วเครื่องมือจะเปลี่ยนเป็นตัวหนา ตัวเขียน กล่องสีน้ำเงิน และอีกหลายสไตล์ให้คัดลอกไปวางได้ทุกที่บน Facebook ไม่ต้องใช้แอป ไม่ต้องสมัคร และใช้ได้เหมือนกันทั้งมือถือและคอมพิวเตอร์</p>
       </div>
       <figure>
-        <img src="/images/facebook-fonts-generator-preview.webp" alt="เครื่องมือสร้างฟอนต์ Facebook แสดงฟอนต์โพสต์แฟนซีให้คัดลอกและวาง" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="เครื่องมือสร้างฟอนต์ Facebook พร้อมสไตล์ตัวหนาและตัวเขียนสำหรับคัดลอกและวาง" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>เครื่องมือสร้างฟอนต์ Facebook คืออะไร?</h2>
-    <p class="mt-4 leading-7 text-gray-700">เครื่องมือที่เปลี่ยนตัวอักษรธรรมดาให้เป็นอักขระ Unicode ที่สวยงามเรียกว่าเครื่องมือสร้างฟอนต์ Facebook อักขระเหล่านี้เป็นส่วนหนึ่งของตาราง Unicode ข้อความแฟนซีเหล่านี้สามารถใช้ในที่ที่ Facebook ไม่อนุญาตให้คุณจัดรูปแบบข้อความได้ เช่น อินโทร ไบโอ และแคปชั่นรูปภาพหน้าปกของคุณ</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>วิธีทำตัวหนาและตัวเอียงบน Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">ไม่มีปุ่มตัวหนาหรือตัวเอียงในโพสต์ คอมเมนต์ หรือไบโอของ Facebook นี่คือเหตุผลที่คนค้นหาเครื่องมือสร้างฟอนต์ เคล็ดลับง่ายมาก สไตล์เหล่านี้ไม่ใช่ฟอนต์จริงเลย แต่เป็นอักขระ Unicode ที่ดูหนา เอียง หรือตกแต่งอยู่แล้ว Facebook เลยแสดงตรงตามตามที่คุณวาง</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">ฟอนต์ข้อความหรือสัญลักษณ์ข้อความ?</h3>
-    <p class="mt-3 leading-7 text-gray-700">อักขระสวยๆ เหล่านี้ไม่ใช่ฟอนต์จริง เป็นอักขระ Unicode แยกต่างหากที่ดูเหมือนฟอนต์เท่านั้น นั่นคือเหตุผลที่คุณคัดลอกได้โดยตรง และดีไซน์จะไปพร้อมกับข้อความของคุณ</p>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">ทำไมสไตล์ยังอยู่หลังวาง</h3>
+    <p class="mt-3 leading-7 text-gray-700">การจัดรูปแบบปกติจะถูกลบเมื่อวางข้อความลง Facebook แต่ตัวอักษร Unicode ไม่ถูกลบ เพราะดีไซน์เป็นส่วนหนึ่งของตัวอักษรเอง เพื่อนของคุณจะเห็นข้อความสวยๆ เดียวกันบนฟีด ในโพสต์กลุ่ม และแม้แต่ใน Messenger</p>
 
-    <h3 class="mt-8 text-xl font-bold text-gray-900">สไตล์ฟอนต์ที่คุณคัดลอกได้</h3>
+    <h3 class="mt-8 text-xl font-bold text-gray-900">สไตล์ยอดนิยมสำหรับโพสต์และคอมเมนต์</h3>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
         <h4 class="font-bold text-gray-900"><a href="/th/bold/" class="font-semibold text-violet-700 underline">ตัวหนา</a>และตัวเอียง</h4>
@@ -52,7 +52,7 @@ const faq = [
         <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900">ฟอนต์ดับเบิลสตรัค</h4>
+        <h4 class="font-bold text-gray-900">ฟอนต์เส้นคู่</h4>
         <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
@@ -76,7 +76,7 @@ const faq = [
         <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
       </div>
       <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
-        <h4 class="font-bold text-gray-900"><a href="/th/symbols/" class="font-semibold text-violet-700 underline">สัญลักษณ์</a>และฟอนต์อีโมจิ</h4>
+        <h4 class="font-bold text-gray-900"><a href="/th/symbols/" class="font-semibold text-violet-700 underline">สัญลักษณ์</a>และอิโมจิ</h4>
         <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
       </div>
     </div>
@@ -85,19 +85,19 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
     <div class="grid items-start gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>วิธีเปลี่ยนฟอนต์บน Facebook?</h2>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>วิธีเปลี่ยนสไตล์ฟอนต์บน Facebook</h2>
 
-        <h3 class="mt-6 font-bold text-gray-900">1. พิมพ์ข้อความของคุณ</h3>
-        <p class="mt-2 leading-7 text-gray-700">ใส่ชื่อหรือบรรทัดโพสต์ของคุณในช่องด้านบนเพื่อสร้างสไตล์ข้อความ</p>
+        <h3 class="mt-6 font-bold text-gray-900">1. เขียนโพสต์หรือชื่อของคุณ</h3>
+        <p class="mt-2 leading-7 text-gray-700">พิมพ์บรรทัดที่อยากตกแต่งในกล่องด้านบนของหน้านี้ จะเป็นสถานะ คอมเมนต์ คำอวยพรวันเกิด หรือชื่อโปรไฟล์ก็ได้</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">2. เลือกสไตล์ฟอนต์</h3>
-        <p class="mt-2 leading-7 text-gray-700">เครื่องมือจะสร้างรูปแบบฟอนต์มากมายให้คุณ คุณสามารถเลือกแบบที่คุณชอบ หรือผสมสองสไตล์ในบรรทัดเดียว</p>
+        <h3 class="mt-5 font-bold text-gray-900">2. เลือกจากสไตล์สด</h3>
+        <p class="mt-2 leading-7 text-gray-700">ทุกสไตล์อัปเดตขณะพิมพ์ ตัวหนาดีที่สุดเมื่ออยากดึงความสนใจบนฟีด ตัวเขียนและตัวพิมพ์เล็กดูนุ่มกว่าในชื่อหรือคำแนะนำตัว</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">3. คัดลอกและวาง</h3>
-        <p class="mt-2 leading-7 text-gray-700">คุณสามารถคัดลอกสไตล์ได้โดยตรงโดยคลิกปุ่มคัดลอก หลังจากคัดลอกแล้ว วางลงในโพสต์ คอมเมนต์ หรือช่องชื่อในแก้ไขโปรไฟล์ของคุณและใช้ที่ไหนก็ได้ที่คุณต้องการ</p>
+        <h3 class="mt-5 font-bold text-gray-900">3. คัดลอกและวางบน Facebook</h3>
+        <p class="mt-2 leading-7 text-gray-700">แตะปุ่มคัดลอกข้างสไตล์ที่ชอบ แล้ววางลงในโพสต์ คอมเมนต์ กลุ่ม หรือช่องแก้ไขโปรไฟล์ แค่นั้น ลุคสวยๆ จะยังอยู่</p>
       </div>
       <figure class="md:sticky md:top-6">
-        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="วิธีเปลี่ยนฟอนต์บน Facebook ด้วยการคัดลอกและวางในสามขั้นตอน" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="สามขั้นตอนเปลี่ยนสไตล์ฟอนต์บน Facebook ด้วยการคัดลอกและวาง" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
@@ -105,54 +105,54 @@ const faq = [
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
     <div class="grid items-center gap-6 md:grid-cols-2">
       <div>
-        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>คุณสมบัติพิเศษของเครื่องมือสร้างฟอนต์นี้</h2>
-        <p class="mt-4 leading-7 text-gray-700">นี่คือคุณสมบัติบางอย่างของเครื่องมือสร้างฟอนต์ของเราที่ทำให้เป็นตัวเลือกที่ไม่เหมือนใคร</p>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ชื่อสวยๆ สำหรับโปรไฟล์ Facebook ของคุณ</h2>
+        <p class="mt-4 leading-7 text-gray-700">ชื่อสวยๆ ทำให้โปรไฟล์ของคุณสังเกตง่ายในคอมเมนต์และรายชื่อเพื่อน แต่ Facebook เข้มงวดเรื่องชื่อ สัญลักษณ์บางตัวจะถูกปฏิเสธ และคุณเปลี่ยนชื่อซ้ำๆ ไม่ได้</p>
 
-        <h3 class="mt-6 font-bold text-gray-900">รูปแบบฟอนต์มากมาย</h3>
-        <p class="mt-2 leading-7 text-gray-700">คุณสมบัติอีกอย่างของเครื่องมือของเราคือมีหมวดหมู่ฟอนต์มากมาย คุณสามารถเลือกหมวดหมู่ เช่น ตัวหนา ตัวเขียน หรือโกธิก และเลือกดีไซน์ที่แตกต่างสำหรับโปรไฟล์ เพจ หรือชื่อกลุ่มของคุณ</p>
+        <h3 class="mt-6 font-bold text-gray-900">ลองชื่อก่อนบันทึก</h3>
+        <p class="mt-2 leading-7 text-gray-700">วางชื่อที่ตกแต่งแล้วในโพสต์หรือคอมเมนต์ก่อน แล้วดูบนมือถือของคุณ ถ้าทุกตัวอักษรแสดงถูกต้องและเพื่อนยังอ่านออก ค่อยใช้ในแก้ไขโปรไฟล์</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">สัญลักษณ์สำหรับโพสต์</h3>
-        <p class="mt-2 leading-7 text-gray-700">เครื่องมือของเราให้คุณเพิ่มสัญลักษณ์เล็กๆ พร้อมข้อความโดยคัดลอกโดยตรง สัญลักษณ์หนึ่งหรือสองตัวก็เพียงพอที่จะทำให้โพสต์ คำอวยพรวันเกิด หรือข้อความ Messenger ของคุณดูสมบูรณ์</p>
+        <h3 class="mt-5 font-bold text-gray-900">ฟอนต์ไบโอและบรรทัดแนะนำตัว</h3>
+        <p class="mt-2 leading-7 text-gray-700">บรรทัดแนะนำตัวใต้ชื่อของคุณเป็นที่ที่ปลอดภัยกว่าสำหรับข้อความสวยๆ บรรทัดตัวเขียนหนึ่งบรรทัดกับสัญลักษณ์เล็กๆ อย่าง ♡ หรือ ★ ดูสมบูรณ์ และไม่ต้องกังวลเรื่องกฎชื่อ</p>
 
-        <h3 class="mt-5 font-bold text-gray-900">สไตล์เรียบร้อยและสะอาด</h3>
-        <p class="mt-2 leading-7 text-gray-700">บางสไตล์ใกล้เคียงกับตัวอักษรธรรมดาและอ่านง่ายกว่า สไตล์เหล่านี้มีประโยชน์เมื่อคุณต้องการลุคเรียบร้อยสำหรับชื่อของคุณ</p>
+        <h3 class="mt-5 font-bold text-gray-900">ชื่อเพจและกลุ่ม</h3>
+        <p class="mt-2 leading-7 text-gray-700">เจ้าของเพจและแอดมินกลุ่มก็ใช้สไตล์เหล่านี้ในหัวข้อและโพสต์ประกาศ หัวข้อตัวหนาในโพสต์กลุ่มจะถูกอ่านก่อนเมื่อสมาชิกเลื่อนดู</p>
       </div>
       <figure>
-        <img src="/images/facebook-fancy-fonts-examples.webp" alt="ตัวอย่างรูปแบบฟอนต์และสัญลักษณ์โพสต์สำหรับโปรไฟล์" class="w-full rounded-xl shadow" loading="lazy">
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="ตัวอย่างชื่อสวยๆ และฟอนต์ไบโอสำหรับโปรไฟล์ Facebook" class="w-full rounded-xl shadow" loading="lazy">
       </figure>
     </div>
   </section>
 
   <section class="not-prose my-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ใช้ฟอนต์ Facebook ที่ไหนได้บ้าง?</h2>
-    <p class="mt-4 leading-7 text-gray-700">สไตล์ฟอนต์เหล่านี้สามารถใช้ได้หลายวัตถุประสงค์ วัตถุประสงค์หลักบางอย่างมีดังต่อไปนี้ คุณยังสามารถใช้บนเพจ Facebook ของคุณ ในกลุ่ม และในรายการ Marketplace ได้อีกด้วย ข้อความเดียวกันนี้ยังใช้ได้บนโซเชียลเน็ตเวิร์กอื่น เช่น WhatsApp, Instagram และ X</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>คนใช้ฟอนต์สวยๆ บน Facebook ที่ไหน</h2>
+    <p class="mt-4 leading-7 text-gray-700">ข้อความที่คัดลอกใช้ได้เกือบทุกที่บน Facebook นี่คือที่ที่คนใช้บ่อยที่สุด และยังใช้บน WhatsApp, Instagram และ X ได้ถ้าอยากได้สไตล์เดียวกันที่นั่น</p>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">โพสต์ Facebook</h3>
-        <p class="mt-3 leading-7 text-gray-700">คุณสามารถใช้ฟอนต์เหล่านี้ในโพสต์ของคุณเพื่อให้ดูตกแต่งสวยงาม ทำให้หนึ่งบรรทัดเป็นแฟนซีและที่เหลือเรียบง่าย เพื่อให้ผู้คนอ่านได้ง่าย ใช้ได้ดีสำหรับการอัปเดตสถานะ คำคม และโพสต์วันเกิด</p>
-      </div>
-
-      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">ชื่อโปรไฟล์</h3>
-        <p class="mt-3 leading-7 text-gray-700">ในทำนองเดียวกัน คุณสามารถใช้ฟอนต์เหล่านี้เพื่อสร้างชื่อโปรไฟล์ที่แตกต่าง สิ่งนี้ทำให้โปรไฟล์ของคุณมีเอกลักษณ์ของตัวเอง คุณยังสามารถตกแต่งบรรทัดอินโทรและชื่อบนเพจของคุณได้อีกด้วย</p>
+        <h3 class="text-lg font-bold text-gray-900">โพสต์และการอัปเดตสถานะ</h3>
+        <p class="mt-3 leading-7 text-gray-700">บรรทัดแรกตัวหนาหยุดการเลื่อนบนฟีด คำคม โพสต์วันเกิด และสถานะสวัสดีตอนเช้าดูดีกว่าด้วยบรรทัดสวยๆ หนึ่งบรรทัด ที่เหลือธรรมดา</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
         <h3 class="text-lg font-bold text-gray-900">คอมเมนต์</h3>
-        <p class="mt-3 leading-7 text-gray-700">คุณสามารถใช้ข้อความตัวหนาในคอมเมนต์ของคุณเพื่อดึงดูดความสนใจไปยังประเด็นสำคัญ สิ่งนี้ช่วยให้คอมเมนต์ของคุณโดดเด่นขณะที่ผู้คนเลื่อนดูฟีดของพวกเขา</p>
+        <p class="mt-3 leading-7 text-gray-700">ในช่องคอมเมนต์ยาวๆ ข้อความตกแต่งจะโดดเด่น คนใช้สำหรับคำอวยพร คำยินดี และการตอบตลกๆ ในโพสต์ไวรัล</p>
       </div>
 
       <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
-        <h3 class="text-lg font-bold text-gray-900">เพจและกลุ่ม</h3>
-        <p class="mt-3 leading-7 text-gray-700">คุณสามารถใช้ข้อความตัวเขียนในโพสต์เพจหรือกลุ่มของคุณเพื่อให้ดูนุ่มนวลและสนุก ยังมีประโยชน์สำหรับประกาศกลุ่ม โพสต์เพจ และชื่อกิจกรรมอีกด้วย</p>
+        <h3 class="text-lg font-bold text-gray-900">สตอรี่และแคปชั่นรีล</h3>
+        <p class="mt-3 leading-7 text-gray-700">บรรทัดตัวเขียนสั้นๆ เหมาะกับข้อความสตอรี่และแคปชั่นรีล เก็บให้สั้น เพราะบรรทัดสวยๆ ยาวๆ อ่านยากบนจอเล็ก</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Messenger และ Marketplace</h3>
+        <p class="mt-3 leading-7 text-gray-700">สไตล์เหล่านี้วางลงแชท Messenger ได้สะอาดเช่นกัน ผู้ขายยังใส่บรรทัดตัวหนาไว้บนสุดของรายการ Marketplace เพื่อให้หัวข้อเป็นที่สังเกต</p>
       </div>
     </div>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
-    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ฟอนต์ใดจะใช้ได้ในโพสต์ของคุณ?</h2>
-    <p class="mt-4 leading-7 text-gray-700">ฟอนต์ส่วนใหญ่เหล่านี้จะใช้ได้ในโพสต์ของคุณ Facebook ได้บล็อกอักขระแฟนซีบางตัว ดังนั้นบางสไตล์อาจแสดงไม่ถูกต้อง คุณสามารถทดสอบสไตล์ได้ง่ายๆ โดยใส่ลงในโพสต์ของคุณและดูว่าใช้ได้หรือไม่ สำหรับชื่อโปรไฟล์ของคุณ Facebook อาจขอให้คุณยืนยันการเปลี่ยนแปลง ดังนั้นเลือกสไตล์ที่อ่านง่าย</p>
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ทำไมตัวอักษรบางตัวแสดงเป็นกล่องบน Facebook</h2>
+    <p class="mt-4 leading-7 text-gray-700">กล่องว่างหมายความว่ามือถือของผู้อ่านไม่มีอักขระ Unicode ตัวนั้น มือถือเก่าจะขาดตัวสวยๆ ก่อน ตัวหนา ตัวเอียง ตัวในวงกลม และกล่องสีน้ำเงินปลอดภัยบนเกือบทุกอุปกรณ์ เลยใช้พวกนั้นเมื่อโพสต์ของคุณสำหรับทุกคน เก็บสไตล์ตกแต่งหนักๆ ไว้สำหรับโปรไฟล์ของคุณเอง ที่ที่คุณเช็กได้ว่ามันดูเป็นยังไง</p>
   </section>
 
   <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
