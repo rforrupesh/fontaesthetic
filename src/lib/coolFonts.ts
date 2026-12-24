@@ -61,8 +61,24 @@ const S = (cat: CoolCategory, name: string, convert: (t: string) => string): Coo
   slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), name, cat, convert,
 });
 
+const blueBox = (text: string): string =>
+  text
+    .split(' ')
+    .map((word) =>
+      [...word]
+        .map((ch) =>
+          /[a-z]/i.test(ch)
+            ? String.fromCodePoint(0x1f1e6 + ch.toUpperCase().charCodeAt(0) - 65)
+            : ch
+        )
+        .join(' ')
+    )
+    .join('   ');
+
+
 export const COOL_STYLES: CoolStyle[] = [
   // Cool
+  S('cool', 'Blue Box', blueBox),
   S('cool', 'Bubble Text', bubble),
   S('cool', 'Black Bubble', off(0x1f150, 0x1f150)),
   S('cool', 'Square Text', off(0x1f130, 0x1f130)),
