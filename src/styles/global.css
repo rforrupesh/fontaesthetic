@@ -323,6 +323,7 @@ html[data-theme="light"] {
   overflow-wrap: anywhere;
 }
 
+[data-role="output"],
 [data-role="out"],
 .bf-out,
 .gf-out,
