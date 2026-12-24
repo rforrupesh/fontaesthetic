@@ -322,3 +322,13 @@ html[data-theme="light"] {
   word-spacing: .15em;
   overflow-wrap: anywhere;
 }
+
+[data-role="out"],
+.bf-out,
+.gf-out,
+#ud-out {
+  font-family: 'Noto Color Emoji', 'Noto Sans Symbols 2', 'Segoe UI Symbol',
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Apple Symbols', 'Noto Sans Symbols',
+    'Noto Sans Math', 'Cambria Math', 'DejaVu Sans', 'Arial Unicode MS',
+    'Helvetica Neue', Arial, sans-serif;
+}
