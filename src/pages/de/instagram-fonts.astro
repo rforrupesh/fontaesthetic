@@ -1,0 +1,179 @@
+---
+// Article for the Instagram Fonts page (de). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'Wie kann ich die Schrift in meiner Instagram-Bio ändern?', answer: 'Mit unserem Instagram-Schriftgenerator kannst du die Schrift in deiner Bio ändern. Tippe einfach deine Bio-Zeile, kopiere einen schicken Stil und füge ihn in „Profil bearbeiten“ ein.' },
+  { question: 'Kann ich Instagram-Schriften in meinem Benutzernamen verwenden?', answer: 'Ja, du kannst Schmucktext in deinem Anzeigenamen verwenden. Lass deinen echten Benutzernamen in normalen Buchstaben, damit dich andere in der Suche leicht finden.' },
+  { question: 'Ist der Instagram-Schriftgenerator kostenlos?', answer: 'Ja, der Instagram-Schriftgenerator ist komplett kostenlos. Du musst nichts bezahlen, um schicken Text zu erstellen.' },
+  { question: 'Kann ich Schmucktext in meine Instagram-Bildunterschrift kopieren und einfügen?', answer: 'Ja, du kannst jeden Schriftstil von dieser Seite kopieren und in deine Bildunterschrift, einen Kommentar oder eine Story einfügen, wo immer du ihn verwenden möchtest.' },
+  { question: 'Wie bekomme ich eine Schreibschrift für Instagram?', answer: 'Du kannst einen Schreibschrift- oder Script-Stil aus der Liste oben wählen. Kopiere ihn einfach und füge ihn in deine Bio oder Bildunterschrift ein.' },
+  { question: 'Warum zeigen manche Instagram-Schriften auf meinem Handy Kästchen?', answer: 'Manche Handys unterstützen nicht jeden Unicode-Zeichensatz. Wenn du Kästchen siehst, wähle einen einfacheren Stil wie fett oder kursiv.' },
+];
+
+---
+
+<InstagramFontsPage lang="de">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagram-Schriften zum Kopieren und Einfügen</h2>
+        <p class="mt-4 leading-7 text-gray-700">Unser <strong>Instagram-Schriftgenerator</strong> macht es leicht, kostenlos Schmucktext für deine Bio zu erstellen. Mit nur einem Klick kannst du schicken Text kopieren und einfügen, wo immer du möchtest. Mit dem Tool kannst du auch unbegrenzt <strong>Bio-Schriften</strong> mit unseren <a href="/de/" class="font-semibold text-violet-700 underline">Schriften zum Kopieren und Einfügen</a> erstellen.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="Instagram-Schriftgenerator mit Schmuckschriften für die Bio zum Kopieren und Einfügen" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Was ist ein Instagram-Schriftgenerator?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Ein Tool, das normale Buchstaben in schicke Unicode-Zeichen verwandelt, nennt man Instagram-Schriftgenerator. Diese Zeichen sind Teil der Unicode-Tabelle. Diese Schmucktexte kannst du an Stellen verwenden, an denen Instagram keine Textformatierung erlaubt.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Textschriften oder Textsymbole?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Diese schicken Zeichen sind keine echten Schriften. Es sind eigene Unicode-Zeichen, die nur wie eine Schrift aussehen. Deshalb kannst du sie direkt kopieren, und das Design bleibt bei deinem Text.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Schriftstile, die du kopieren kannst</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/bold/" class="font-semibold text-violet-700 underline">Fett</a> und kursive Schriften</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/cursive/" class="font-semibold text-violet-700 underline">Schreibschriften</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/bubble-fonts/" class="font-semibold text-violet-700 underline">Bubble-Schriften</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Doppelt gestrichene Schrift</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/gothic-font/" class="font-semibold text-violet-700 underline">Frakturschrift</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/underline/" class="font-semibold text-violet-700 underline">Unterstrichene Schriften</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/strikethrough/" class="font-semibold text-violet-700 underline">Durchgestrichene Schriften</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/upside-down-text/" class="font-semibold text-violet-700 underline">Umgedrehte Schriften</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/glitch-text/" class="font-semibold text-violet-700 underline">Glitch-Text</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/symbols/" class="font-semibold text-violet-700 underline">Symbole</a> und Emoji-Schriften</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Wie ändert man die Schrift auf Instagram?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Gib deinen Text ein</h3>
+        <p class="mt-2 leading-7 text-gray-700">Gib deinen Namen oder deine Bio-Zeile in das Feld oben ein, um Textstile zu erstellen.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Wähle einen Schriftstil</h3>
+        <p class="mt-2 leading-7 text-gray-700">Das Tool erstellt viele Schriftvarianten für dich. Du kannst die wählen, die dir gefällt, oder zwei Stile in einer Zeile mischen.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Kopiere und füge ihn ein</h3>
+        <p class="mt-2 leading-7 text-gray-700">Du kannst den Stil direkt mit dem Kopier-Button kopieren. Füge ihn danach in „Profil bearbeiten“ oder in deine Bildunterschrift ein und verwende ihn, wo immer du möchtest.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="So änderst du die Schrift auf Instagram in drei Schritten durch Kopieren und Einfügen" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Extra-Funktionen dieses Schriftgenerators</h2>
+        <p class="mt-4 leading-7 text-gray-700">Hier sind einige Funktionen unseres Schriftgenerators, die ihn zu einer besonderen Wahl machen.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Viele Schriftvarianten</h3>
+        <p class="mt-2 leading-7 text-gray-700">Eine weitere Funktion unseres Tools sind die vielen Schriftkategorien. Du kannst eine Kategorie wie fett, Schreibschrift oder gotisch wählen und ein anderes Design für dein Profil aussuchen.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Bio-Symbole</h3>
+        <p class="mt-2 leading-7 text-gray-700">Mit unserem Tool kannst du kleine Symbole direkt kopieren und zu deinem Text hinzufügen. Ein oder zwei Symbole reichen, damit deine Bio vollständig aussieht.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Ordentliche und saubere Stile</h3>
+        <p class="mt-2 leading-7 text-gray-700">Manche Stile sind normalen Buchstaben ähnlich und leichter zu lesen. Sie sind nützlich, wenn dein Name ordentlich aussehen soll.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="Beispiele für Schriftvarianten und Bio-Symbole für ein Profil" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Wo kannst du Instagram-Schriften verwenden?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Diese Schriftstile kannst du für verschiedene Zwecke verwenden. Einige der wichtigsten sind die folgenden. Derselbe Text funktioniert auch auf anderen Netzwerken wie WhatsApp, Facebook und X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Instagram-Bio</h3>
+        <p class="mt-3 leading-7 text-gray-700">Du kannst diese Schriften in deiner Bio verwenden, um deinem Profil einen geschmückten Look zu geben. Lass eine Zeile schick und den Rest einfach, damit andere sie leicht lesen können.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Benutzername und Anzeigename</h3>
+        <p class="mt-3 leading-7 text-gray-700">Genauso kannst du mit diesen Schriften einen anderen Anzeigenamen erstellen. Das gibt deinem Profil seine eigene Identität.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Bildunterschriften und Kommentare</h3>
+        <p class="mt-3 leading-7 text-gray-700">Du kannst fetten Text in deiner Bildunterschrift verwenden, um auf den wichtigen Punkt aufmerksam zu machen. So fällt dein Beitrag beim Scrollen mehr auf.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Stories und Reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Du kannst Schreibschrift in deiner Story verwenden, um ihr einen weichen und lustigen Look zu geben. Sie ist auch für Zitate und Geburtstagsbeiträge nützlich.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Welche Schriften funktionieren in deiner Bio?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Die meisten dieser Schriften funktionieren in deiner Bio. Instagram hat manche Schmuckzeichen blockiert, daher erscheinen einige Stile vielleicht nicht richtig. Du kannst einen Stil leicht testen, indem du ihn in deine Bio setzt und schaust, ob er funktioniert.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Weitere Tools</h2>
+    <p class="mt-4 leading-7 text-gray-700">Entdecke mehr von unseren beliebten Tools.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/de/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Ästhetischer Bio-Maker</a>
+      <a href="/de/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Text zu Foto hinzufügen</a>
+      <a href="/de/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Ästhetische Schriften</a>
+      <a href="/de/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Coole Schriften</a>
+      <a href="/de/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Niedliche Schriften</a>
+      <a href="/de/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Kleiner Text</a>
+      <a href="/de/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Schreibschriften</a>
+      <a href="/de/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Bubble-Schriften</a>
+      <a href="/de/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Glitch-Text</a>
+      <a href="/de/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Symbole</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="de" heading="Instagram-Schriften FAQ" items={faq} />
+</InstagramFontsPage>

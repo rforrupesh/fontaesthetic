@@ -1,0 +1,179 @@
+---
+// Article for the Instagram Fonts page (th). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'ฉันจะเปลี่ยนฟอนต์ในไบโอ Instagram ได้อย่างไร?', answer: 'คุณสามารถใช้เครื่องสร้างฟอนต์ Instagram ของเราเพื่อเปลี่ยนฟอนต์ในไบโอได้ แค่พิมพ์ข้อความไบโอของคุณ คัดลอกสไตล์สวย ๆ แล้ววางในแก้ไขโปรไฟล์' },
+  { question: 'ฉันใช้ฟอนต์ Instagram ในชื่อผู้ใช้ได้ไหม?', answer: 'ได้ คุณสามารถใช้ข้อความแฟนซีในชื่อที่แสดงได้ เก็บชื่อผู้ใช้จริงของคุณไว้เป็นตัวอักษรปกติ เพื่อให้คนค้นหาคุณเจอง่าย ๆ' },
+  { question: 'เครื่องสร้างฟอนต์ Instagram ใช้ฟรีไหม?', answer: 'ใช่ เครื่องสร้างฟอนต์ Instagram ใช้ฟรีทั้งหมด คุณไม่ต้องจ่ายเงินใด ๆ เพื่อเริ่มสร้างข้อความสวย ๆ ด้วยเครื่องมือนี้' },
+  { question: 'ฉันคัดลอกและวางข้อความแฟนซีในแคปชั่น Instagram ได้ไหม?', answer: 'ได้ คุณสามารถคัดลอกสไตล์ฟอนต์ใดก็ได้จากหน้านี้ แล้ววางในแคปชั่น คอมเมนต์ หรือสตอรี่ที่ที่คุณต้องการใช้' },
+  { question: 'ฉันจะได้ฟอนต์ตัวเขียนสำหรับ Instagram ได้อย่างไร?', answer: 'คุณสามารถเลือกสไตล์ตัวเขียนหรือสคริปต์จากรายการด้านบนได้ แค่คัดลอกแล้ววางในไบโอหรือแคปชั่นของคุณ' },
+  { question: 'ทำไมฟอนต์ Instagram บางแบบแสดงเป็นกล่องบนมือถือของฉัน?', answer: 'มือถือบางเครื่องไม่รองรับชุดตัวอักษร Unicode ทุกแบบ หากคุณเห็นเป็นกล่อง ให้เลือกสไตล์ที่ง่ายกว่า เช่น ตัวหนาหรือตัวเอียง' },
+];
+
+---
+
+<InstagramFontsPage lang="th">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ฟอนต์ Instagram คัดลอกและวาง</h2>
+        <p class="mt-4 leading-7 text-gray-700">เครื่องมือ <strong>เครื่องสร้างฟอนต์ Instagram</strong> ของเราทำให้สร้างข้อความแฟนซีสำหรับไบโอของคุณได้ง่ายและฟรี เพียงคลิกเดียว คุณสามารถคัดลอกและวางข้อความสวย ๆ ที่ไหนก็ได้ตามต้องการ เครื่องมือนี้ยังให้คุณสร้าง <strong>ฟอนต์ไบโอ</strong> ได้ไม่จำกัดโดยใช้ <a href="/th/" class="font-semibold text-violet-700 underline">ฟอนต์คัดลอกและวาง</a> ของเรา</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="เครื่องสร้างฟอนต์ Instagram แสดงฟอนต์ไบโอแฟนซีให้คัดลอกและวาง" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>เครื่องสร้างฟอนต์ Instagram คืออะไร?</h2>
+    <p class="mt-4 leading-7 text-gray-700">เครื่องมือที่เปลี่ยนตัวอักษรปกติให้เป็นตัวอักษร Unicode สวย ๆ เรียกว่าเครื่องสร้างฟอนต์ Instagram ตัวอักษรเหล่านี้เป็นส่วนหนึ่งของตาราง Unicode ข้อความแฟนซีเหล่านี้ใช้ได้ในที่ที่ Instagram ไม่ให้คุณจัดรูปแบบข้อความ</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">ฟอนต์ข้อความหรือสัญลักษณ์ข้อความ?</h3>
+    <p class="mt-3 leading-7 text-gray-700">ตัวอักษรสวย ๆ เหล่านี้ไม่ใช่ฟอนต์จริง ๆ มันเป็นตัวอักษร Unicode แยกต่างหากที่ดูเหมือนฟอนต์เท่านั้น นั่นคือเหตุผลที่คุณคัดลอกมันได้โดยตรง และดีไซน์จะไปพร้อมกับข้อความของคุณ</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">สไตล์ฟอนต์ที่คุณคัดลอกได้</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">ฟอนต์<a href="/th/bold/" class="font-semibold text-violet-700 underline">ตัวหนา</a>และตัวเอียง</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/cursive/" class="font-semibold text-violet-700 underline">ฟอนต์ตัวเขียน</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/bubble-fonts/" class="font-semibold text-violet-700 underline">ฟอนต์บับเบิล</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">ฟอนต์ดับเบิลสตรัค</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/gothic-font/" class="font-semibold text-violet-700 underline">ฟอนต์แฟรกเทอร์</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/underline/" class="font-semibold text-violet-700 underline">ฟอนต์ขีดเส้นใต้</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/strikethrough/" class="font-semibold text-violet-700 underline">ฟอนต์ขีดฆ่า</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/upside-down-text/" class="font-semibold text-violet-700 underline">ฟอนต์กลับหัว</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/glitch-text/" class="font-semibold text-violet-700 underline">ข้อความกลิตช์</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/th/symbols/" class="font-semibold text-violet-700 underline">สัญลักษณ์</a>และฟอนต์อิโมจิ</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>วิธีเปลี่ยนฟอนต์บน Instagram?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. พิมพ์ข้อความของคุณ</h3>
+        <p class="mt-2 leading-7 text-gray-700">ใส่ชื่อหรือข้อความไบโอของคุณในช่องด้านบนเพื่อสร้างสไตล์ข้อความ</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. เลือกสไตล์ฟอนต์</h3>
+        <p class="mt-2 leading-7 text-gray-700">เครื่องมือจะสร้างฟอนต์หลายแบบให้คุณ คุณสามารถเลือกแบบที่คุณชอบ หรือผสมสองสไตล์ในบรรทัดเดียวก็ได้</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. คัดลอกและวาง</h3>
+        <p class="mt-2 leading-7 text-gray-700">คุณสามารถคัดลอกสไตล์ได้โดยตรงโดยคลิกปุ่มคัดลอก หลังจากคัดลอกแล้ว วางในแก้ไขโปรไฟล์หรือในแคปชั่นของคุณ และใช้ที่ไหนก็ได้ตามต้องการ</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="วิธีเปลี่ยนฟอนต์บน Instagram ด้วยการคัดลอกและวางในสามขั้นตอน" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ฟีเจอร์เพิ่มเติมของเครื่องสร้างฟอนต์นี้</h2>
+        <p class="mt-4 leading-7 text-gray-700">นี่คือฟีเจอร์บางอย่างของเครื่องมือสร้างฟอนต์ของเราที่ทำให้มันเป็นตัวเลือกที่ไม่เหมือนใคร</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">ฟอนต์หลายแบบ</h3>
+        <p class="mt-2 leading-7 text-gray-700">ฟีเจอร์อีกอย่างของเครื่องมือของเราคือมีหมวดหมู่ฟอนต์มากมาย คุณสามารถเลือกหมวดหมู่ เช่น ตัวหนา ตัวเขียน หรือโกธิค และเลือกดีไซน์ที่แตกต่างสำหรับโปรไฟล์ของคุณ</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">สัญลักษณ์ไบโอ</h3>
+        <p class="mt-2 leading-7 text-gray-700">เครื่องมือของเราให้คุณเพิ่มสัญลักษณ์เล็ก ๆ กับข้อความของคุณได้โดยคัดลอกโดยตรง สัญลักษณ์หนึ่งหรือสองตัวก็เพียงพอให้ไบโอของคุณดูสมบูรณ์</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">สไตล์เรียบร้อยและสะอาด</h3>
+        <p class="mt-2 leading-7 text-gray-700">สไตล์บางแบบใกล้เคียงกับตัวอักษรปกติและอ่านง่ายกว่า สไตล์เหล่านี้มีประโยชน์เมื่อคุณต้องการลุคเรียบร้อยสำหรับชื่อของคุณ</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="ตัวอย่างฟอนต์หลายแบบและสัญลักษณ์ไบโอสำหรับโปรไฟล์" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ใช้ฟอนต์ Instagram ที่ไหนได้บ้าง?</h2>
+    <p class="mt-4 leading-7 text-gray-700">สไตล์ฟอนต์เหล่านี้ใช้ได้หลายวัตถุประสงค์ วัตถุประสงค์หลักบางอย่างมีดังต่อไปนี้ ข้อความเดียวกันนี้ยังใช้ได้บนโซเชียลเน็ตเวิร์กอื่น ๆ เช่น WhatsApp Facebook และ X</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">ไบโอ Instagram</h3>
+        <p class="mt-3 leading-7 text-gray-700">คุณสามารถใช้ฟอนต์เหล่านี้ในไบโอของคุณเพื่อให้โปรไฟล์ของคุณดูตกแต่งสวยงาม เก็บหนึ่งบรรทัดให้แฟนซีและที่เหลือเรียบง่าย เพื่อให้คนอ่านได้ง่าย</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">ชื่อผู้ใช้และชื่อที่แสดง</h3>
+        <p class="mt-3 leading-7 text-gray-700">เช่นเดียวกัน คุณสามารถใช้ฟอนต์เหล่านี้สร้างชื่อที่แสดงที่แตกต่างได้ สิ่งนี้ทำให้โปรไฟล์ของคุณมีเอกลักษณ์ของตัวเอง</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">แคปชั่นและคอมเมนต์</h3>
+        <p class="mt-3 leading-7 text-gray-700">คุณสามารถใช้ข้อความตัวหนาในแคปชั่นเพื่อดึงความสนใจไปยังจุดสำคัญ สิ่งนี้ช่วยให้โพสต์ของคุณโดดเด่นขณะที่คนเลื่อนดู</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">สตอรี่และรีล</h3>
+        <p class="mt-3 leading-7 text-gray-700">คุณสามารถใช้ข้อความตัวเขียนในสตอรี่ของคุณเพื่อให้ดูนุ่มนวลและสนุก มันยังมีประโยชน์สำหรับคำคมและโพสต์วันเกิด</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ฟอนต์ไหนจะใช้ได้ในไบโอของคุณ?</h2>
+    <p class="mt-4 leading-7 text-gray-700">ฟอนต์ส่วนใหญ่เหล่านี้จะใช้ได้ในไบโอของคุณ Instagram ได้บล็อกตัวอักษรแฟนซีบางตัว ดังนั้นสไตล์บางแบบอาจแสดงไม่ถูกต้อง คุณสามารถทดสอบสไตล์ได้ง่าย ๆ โดยใส่ในไบโอของคุณและดูว่ามันใช้ได้หรือไม่</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>เครื่องมืออื่น ๆ</h2>
+    <p class="mt-4 leading-7 text-gray-700">ค้นพบเครื่องมือยอดนิยมอื่น ๆ ของเรา</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/th/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">เครื่องสร้างไบโอสวย ๆ</a>
+      <a href="/th/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">เพิ่มข้อความลงรูปภาพ</a>
+      <a href="/th/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ฟอนต์สวย ๆ</a>
+      <a href="/th/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ฟอนต์เท่ ๆ</a>
+      <a href="/th/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ฟอนต์น่ารัก</a>
+      <a href="/th/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ข้อความเล็ก</a>
+      <a href="/th/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ฟอนต์ตัวเขียน</a>
+      <a href="/th/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ฟอนต์บับเบิล</a>
+      <a href="/th/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">ข้อความกลิตช์</a>
+      <a href="/th/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">สัญลักษณ์</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="th" heading="คำถามที่พบบ่อยเกี่ยวกับฟอนต์ Instagram" items={faq} />
+</InstagramFontsPage>

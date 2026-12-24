@@ -1,0 +1,178 @@
+---
+// Article for the Instagram Fonts page (vi). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [
+  { question: 'Làm sao tôi đổi font trong bio Instagram?', answer: 'Bạn có thể dùng Trình Tạo Font Instagram của chúng tôi để đổi font trong bio. Chỉ cần nhập dòng bio, sao chép một kiểu đẹp rồi dán vào Chỉnh sửa trang cá nhân.' },
+  { question: 'Tôi có dùng được font Instagram trong tên người dùng không?', answer: 'Có, bạn dùng được chữ đẹp trong tên hiển thị. Hãy để tên người dùng thật bằng chữ thường để mọi người dễ tìm thấy bạn khi tìm kiếm.' },
+  { question: 'Trình Tạo Font Instagram có miễn phí không?', answer: 'Có, Trình Tạo Font Instagram hoàn toàn miễn phí. Bạn không phải trả tiền để bắt đầu tạo chữ đẹp bằng công cụ này.' },
+  { question: 'Tôi có sao chép và dán chữ đẹp vào chú thích Instagram được không?', answer: 'Có, bạn sao chép được bất kỳ kiểu font nào từ trang này và dán vào chú thích, bình luận hoặc tin, ở bất cứ nơi nào bạn muốn dùng.' },
+  { question: 'Làm sao tôi có font chữ viết tay cho Instagram?', answer: 'Bạn chọn một kiểu chữ viết tay hoặc script từ danh sách ở trên. Chỉ cần sao chép rồi dán vào bio hoặc chú thích.' },
+  { question: 'Vì sao một số font Instagram hiện thành ô vuông trên điện thoại?', answer: 'Một số điện thoại không hỗ trợ mọi bộ ký tự Unicode. Nếu bạn thấy ô vuông, hãy chọn kiểu đơn giản hơn như chữ đậm hoặc chữ nghiêng.' },
+];
+
+---
+
+<InstagramFontsPage lang="vi">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font Instagram Sao Chép và Dán</h2>
+        <p class="mt-4 leading-7 text-gray-700">Công cụ <strong>Trình Tạo Font Instagram</strong> của chúng tôi giúp bạn dễ dàng tạo chữ đẹp cho bio miễn phí. Chỉ với một cú nhấp, bạn sao chép và dán được chữ đẹp ở bất cứ nơi nào bạn muốn. Công cụ này cũng cho bạn tạo <strong>font bio</strong> không giới hạn bằng <a href="/vi/" class="font-semibold text-violet-700 underline">font sao chép và dán</a> của chúng tôi.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="Trình tạo font Instagram hiển thị font bio đẹp để sao chép và dán" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Trình Tạo Font Instagram Là Gì?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Công cụ đổi chữ thường thành ký tự Unicode đẹp được gọi là Trình Tạo Font Instagram. Các ký tự này thuộc bảng Unicode. Chữ đẹp này dùng được ở những nơi Instagram không cho bạn định dạng văn bản.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Font Chữ Hay Ký Hiệu Chữ?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Các ký tự đẹp này không phải font thật. Chúng là ký tự Unicode riêng, chỉ trông giống font. Vì vậy bạn sao chép trực tiếp được, và kiểu dáng sẽ đi cùng văn bản của bạn.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Các Kiểu Font Bạn Sao Chép Được</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/bold/" class="font-semibold text-violet-700 underline">Chữ Đậm</a> và Chữ Nghiêng</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/cursive/" class="font-semibold text-violet-700 underline">Font Chữ Viết Tay</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/bubble-fonts/" class="font-semibold text-violet-700 underline">Font Bong Bóng</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Font Nét Đôi</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/gothic-font/" class="font-semibold text-violet-700 underline">Font Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/underline/" class="font-semibold text-violet-700 underline">Font Gạch Chân</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/strikethrough/" class="font-semibold text-violet-700 underline">Font Gạch Ngang</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/upside-down-text/" class="font-semibold text-violet-700 underline">Font Chữ Ngược</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/glitch-text/" class="font-semibold text-violet-700 underline">Chữ Glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/symbols/" class="font-semibold text-violet-700 underline">Ký Hiệu</a> và Emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Làm Sao Đổi Font Trên Instagram?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Nhập Văn Bản Của Bạn</h3>
+        <p class="mt-2 leading-7 text-gray-700">Nhập tên hoặc dòng bio của bạn vào ô ở trên để tạo các kiểu chữ.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Chọn Một Kiểu Font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Công cụ sẽ tạo nhiều biến thể font cho bạn. Bạn chọn kiểu mình thích, hoặc trộn hai kiểu trong một dòng.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Sao Chép và Dán</h3>
+        <p class="mt-2 leading-7 text-gray-700">Bạn sao chép kiểu trực tiếp bằng cách nhấp nút sao chép. Sau khi sao chép, dán vào Chỉnh sửa trang cá nhân hoặc vào chú thích và dùng ở bất cứ nơi nào bạn muốn.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="Cách đổi font trên Instagram bằng sao chép và dán trong ba bước" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Tính Năng Thêm Của Trình Tạo Font Này</h2>
+        <p class="mt-4 leading-7 text-gray-700">Dưới đây là một số tính năng của công cụ tạo font của chúng tôi, giúp nó trở thành lựa chọn độc đáo.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Nhiều Biến Thể Font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Một tính năng khác của công cụ là có nhiều danh mục font. Bạn chọn danh mục như chữ đậm, chữ viết tay hoặc gothic và chọn kiểu khác cho trang cá nhân.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Ký Hiệu Bio</h3>
+        <p class="mt-2 leading-7 text-gray-700">Công cụ của chúng tôi cho bạn thêm ký hiệu nhỏ cùng văn bản bằng cách sao chép trực tiếp. Một hoặc hai ký hiệu là đủ để bio trông hoàn chỉnh.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Kiểu Gọn Gàng, Sạch Sẽ</h3>
+        <p class="mt-2 leading-7 text-gray-700">Một số kiểu gần giống chữ thường và dễ đọc hơn. Chúng hữu ích khi bạn muốn tên mình trông gọn gàng.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="Ví dụ về biến thể font và ký hiệu bio cho trang cá nhân" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Dùng Font Instagram Ở Đâu?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Các kiểu font này dùng được cho nhiều mục đích. Một số mục đích chính như sau. Cùng văn bản đó cũng dùng được trên mạng xã hội khác như WhatsApp, Facebook và X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Bio Instagram</h3>
+        <p class="mt-3 leading-7 text-gray-700">Bạn dùng font này trong bio để trang cá nhân trông được trang trí. Để một dòng đẹp và phần còn lại đơn giản, để mọi người dễ đọc.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Tên Người Dùng và Tên Hiển Thị</h3>
+        <p class="mt-3 leading-7 text-gray-700">Tương tự, bạn dùng font này để tạo tên hiển thị khác biệt. Điều này cho trang cá nhân dấu ấn riêng.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Chú Thích và Bình Luận</h3>
+        <p class="mt-3 leading-7 text-gray-700">Bạn dùng chữ đậm trong chú thích để thu hút chú ý vào điểm quan trọng. Điều này giúp bài đăng nổi bật khi mọi người lướt qua.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Tin và Reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Bạn dùng chữ viết tay trong tin để tin trông nhẹ nhàng và vui. Nó cũng hữu ích cho trích dẫn và bài đăng sinh nhật.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font Nào Dùng Được Trong Bio Của Bạn?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Hầu hết font này dùng được trong bio. Instagram đã chặn một số ký tự đẹp, nên vài kiểu có thể không hiện đúng. Bạn dễ dàng thử một kiểu bằng cách đặt vào bio và xem nó có dùng được không.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Công Cụ Khác</h2>
+    <p class="mt-4 leading-7 text-gray-700">Khám phá thêm các công cụ phổ biến của chúng tôi.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/vi/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Trình Tạo Bio Thẩm Mỹ</a>
+      <a href="/vi/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Thêm Chữ Vào Ảnh</a>
+      <a href="/vi/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Thẩm Mỹ</a>
+      <a href="/vi/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Hay</a>
+      <a href="/vi/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Dễ Thương</a>
+      <a href="/vi/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Chữ Nhỏ</a>
+      <a href="/vi/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Chữ Viết Tay</a>
+      <a href="/vi/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Bong Bóng</a>
+      <a href="/vi/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Chữ Glitch</a>
+      <a href="/vi/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Ký Hiệu</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="vi" heading="FAQ Font Instagram" items={faq} />
+</InstagramFontsPage>

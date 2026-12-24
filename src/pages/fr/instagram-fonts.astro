@@ -1,0 +1,176 @@
+---
+// Article for the Instagram Fonts page (fr). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [
+  { question: 'Comment changer la police de ma bio Instagram ?', answer: 'Vous pouvez utiliser notre générateur de polices Instagram pour changer la police de votre bio. Tapez simplement votre ligne de bio, copiez un style élégant et collez-le dans Modifier le profil.' },
+  { question: 'Puis-je utiliser des polices Instagram dans mon nom d\'utilisateur ?', answer: 'Oui, vous pouvez utiliser du texte fantaisie dans votre nom d\'affichage. Gardez votre vrai nom d\'utilisateur en lettres normales pour que les gens vous trouvent facilement dans la recherche.' },
+  { question: 'Le générateur de polices Instagram est-il gratuit ?', answer: 'Oui, le générateur de polices Instagram est entièrement gratuit. Vous n\'avez rien à payer pour commencer à créer du texte élégant avec lui.' },
+  { question: 'Puis-je copier-coller du texte fantaisie dans ma légende Instagram ?', answer: 'Oui, vous pouvez copier n\'importe quel style de police de cette page et le coller dans votre légende, votre commentaire ou votre story, où vous voulez l\'utiliser.' },
+  { question: 'Comment obtenir une police cursive pour Instagram ?', answer: 'Vous pouvez choisir un style cursif ou script dans la liste ci-dessus. Copiez-le simplement et collez-le dans votre bio ou votre légende.' },
+  { question: 'Pourquoi certaines polices Instagram s\'affichent-elles en carrés sur mon téléphone ?', answer: 'Certains téléphones ne prennent pas en charge tous les jeux de caractères Unicode. Si vous voyez des carrés, choisissez un style plus simple comme le gras ou l\'italique.' },
+];
+---
+
+<InstagramFontsPage lang="fr">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Polices Instagram à copier-coller</h2>
+        <p class="mt-4 leading-7 text-gray-700">Notre outil <strong>générateur de polices Instagram</strong> permet de créer facilement du texte fantaisie gratuit pour votre bio. En un seul clic, vous pouvez copier-coller du texte élégant où vous voulez. L'outil vous permet aussi de générer des <strong>polices de bio</strong> illimitées grâce à nos <a href="/fr/" class="font-semibold text-violet-700 underline">polices à copier-coller</a>.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="Générateur de polices Instagram montrant des polices de bio fantaisie à copier-coller" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Qu'est-ce qu'un générateur de polices Instagram ?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Un outil qui transforme des lettres normales en caractères Unicode élégants s'appelle un générateur de polices Instagram. Ces caractères font partie de la table Unicode. Ces textes fantaisie peuvent être utilisés aux endroits où Instagram ne vous permet pas de mettre votre texte en forme.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Polices de texte ou symboles de texte ?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Ces caractères élégants ne sont pas de vraies polices. Ce sont des caractères Unicode séparés qui ressemblent simplement à une police. C'est pourquoi vous pouvez les copier directement, et le design suivra votre texte.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Styles de police que vous pouvez copier</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Polices <a href="/fr/bold/" class="font-semibold text-violet-700 underline">grasses</a> et italiques</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/cursive/" class="font-semibold text-violet-700 underline">Polices cursives</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/bubble-fonts/" class="font-semibold text-violet-700 underline">Polices bulles</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Police double trait</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/gothic-font/" class="font-semibold text-violet-700 underline">Police Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/underline/" class="font-semibold text-violet-700 underline">Polices soulignées</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/strikethrough/" class="font-semibold text-violet-700 underline">Polices barrées</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/upside-down-text/" class="font-semibold text-violet-700 underline">Polices à l'envers</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/glitch-text/" class="font-semibold text-violet-700 underline">Texte glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/fr/symbols/" class="font-semibold text-violet-700 underline">Symboles</a> et polices emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Comment changer la police sur Instagram ?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Tapez votre texte</h3>
+        <p class="mt-2 leading-7 text-gray-700">Entrez votre nom ou votre ligne de bio dans la case ci-dessus pour générer des styles de texte.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Choisissez un style de police</h3>
+        <p class="mt-2 leading-7 text-gray-700">L'outil générera de nombreuses variations de police pour vous. Vous pouvez choisir celle qui vous convient, ou mélanger deux styles sur une seule ligne.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Copiez et collez</h3>
+        <p class="mt-2 leading-7 text-gray-700">Vous pouvez copier le style directement en cliquant sur le bouton Copier. Après la copie, collez-le dans Modifier le profil ou dans votre légende et utilisez-le où vous voulez.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="Comment changer la police sur Instagram par copier-coller en trois étapes" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Fonctionnalités supplémentaires de ce générateur de polices</h2>
+        <p class="mt-4 leading-7 text-gray-700">Voici quelques fonctionnalités de notre générateur de polices qui en font un choix unique.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">De nombreuses variations de police</h3>
+        <p class="mt-2 leading-7 text-gray-700">Une autre fonctionnalité de notre outil est la disponibilité de nombreuses catégories de polices. Vous pouvez choisir une catégorie comme gras, cursif ou gothique et choisir un design différent pour votre profil.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Symboles de bio</h3>
+        <p class="mt-2 leading-7 text-gray-700">Notre outil vous permet d'ajouter de petits symboles à votre texte en les copiant directement. Un ou deux symboles suffisent pour donner un aspect complet à votre bio.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Styles nets et propres</h3>
+        <p class="mt-2 leading-7 text-gray-700">Certains styles sont proches des lettres normales et plus faciles à lire. Ils sont utiles quand vous voulez un aspect net pour votre nom.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="Exemples de variations de police et de symboles de bio pour un profil" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Où utiliser les polices Instagram ?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Ces styles de police peuvent être utilisés à plusieurs fins. Voici les principales. Le même texte fonctionne aussi sur d'autres réseaux sociaux comme WhatsApp, Facebook et X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Bio Instagram</h3>
+        <p class="mt-3 leading-7 text-gray-700">Vous pouvez utiliser ces polices dans votre bio pour donner à votre profil un aspect décoré. Gardez une ligne fantaisie et le reste simple, pour que les gens puissent la lire facilement.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Nom d'utilisateur et nom d'affichage</h3>
+        <p class="mt-3 leading-7 text-gray-700">De même, vous pouvez utiliser ces polices pour créer un nom d'affichage différent. Cela donne à votre profil sa propre identité.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Légendes et commentaires</h3>
+        <p class="mt-3 leading-7 text-gray-700">Vous pouvez utiliser du texte en gras dans votre légende pour attirer l'attention sur le point important. Cela aide votre publication à se démarquer pendant que les gens défilent.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Stories et reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Vous pouvez utiliser du texte cursif dans votre story pour lui donner un aspect doux et amusant. C'est aussi utile pour les citations et les publications d'anniversaire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Quelles polices fonctionneront dans votre bio ?</h2>
+    <p class="mt-4 leading-7 text-gray-700">La plupart de ces polices fonctionneront dans votre bio. Instagram a bloqué certains caractères fantaisie, donc quelques styles peuvent ne pas s'afficher correctement. Vous pouvez facilement tester un style en le mettant dans votre bio et en voyant s'il fonctionne.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Autres outils</h2>
+    <p class="mt-4 leading-7 text-gray-700">Découvrez d'autres de nos outils populaires.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/fr/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Créateur de bio esthétique</a>
+      <a href="/fr/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Ajouter du texte à une photo</a>
+      <a href="/fr/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Polices esthétiques</a>
+      <a href="/fr/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Polices cool</a>
+      <a href="/fr/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Polices mignonnes</a>
+      <a href="/fr/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Petit texte</a>
+      <a href="/fr/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Polices cursives</a>
+      <a href="/fr/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Polices bulles</a>
+      <a href="/fr/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Texte glitch</a>
+      <a href="/fr/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Symboles</a>
+    </div>
+  </section>
+
+</article>
+
+  <FaqSection lang="fr" heading="FAQ – Polices Instagram" items={faq} />
+</InstagramFontsPage>

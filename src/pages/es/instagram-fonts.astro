@@ -1,0 +1,176 @@
+---
+// Article for the Instagram Fonts page (es). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [
+  { question: '¿Cómo puedo cambiar la fuente de mi biografía de Instagram?', answer: 'Puedes usar nuestro generador de fuentes de Instagram para cambiar la fuente de tu biografía. Solo escribe tu línea de biografía, copia un estilo elegante y pégalo en Editar perfil.' },
+  { question: '¿Puedo usar fuentes de Instagram en mi nombre de usuario?', answer: 'Sí, puedes usar texto decorativo en tu nombre visible. Mantén tu nombre de usuario real en letras normales para que la gente te encuentre fácilmente en la búsqueda.' },
+  { question: '¿El generador de fuentes de Instagram es gratis?', answer: 'Sí, el generador de fuentes de Instagram es completamente gratis. No tienes que pagar nada para empezar a crear texto elegante con él.' },
+  { question: '¿Puedo copiar y pegar texto decorativo en mi pie de foto de Instagram?', answer: 'Sí, puedes copiar cualquier estilo de fuente de esta página y pegarlo en tu pie de foto, comentario o historia, donde quieras usarlo.' },
+  { question: '¿Cómo puedo conseguir una fuente cursiva para Instagram?', answer: 'Puedes elegir un estilo cursivo o script de la lista de arriba. Solo cópialo y pégalo en tu biografía o pie de foto.' },
+  { question: '¿Por qué algunas fuentes de Instagram se ven como cuadros en mi teléfono?', answer: 'Algunos teléfonos no admiten todos los conjuntos de caracteres Unicode. Si ves cuadros, elige un estilo más simple como negrita o cursiva.' },
+];
+---
+
+<InstagramFontsPage lang="es">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Fuentes de Instagram para copiar y pegar</h2>
+        <p class="mt-4 leading-7 text-gray-700">Nuestra herramienta <strong>generador de fuentes de Instagram</strong> hace fácil crear texto decorativo gratis para tu biografía. Con solo un clic, puedes copiar y pegar texto elegante donde quieras. La herramienta también te permite generar <strong>fuentes de biografía</strong> ilimitadas usando nuestras <a href="/es/" class="font-semibold text-violet-700 underline">fuentes para copiar y pegar</a>.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="Generador de fuentes de Instagram que muestra fuentes de biografía decorativas para copiar y pegar" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>¿Qué es un generador de fuentes de Instagram?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Una herramienta que cambia las letras normales por caracteres Unicode elegantes se conoce como generador de fuentes de Instagram. Estos caracteres forman parte de la tabla Unicode. Estos textos decorativos se pueden usar en lugares donde Instagram no te permite dar formato a tu texto.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">¿Fuentes de texto o símbolos de texto?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Estos caracteres elegantes no son fuentes reales. Son caracteres Unicode separados que solo parecen una fuente. Por eso puedes copiarlos directamente y el diseño irá con tu texto.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Estilos de fuente que puedes copiar</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Fuentes en <a href="/es/bold/" class="font-semibold text-violet-700 underline">negrita</a> y cursiva</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/cursive/" class="font-semibold text-violet-700 underline">Fuentes cursivas</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/bubble-fonts/" class="font-semibold text-violet-700 underline">Fuentes burbuja</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Fuente de doble trazo</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/gothic-font/" class="font-semibold text-violet-700 underline">Fuente Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/underline/" class="font-semibold text-violet-700 underline">Fuentes subrayadas</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/strikethrough/" class="font-semibold text-violet-700 underline">Fuentes tachadas</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/upside-down-text/" class="font-semibold text-violet-700 underline">Fuentes al revés</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/glitch-text/" class="font-semibold text-violet-700 underline">Texto glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/es/symbols/" class="font-semibold text-violet-700 underline">Símbolos</a> y fuentes emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>¿Cómo cambiar la fuente en Instagram?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Escribe tu texto</h3>
+        <p class="mt-2 leading-7 text-gray-700">Escribe tu nombre o tu línea de biografía en el cuadro de arriba para generar estilos de texto.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Elige un estilo de fuente</h3>
+        <p class="mt-2 leading-7 text-gray-700">La herramienta generará muchas variaciones de fuente para ti. Puedes elegir la que más te guste o mezclar dos estilos en una sola línea.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Cópialo y pégalo</h3>
+        <p class="mt-2 leading-7 text-gray-700">Puedes copiar el estilo directamente haciendo clic en el botón de copiar. Después de copiarlo, pégalo en Editar perfil o en tu pie de foto y úsalo donde quieras.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="Cómo cambiar la fuente en Instagram copiando y pegando en tres pasos" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Funciones extra de este generador de fuentes</h2>
+        <p class="mt-4 leading-7 text-gray-700">Estas son algunas funciones de nuestra herramienta generadora de fuentes que la hacen una opción única.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Muchas variaciones de fuente</h3>
+        <p class="mt-2 leading-7 text-gray-700">Otra función de nuestra herramienta es la disponibilidad de muchas categorías de fuentes. Puedes elegir una categoría como negrita, cursiva o gótica y escoger un diseño diferente para tu perfil.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Símbolos para la biografía</h3>
+        <p class="mt-2 leading-7 text-gray-700">Nuestra herramienta te permite añadir símbolos pequeños a tu texto copiándolos directamente. Uno o dos símbolos son suficientes para que tu biografía se vea completa.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Estilos limpios y ordenados</h3>
+        <p class="mt-2 leading-7 text-gray-700">Algunos estilos están cerca de las letras normales y son más fáciles de leer. Son útiles cuando quieres un aspecto limpio para tu nombre.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="Ejemplos de variaciones de fuente y símbolos de biografía para un perfil" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>¿Dónde usar las fuentes de Instagram?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Estos estilos de fuente se pueden usar para varios fines. Algunos de los principales son los siguientes. El mismo texto también funciona en otras redes sociales como WhatsApp, Facebook y X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Biografía de Instagram</h3>
+        <p class="mt-3 leading-7 text-gray-700">Puedes usar estas fuentes en tu biografía para dar a tu perfil un aspecto decorado. Deja una línea decorativa y el resto simple, para que la gente pueda leerla fácilmente.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Nombre de usuario y nombre visible</h3>
+        <p class="mt-3 leading-7 text-gray-700">Del mismo modo, puedes usar estas fuentes para crear un nombre visible diferente. Esto le da a tu perfil su propia identidad.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Pies de foto y comentarios</h3>
+        <p class="mt-3 leading-7 text-gray-700">Puedes usar texto en negrita en tu pie de foto para llamar la atención sobre el punto importante. Esto ayuda a que tu publicación destaque mientras la gente se desplaza.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Historias y reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Puedes usar texto cursivo en tu historia para darle un aspecto suave y divertido. También es útil para frases y publicaciones de cumpleaños.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>¿Qué fuentes funcionarán en tu biografía?</h2>
+    <p class="mt-4 leading-7 text-gray-700">La mayoría de estas fuentes funcionarán en tu biografía. Instagram ha bloqueado algunos caracteres decorativos, así que unos pocos estilos pueden no aparecer bien. Puedes probar fácilmente un estilo poniéndolo en tu biografía y viendo si funciona.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Otras herramientas</h2>
+    <p class="mt-4 leading-7 text-gray-700">Descubre más de nuestras herramientas populares.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/es/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Creador de biografías aesthetic</a>
+      <a href="/es/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Añadir texto a una foto</a>
+      <a href="/es/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fuentes aesthetic</a>
+      <a href="/es/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fuentes cool</a>
+      <a href="/es/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fuentes bonitas</a>
+      <a href="/es/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Texto pequeño</a>
+      <a href="/es/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fuentes cursivas</a>
+      <a href="/es/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fuentes burbuja</a>
+      <a href="/es/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Texto glitch</a>
+      <a href="/es/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Símbolos</a>
+    </div>
+  </section>
+
+</article>
+
+  <FaqSection lang="es" heading="Preguntas frecuentes sobre fuentes de Instagram" items={faq} />
+</InstagramFontsPage>

@@ -1,0 +1,179 @@
+---
+// Article for the Instagram Fonts page (ar). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'كيف يمكنني تغيير الخط في النبذة التعريفية على إنستغرام؟', answer: 'يمكنك استخدام مولّد خطوط إنستغرام لتغيير الخط في نبذتك التعريفية. اكتب سطر النبذة، وانسخ نمطًا أنيقًا، ثم الصقه في تعديل الملف الشخصي.' },
+  { question: 'هل يمكنني استخدام خطوط إنستغرام في اسم المستخدم؟', answer: 'نعم، يمكنك استخدام النص المزخرف في اسم العرض. اترك اسم المستخدم الفعلي بحروف عادية حتى يجدك الناس بسهولة في البحث.' },
+  { question: 'هل مولّد خطوط إنستغرام مجاني؟', answer: 'نعم، مولّد خطوط إنستغرام مجاني تمامًا. لا تحتاج إلى دفع أي مال لبدء إنشاء نص أنيق به.' },
+  { question: 'هل يمكنني نسخ النص المزخرف ولصقه في تعليق إنستغرام؟', answer: 'نعم، يمكنك نسخ أي نمط خط من هذه الصفحة ولصقه في التعليق أو الرد أو القصة أينما تريد استخدامه.' },
+  { question: 'كيف يمكنني الحصول على خط متصل لإنستغرام؟', answer: 'يمكنك اختيار نمط متصل أو مخطوط من القائمة أعلاه. انسخه والصقه في نبذتك التعريفية أو تعليقك.' },
+  { question: 'لماذا تظهر بعض خطوط إنستغرام كمربعات على هاتفي؟', answer: 'بعض الهواتف لا تدعم كل مجموعات أحرف Unicode. إذا رأيت مربعات، اختر نمطًا أبسط مثل العريض أو المائل.' },
+];
+
+---
+
+<InstagramFontsPage lang="ar">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>خطوط إنستغرام للنسخ واللصق</h2>
+        <p class="mt-4 leading-7 text-gray-700">أداة <strong>مولّد خطوط إنستغرام</strong> تجعل إنشاء نص مزخرف لنبذتك التعريفية مجانًا أمرًا سهلًا. بنقرة واحدة فقط، يمكنك نسخ نص أنيق ولصقه أينما تريد. تتيح لك الأداة أيضًا إنشاء <strong>خطوط نبذة</strong> غير محدودة باستخدام <a href="/ar/" class="font-semibold text-violet-700 underline">خطوط النسخ واللصق</a> لدينا.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="مولّد خطوط إنستغرام يعرض خطوط نبذة مزخرفة للنسخ واللصق" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ما هو مولّد خطوط إنستغرام؟</h2>
+    <p class="mt-4 leading-7 text-gray-700">الأداة التي تحوّل الحروف العادية إلى أحرف Unicode أنيقة تُعرف باسم مولّد خطوط إنستغرام. هذه الأحرف جزء من جدول Unicode. ويمكن استخدام هذه النصوص المزخرفة في الأماكن التي لا يسمح لك فيها إنستغرام بتنسيق نصك.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">خطوط نصية أم رموز نصية؟</h3>
+    <p class="mt-3 leading-7 text-gray-700">هذه الأحرف الأنيقة ليست خطوطًا حقيقية. إنها أحرف Unicode منفصلة تبدو فقط مثل الخط. لهذا يمكنك نسخها مباشرة، وسينتقل التصميم مع نصك.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">أنماط خطوط يمكنك نسخها</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">خطوط <a href="/ar/bold/" class="font-semibold text-violet-700 underline">عريضة</a> ومائلة</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/cursive/" class="font-semibold text-violet-700 underline">خطوط متصلة</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/bubble-fonts/" class="font-semibold text-violet-700 underline">خطوط فقاعية</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">خط مزدوج الخطوط</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/gothic-font/" class="font-semibold text-violet-700 underline">خط فراكتور</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/underline/" class="font-semibold text-violet-700 underline">خطوط تحتها خط</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/strikethrough/" class="font-semibold text-violet-700 underline">خطوط مشطوبة</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/upside-down-text/" class="font-semibold text-violet-700 underline">خطوط مقلوبة</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/glitch-text/" class="font-semibold text-violet-700 underline">نص غليتش</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ar/symbols/" class="font-semibold text-violet-700 underline">رموز</a> وخطوط إيموجي</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>كيف تغيّر الخط على إنستغرام؟</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. اكتب نصك</h3>
+        <p class="mt-2 leading-7 text-gray-700">أدخل اسمك أو سطر النبذة في المربع أعلاه لإنشاء أنماط النص.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. اختر نمط خط</h3>
+        <p class="mt-2 leading-7 text-gray-700">ستنشئ الأداة العديد من تنويعات الخطوط لك. يمكنك اختيار النمط الذي يناسبك، أو مزج نمطين في سطر واحد.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. انسخه والصقه</h3>
+        <p class="mt-2 leading-7 text-gray-700">يمكنك نسخ النمط مباشرة بالنقر على زر النسخ. بعد النسخ، الصقه في تعديل الملف الشخصي أو في تعليقك واستخدمه أينما تريد.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="كيفية تغيير الخط على إنستغرام بالنسخ واللصق في ثلاث خطوات" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ميزات إضافية في مولّد الخطوط هذا</h2>
+        <p class="mt-4 leading-7 text-gray-700">إليك بعض ميزات أداة مولّد الخطوط لدينا التي تجعلها خيارًا فريدًا.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">تنويعات خطوط كثيرة</h3>
+        <p class="mt-2 leading-7 text-gray-700">ميزة أخرى في أداتنا هي توفر العديد من فئات الخطوط. يمكنك اختيار فئة مثل العريض أو المتصل أو القوطي واختيار تصميم مختلف لملفك الشخصي.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">رموز النبذة</h3>
+        <p class="mt-2 leading-7 text-gray-700">تتيح لك أداتنا إضافة رموز صغيرة مع نصك بنسخها مباشرة. رمز أو رمزان يكفيان لجعل نبذتك تبدو مكتملة.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">أنماط أنيقة ونظيفة</h3>
+        <p class="mt-2 leading-7 text-gray-700">بعض الأنماط قريبة من الحروف العادية وأسهل في القراءة. وهي مفيدة عندما تريد مظهرًا أنيقًا لاسمك.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="أمثلة على تنويعات الخطوط ورموز النبذة للملف الشخصي" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>أين تستخدم خطوط إنستغرام؟</h2>
+    <p class="mt-4 leading-7 text-gray-700">يمكن استخدام أنماط الخطوط هذه لأغراض عديدة. ومن أهمها ما يلي. يعمل النص نفسه أيضًا على شبكات اجتماعية أخرى مثل واتساب وفيسبوك وإكس.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">نبذة إنستغرام</h3>
+        <p class="mt-3 leading-7 text-gray-700">يمكنك استخدام هذه الخطوط في نبذتك لمنح ملفك الشخصي مظهرًا مزخرفًا. اترك سطرًا واحدًا مزخرفًا والباقي بسيطًا، حتى يتمكن الناس من قراءته بسهولة.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">اسم المستخدم واسم العرض</h3>
+        <p class="mt-3 leading-7 text-gray-700">وبالمثل، يمكنك استخدام هذه الخطوط لإنشاء اسم عرض مختلف. هذا يمنح ملفك الشخصي هويته الخاصة.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">التعليقات والردود</h3>
+        <p class="mt-3 leading-7 text-gray-700">يمكنك استخدام النص العريض في تعليقك للفت الانتباه إلى النقطة المهمة. هذا يساعد منشورك على البروز أثناء تصفح الناس.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">القصص والريلز</h3>
+        <p class="mt-3 leading-7 text-gray-700">يمكنك استخدام النص المتصل في قصتك لمنحها مظهرًا ناعمًا وممتعًا. وهو مفيد أيضًا للاقتباسات ومنشورات أعياد الميلاد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>ما الخطوط التي ستعمل في نبذتك؟</h2>
+    <p class="mt-4 leading-7 text-gray-700">معظم هذه الخطوط ستعمل في نبذتك. حظر إنستغرام بعض الأحرف المزخرفة، لذا قد لا تظهر بعض الأنماط بشكل صحيح. يمكنك اختبار نمط بسهولة بوضعه في نبذتك ومعرفة ما إذا كان يعمل.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>أدوات أخرى</h2>
+    <p class="mt-4 leading-7 text-gray-700">اكتشف المزيد من أدواتنا الشائعة.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/ar/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">صانع النبذة الجمالية</a>
+      <a href="/ar/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">إضافة نص إلى صورة</a>
+      <a href="/ar/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">خطوط جمالية</a>
+      <a href="/ar/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">خطوط رائعة</a>
+      <a href="/ar/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">خطوط لطيفة</a>
+      <a href="/ar/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">نص صغير</a>
+      <a href="/ar/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">خطوط متصلة</a>
+      <a href="/ar/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">خطوط فقاعية</a>
+      <a href="/ar/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">نص غليتش</a>
+      <a href="/ar/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">رموز</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="ar" heading="الأسئلة الشائعة عن خطوط إنستغرام" items={faq} />
+</InstagramFontsPage>

@@ -1,0 +1,179 @@
+---
+// Article for the Instagram Fonts page (ja). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'Instagramのプロフィール文のフォントはどうやって変えられますか？', answer: 'Instagramフォントジェネレーターを使えば、プロフィール文のフォントを変えられます。プロフィールの一文を入力し、おしゃれなスタイルをコピーして、プロフィール編集に貼り付けるだけです。' },
+  { question: 'Instagramのフォントをユーザーネームに使えますか？', answer: 'はい、表示名には装飾文字を使えます。実際のユーザーネームは通常の文字のままにしておくと、検索で見つけてもらいやすくなります。' },
+  { question: 'Instagramフォントジェネレーターは無料で使えますか？', answer: 'はい、Instagramフォントジェネレーターは完全に無料です。おしゃれな文字を作るのにお金はかかりません。' },
+  { question: 'Instagramのキャプションに装飾文字をコピーして貼り付けられますか？', answer: 'はい、このページのどのフォントスタイルもコピーして、キャプションやコメント、ストーリーなど好きな場所に貼り付けられます。' },
+  { question: 'Instagram用の筆記体フォントはどうやって手に入れられますか？', answer: '上のリストから筆記体やスクリプトのスタイルを選べます。コピーしてプロフィール文やキャプションに貼り付けるだけです。' },
+  { question: 'なぜ一部のInstagramフォントがスマホで四角く表示されるのですか？', answer: '一部のスマホはすべてのUnicode文字に対応していません。四角が表示される場合は、太字や斜体などシンプルなスタイルを選んでください。' },
+];
+
+---
+
+<InstagramFontsPage lang="ja">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagramフォントのコピー＆ペースト</h2>
+        <p class="mt-4 leading-7 text-gray-700">私たちの<strong>Instagramフォントジェネレーター</strong>を使えば、プロフィール用の装飾文字を無料で簡単に作れます。ワンクリックで、おしゃれな文字を好きな場所にコピーして貼り付けられます。このツールでは、私たちの<a href="/ja/" class="font-semibold text-violet-700 underline">コピー＆ペーストフォント</a>を使って、<strong>プロフィール用フォント</strong>を無制限に作ることもできます。</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="コピー＆ペーストできるプロフィール用装飾フォントを表示するInstagramフォントジェネレーター" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagramフォントジェネレーターとは？</h2>
+    <p class="mt-4 leading-7 text-gray-700">通常の文字をおしゃれなUnicode文字に変えるツールを、Instagramフォントジェネレーターと呼びます。これらの文字はUnicode表の一部です。この装飾文字は、Instagramで文字の書式を変えられない場所でも使えます。</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">文字フォント、それとも文字記号？</h3>
+    <p class="mt-3 leading-7 text-gray-700">これらのおしゃれな文字は本当のフォントではありません。フォントのように見える、別のUnicode文字です。だからそのままコピーでき、デザインも文字と一緒に付いていきます。</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">コピーできるフォントスタイル</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/bold/" class="font-semibold text-violet-700 underline">太字</a> と斜体フォント</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/cursive/" class="font-semibold text-violet-700 underline">筆記体フォント</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/bubble-fonts/" class="font-semibold text-violet-700 underline">バブルフォント</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">二重線フォント</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/gothic-font/" class="font-semibold text-violet-700 underline">フラクトゥールフォント</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/underline/" class="font-semibold text-violet-700 underline">下線フォント</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/strikethrough/" class="font-semibold text-violet-700 underline">取り消し線フォント</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/upside-down-text/" class="font-semibold text-violet-700 underline">逆さまフォント</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/glitch-text/" class="font-semibold text-violet-700 underline">グリッチ文字</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/ja/symbols/" class="font-semibold text-violet-700 underline">記号</a> と絵文字フォント</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagramでフォントを変える方法は？</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. 文字を入力する</h3>
+        <p class="mt-2 leading-7 text-gray-700">上のボックスに名前やプロフィールの一文を入力すると、文字スタイルが生成されます。</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. フォントスタイルを選ぶ</h3>
+        <p class="mt-2 leading-7 text-gray-700">ツールがたくさんのフォントのバリエーションを作ります。気に入ったものを選んだり、1行の中で2つのスタイルを組み合わせたりできます。</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. コピーして貼り付ける</h3>
+        <p class="mt-2 leading-7 text-gray-700">コピーボタンをクリックすれば、スタイルをそのままコピーできます。コピーしたら、プロフィール編集やキャプションに貼り付けて、好きな場所で使ってください。</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="3つのステップでコピー＆ペーストしてInstagramのフォントを変える方法" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>このフォントジェネレーターの追加機能</h2>
+        <p class="mt-4 leading-7 text-gray-700">私たちのフォントジェネレーターを特別な選択肢にしている機能を紹介します。</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">たくさんのフォントのバリエーション</h3>
+        <p class="mt-2 leading-7 text-gray-700">このツールのもう一つの機能は、たくさんのフォントカテゴリがあることです。太字、筆記体、ゴシックなどのカテゴリを選んで、プロフィールに違うデザインを選べます。</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">プロフィール用記号</h3>
+        <p class="mt-2 leading-7 text-gray-700">このツールでは、小さな記号を直接コピーして文字に添えられます。記号が1つか2つあれば、プロフィールが完成した印象になります。</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">すっきりしたきれいなスタイル</h3>
+        <p class="mt-2 leading-7 text-gray-700">一部のスタイルは通常の文字に近く、読みやすくなっています。名前をすっきり見せたいときに便利です。</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="プロフィール用のフォントのバリエーションと記号の例" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagramフォントはどこで使えますか？</h2>
+    <p class="mt-4 leading-7 text-gray-700">これらのフォントスタイルは、いろいろな目的に使えます。主なものは次のとおりです。同じ文字はWhatsApp、Facebook、Xなどの他のSNSでも使えます。</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Instagramのプロフィール文</h3>
+        <p class="mt-3 leading-7 text-gray-700">プロフィール文にこれらのフォントを使うと、プロフィールが装飾された印象になります。1行だけ装飾して残りはシンプルにすると、読みやすくなります。</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">ユーザーネームと表示名</h3>
+        <p class="mt-3 leading-7 text-gray-700">同じように、これらのフォントで一味違う表示名を作れます。これでプロフィールに独自の個性が出ます。</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">キャプションとコメント</h3>
+        <p class="mt-3 leading-7 text-gray-700">キャプションで太字を使うと、大事なポイントに注目してもらえます。スクロールしている人の目に投稿が留まりやすくなります。</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">ストーリーとリール</h3>
+        <p class="mt-3 leading-7 text-gray-700">ストーリーに筆記体を使うと、柔らかく楽しい印象になります。名言や誕生日の投稿にも便利です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>プロフィール文で使えるフォントはどれですか？</h2>
+    <p class="mt-4 leading-7 text-gray-700">これらのフォントのほとんどはプロフィール文で使えます。Instagramは一部の装飾文字をブロックしているため、いくつかのスタイルは正しく表示されないことがあります。スタイルをプロフィールに入れてみれば、使えるかどうか簡単に確認できます。</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>その他のツール</h2>
+    <p class="mt-4 leading-7 text-gray-700">人気のツールをさらに見つけましょう。</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/ja/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">おしゃれプロフィールメーカー</a>
+      <a href="/ja/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">写真に文字を追加</a>
+      <a href="/ja/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">おしゃれフォント</a>
+      <a href="/ja/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">クールフォント</a>
+      <a href="/ja/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">かわいいフォント</a>
+      <a href="/ja/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">小さい文字</a>
+      <a href="/ja/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">筆記体フォント</a>
+      <a href="/ja/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">バブルフォント</a>
+      <a href="/ja/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">グリッチ文字</a>
+      <a href="/ja/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">記号</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="ja" heading="Instagramフォントのよくある質問" items={faq} />
+</InstagramFontsPage>

@@ -1,0 +1,179 @@
+---
+// Article for the Instagram Fonts page (tr). Written by hand; the tool above it comes from InstagramFontsPage.
+import InstagramFontsPage from '../../components/InstagramFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'Instagram biyografimdeki yazı tipini nasıl değiştirebilirim?', answer: 'Biyografinizdeki yazı tipini değiştirmek için Instagram Yazı Tipi Oluşturucumuzu kullanabilirsiniz. Biyografi satırınızı yazın, şık bir stil kopyalayın ve Profili Düzenle kısmına yapıştırın.' },
+  { question: 'Instagram yazı tiplerini kullanıcı adımda kullanabilir miyim?', answer: 'Evet, görünen adınızda süslü metin kullanabilirsiniz. İnsanların sizi aramada kolayca bulabilmesi için asıl kullanıcı adınızı normal harflerle bırakın.' },
+  { question: 'Instagram Yazı Tipi Oluşturucu ücretsiz mi?', answer: 'Evet, Instagram Yazı Tipi Oluşturucu tamamen ücretsizdir. Onunla şık metin oluşturmaya başlamak için para ödemeniz gerekmez.' },
+  { question: 'Instagram açıklamama süslü metni kopyalayıp yapıştırabilir miyim?', answer: 'Evet, bu sayfadan herhangi bir yazı tipi stilini kopyalayıp açıklamanıza, yorumunuza veya hikayenize, nerede kullanmak isterseniz oraya yapıştırabilirsiniz.' },
+  { question: 'Instagram için el yazısı fontunu nasıl alabilirim?', answer: 'Yukarıdaki listeden bir el yazısı veya script stili seçebilirsiniz. Sadece kopyalayın ve biyografinize veya açıklamanıza yapıştırın.' },
+  { question: 'Bazı Instagram yazı tipleri telefonumda neden kutu olarak görünüyor?', answer: 'Bazı telefonlar her Unicode karakter setini desteklemez. Kutu görürseniz, kalın veya italik gibi daha basit bir stil seçin.' },
+];
+
+---
+
+<InstagramFontsPage lang="tr">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="instagram-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagram Yazı Tipleri Kopyala ve Yapıştır</h2>
+        <p class="mt-4 leading-7 text-gray-700"><strong>Instagram Yazı Tipi Oluşturucu</strong> aracımız, biyografiniz için ücretsiz süslü metin oluşturmayı kolaylaştırır. Sadece tek tıklamayla şık metni istediğiniz yere kopyalayıp yapıştırabilirsiniz. Araç ayrıca <a href="/tr/" class="font-semibold text-violet-700 underline">kopyala ve yapıştır yazı tiplerimizi</a> kullanarak sınırsız <strong>biyografi yazı tipi</strong> oluşturmanıza da izin verir.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fonts-generator-preview.webp" alt="Kopyalayıp yapıştırmak için süslü biyografi yazı tiplerini gösteren Instagram yazı tipi oluşturucu" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagram Yazı Tipi Oluşturucu Nedir?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Normal harfleri şık Unicode karakterlerine çeviren araca Instagram Yazı Tipi Oluşturucu denir. Bu karakterler Unicode tablosunun bir parçasıdır. Bu süslü metinler, Instagram metninizi biçimlendirmenize izin vermeyen yerlerde kullanılabilir.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Metin Yazı Tipleri mi, Metin Sembolleri mi?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Bu şık karakterler gerçek yazı tipleri değildir. Onlar sadece yazı tipi gibi görünen ayrı Unicode karakterleridir. Bu yüzden onları doğrudan kopyalayabilirsiniz ve tasarım metninizle birlikte gider.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Kopyalayabileceğiniz Yazı Tipi Stilleri</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/bold/" class="font-semibold text-violet-700 underline">Kalın</a> ve İtalik Yazı Tipleri</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/cursive/" class="font-semibold text-violet-700 underline">El Yazısı Fontları</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/bubble-fonts/" class="font-semibold text-violet-700 underline">Baloncuk Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">Ⓑⓘⓞ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Çift Çizgili Yazı Tipi</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕒𝕡𝕥𝕚𝕠𝕟</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/gothic-font/" class="font-semibold text-violet-700 underline">Fraktur Yazı Tipi</a></h4>
+        <p class="mt-2 text-gray-700">𝕾𝖙𝖔𝖗𝖞</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/underline/" class="font-semibold text-violet-700 underline">Altı Çizili Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">R̲e̲e̲l̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/strikethrough/" class="font-semibold text-violet-700 underline">Üstü Çizili Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/upside-down-text/" class="font-semibold text-violet-700 underline">Ters Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐuɹǝsn</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/glitch-text/" class="font-semibold text-violet-700 underline">Glitch Metni</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/symbols/" class="font-semibold text-violet-700 underline">Semboller</a> ve Emoji Yazı Tipleri</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagram Yazı Tipi Nasıl Değiştirilir?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Metninizi Yazın</h3>
+        <p class="mt-2 leading-7 text-gray-700">Metin stilleri oluşturmak için adınızı veya biyografi satırınızı yukarıdaki kutuya girin.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Bir Yazı Tipi Stili Seçin</h3>
+        <p class="mt-2 leading-7 text-gray-700">Araç sizin için birçok yazı tipi çeşidi oluşturacaktır. Rahat olduğunuz stili seçebilir veya tek satırda iki stili karıştırıp eşleştirebilirsiniz.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Kopyalayın ve Yapıştırın</h3>
+        <p class="mt-2 leading-7 text-gray-700">Kopyala düğmesine tıklayarak stili doğrudan kopyalayabilirsiniz. Kopyaladıktan sonra Profili Düzenle kısmına veya açıklamanıza yapıştırın ve istediğiniz yerde kullanın.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-instagram-fonts.webp" alt="Üç adımda kopyala ve yapıştır ile Instagram yazı tipini değiştirme" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Bu Yazı Tipi Oluşturucunun Ekstra Özellikleri</h2>
+        <p class="mt-4 leading-7 text-gray-700">İşte yazı tipi oluşturucu aracımızın onu benzersiz bir seçim yapan bazı özellikleri.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Birçok Yazı Tipi Çeşidi</h3>
+        <p class="mt-2 leading-7 text-gray-700">Aracımızın bir başka özelliği de birçok yazı tipi kategorisinin bulunmasıdır. Kalın, el yazısı veya gotik gibi bir kategori seçebilir ve profiliniz için farklı bir tasarım seçebilirsiniz.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Biyografi Sembolleri</h3>
+        <p class="mt-2 leading-7 text-gray-700">Aracımız, metninize doğrudan kopyalayarak küçük semboller eklemenize izin verir. Biyografinizin tamamlanmış görünmesi için bir veya iki sembol yeterlidir.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Düzenli ve Temiz Stiller</h3>
+        <p class="mt-2 leading-7 text-gray-700">Bazı stiller normal harflere yakındır ve okunması daha kolaydır. Adınız için düzenli bir görünüm istediğinizde bunlar kullanışlıdır.</p>
+      </div>
+      <figure>
+        <img src="/images/instagram-fancy-fonts-examples.webp" alt="Bir profil için yazı tipi çeşitleri ve biyografi sembolleri örnekleri" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Instagram Yazı Tipleri Nerede Kullanılır?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Bu yazı tipi stilleri çeşitli amaçlarla kullanılabilir. Bunların başlıcaları şunlardır. Aynı metin WhatsApp, Facebook ve X gibi diğer sosyal ağlarda da çalışır.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Instagram Biyografisi</h3>
+        <p class="mt-3 leading-7 text-gray-700">Profilinize süslü bir görünüm vermek için bu yazı tiplerini biyografinizde kullanabilirsiniz. İnsanların kolayca okuyabilmesi için bir satırı süslü, geri kalanını basit bırakın.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Kullanıcı Adı ve Görünen Ad</h3>
+        <p class="mt-3 leading-7 text-gray-700">Benzer şekilde, farklı bir görünen ad oluşturmak için bu yazı tiplerini kullanabilirsiniz. Bu, profilinize kendi kimliğini verir.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Açıklamalar ve Yorumlar</h3>
+        <p class="mt-3 leading-7 text-gray-700">Önemli noktaya dikkat çekmek için açıklamanızda kalın metin kullanabilirsiniz. Bu, insanlar kaydırırken gönderinizin öne çıkmasına yardımcı olur.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Hikayeler ve Reels</h3>
+        <p class="mt-3 leading-7 text-gray-700">Hikayenize yumuşak ve eğlenceli bir görünüm vermek için el yazısı metin kullanabilirsiniz. Alıntılar ve doğum günü gönderileri için de kullanışlıdır.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Hangi Yazı Tipleri Biyografinizde Çalışacak?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Bu yazı tiplerinin çoğu biyografinizde çalışacaktır. Instagram bazı süslü karakterleri engelledi, bu yüzden birkaç stil düzgün görünmeyebilir. Bir stili biyografinize koyup çalışıp çalışmadığını görerek kolayca test edebilirsiniz.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Diğer Araçlar</h2>
+    <p class="mt-4 leading-7 text-gray-700">Popüler araçlarımızdan daha fazlasını keşfedin.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/tr/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Estetik Biyografi Oluşturucu</a>
+      <a href="/tr/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fotoğrafa Metin Ekle</a>
+      <a href="/tr/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Estetik Yazı Tipleri</a>
+      <a href="/tr/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Havalı Yazı Tipleri</a>
+      <a href="/tr/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Sevimli Yazı Tipleri</a>
+      <a href="/tr/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Küçük Metin</a>
+      <a href="/tr/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">El Yazısı Fontları</a>
+      <a href="/tr/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Baloncuk Yazı Tipleri</a>
+      <a href="/tr/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Glitch Metni</a>
+      <a href="/tr/symbols/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Semboller</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="tr" heading="Instagram Yazı Tipleri SSS" items={faq} />
+</InstagramFontsPage>
