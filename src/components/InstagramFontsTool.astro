@@ -31,7 +31,8 @@ const i18n = { copied: T.copied, copy: T.copy, sample: T.sample };
           <li class="card flex items-center justify-between gap-4 px-3.5 py-3" data-slug={r.slug}>
             <div class="min-w-0">
               <div class="text-[.72rem] uppercase tracking-wide text-text-muted mb-1">{r.name}</div>
-              <div class="break-words text-[1.15rem] leading-[1.5] whitespace-pre-wrap" dir="ltr" data-role="out">{r.out}</div>
+            <div class="break-words text-[1.15rem] leading-[1.5] whitespace-pre-wrap [font-family:'Apple_Color_Emoji','Segoe_UI_Emoji','Noto_Color_Emoji',sans-serif]" dir="ltr" data-role="out">{r.out}</div>
+            
             </div>
             <button type="button" class="btn shrink-0 min-w-[84px] min-h-[44px] justify-center" data-role="copy" aria-label={T.copyAria.replace('{style}', r.name)}>{T.copy}</button>
           </li>
