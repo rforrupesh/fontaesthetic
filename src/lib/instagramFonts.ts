@@ -34,6 +34,22 @@ const DECORATED: [string, string, string, string][] = [
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+// Blue Box: Regional Indicator letters (🇦-🇿), the blue tiles seen on Instagram/X.
+// A space between letters stops two of them pairing up into a flag emoji.
+const blueBox = (text: string): string =>
+  text
+    .split(' ')
+    .map((word) =>
+      [...word]
+        .map((ch) =>
+          /[a-z]/i.test(ch)
+            ? String.fromCodePoint(0x1f1e6 + ch.toUpperCase().charCodeAt(0) - 65)
+            : ch
+        )
+        .join(' ')
+    )
+    .join('   ');
+
 export const INSTAGRAM_STYLES: InstagramStyle[] = [
   ...PLAIN.map((name) => ({ slug: slug(name), name, convert: (t: string) => apply(name, t) })),
   ...DECORATED.map(([name, base, pre, post]) => ({
