@@ -24,7 +24,7 @@ const T: Record<string, InstagramFontsText> = {
     description: 'Free Instagram fonts generator. Type your text, preview cursive, bold, aesthetic and more styles live, then copy and paste into your Instagram bio, captions and comments.',
     h1: 'Instagram Fonts Generator',
     subtitle: 'Type your text, pick a stylish font, and copy it for your Instagram bio, username or caption. Free, no sign-up needed.',
-    label: 'Your text', placeholder: 'Type your Instagram bio or caption here', sample: 'Living my best life',
+    label: 'Your text', placeholder: 'Type your Instagram bio or caption here', sample: 'Instagram Fonts',
     styles: 'Instagram font styles', copy: 'Copy', copied: 'Copied!', copyAria: 'Copy {style}',
     note: 'These are Unicode characters, not real fonts. Some letters may look different or show as empty boxes on older phones.',
   },
