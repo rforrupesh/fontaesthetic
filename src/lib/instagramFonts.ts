@@ -50,8 +50,11 @@ const blueBox = (text: string): string =>
     )
     .join('   ');
 
+
+
 export const INSTAGRAM_STYLES: InstagramStyle[] = [
   ...PLAIN.map((name) => ({ slug: slug(name), name, convert: (t: string) => apply(name, t) })),
+  { slug: 'blue-box', name: 'Blue Box', convert: blueBox },
   ...DECORATED.map(([name, base, pre, post]) => ({
     slug: slug(name), name, convert: (t: string) => pre + apply(base, t) + post,
   })),
