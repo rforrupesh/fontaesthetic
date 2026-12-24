@@ -1,0 +1,179 @@
+---
+// Article for the Facebook Fonts page (de). Written by hand; the tool above it comes from FacebookFontsPage.
+import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'Wie kann ich die Schrift in meinem Facebook-Beitrag ändern?', answer: 'Du kannst unseren Facebook-Schriften-Generator nutzen, um die Schrift in deinem Beitrag zu ändern. Gib einfach deinen Text ein, kopiere einen schicken Stil und füge ihn in deinen Beitrag, Status oder deine Story ein.' },
+  { question: 'Kann ich Facebook-Schriften in meinem Profilnamen verwenden?', answer: 'Ja, du kannst Schmucktext in deinem Profilnamen verwenden. Halte ihn einfach und gut lesbar, damit deine Freunde dich in der Suche leicht finden. Die Facebook-Namensregeln können manche Schmuckzeichen ablehnen, also teste es vor dem Speichern.' },
+  { question: 'Ist der Facebook-Schriften-Generator kostenlos?', answer: 'Ja, der Facebook-Schriften-Generator ist komplett kostenlos. Du musst kein Geld bezahlen, um mit dem Erstellen von schickem Text zu beginnen.' },
+  { question: 'Kann ich Schmucktext in meinen Facebook-Kommentar kopieren und einfügen?', answer: 'Ja, du kannst jeden Schriftstil von dieser Seite kopieren und in deinen Kommentar, Beitrag, deine Gruppe oder deinen Messenger-Chat einfügen, wo immer du ihn verwenden möchtest.' },
+  { question: 'Wie bekomme ich eine Schreibschrift für Facebook?', answer: 'Du kannst einen Schreibschrift- oder Script-Stil aus der Liste oben wählen. Kopiere ihn einfach und füge ihn in deinen Beitrag oder Kommentar ein.' },
+  { question: 'Warum zeigen manche Facebook-Schriften auf meinem Handy Kästchen?', answer: 'Manche Handys unterstützen nicht jeden Unicode-Zeichensatz. Wenn du Kästchen siehst, wähle einen einfacheren Stil wie fett oder kursiv.' },
+];
+
+---
+
+<FacebookFontsPage lang="de">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebook-Schriften kopieren und einfügen</h2>
+        <p class="mt-4 leading-7 text-gray-700">Unser <strong>Facebook-Schriften-Generator</strong> macht es leicht, kostenlos Schmucktext für deine Facebook-Beiträge, Kommentare und deinen Profilnamen zu erstellen. Mit nur einem Klick kannst du schicken Text kopieren und einfügen, wo du möchtest. Das Tool erlaubt dir auch, unbegrenzt <strong>Facebook-Beitragsschriften</strong> für deinen Status, deine Story und Reel-Beschreibungen mit unseren <a href="/de/" class="font-semibold text-violet-700 underline">Schriften zum Kopieren und Einfügen</a> zu erstellen.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Facebook-Schriften-Generator zeigt schicke Beitragsschriften zum Kopieren und Einfügen" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Was ist ein Facebook-Schriften-Generator?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Ein Tool, das normale Buchstaben in schicke Unicode-Zeichen verwandelt, nennt man Facebook-Schriften-Generator. Diese Zeichen sind Teil der Unicode-Tabelle. Diese Schmucktexte können an Stellen verwendet werden, an denen Facebook dir keine Textformatierung erlaubt, wie deine Intro, Bio und die Bildunterschrift deines Titelbilds.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Textschriften oder Textsymbole?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Diese schicken Zeichen sind keine echten Schriften. Es sind separate Unicode-Zeichen, die nur wie eine Schrift aussehen. Darum kannst du sie direkt kopieren, und das Design geht mit deinem Text mit.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Schriftstile, die du kopieren kannst</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/bold/" class="font-semibold text-violet-700 underline">Fette</a> und kursive Schriften</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/cursive/" class="font-semibold text-violet-700 underline">Schreibschriften</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/bubble-fonts/" class="font-semibold text-violet-700 underline">Blasenschriften</a></h4>
+        <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Double-Struck-Schrift</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/gothic-font/" class="font-semibold text-violet-700 underline">Fraktur-Schrift</a></h4>
+        <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/underline/" class="font-semibold text-violet-700 underline">Unterstrichene Schriften</a></h4>
+        <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/strikethrough/" class="font-semibold text-violet-700 underline">Durchgestrichene Schriften</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/upside-down-text/" class="font-semibold text-violet-700 underline">Umgekehrte Schriften</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐu</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/glitch-text/" class="font-semibold text-violet-700 underline">Glitch-Text</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/de/symbols/" class="font-semibold text-violet-700 underline">Symbole</a> und Emoji-Schriften</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Wie ändert man die Schrift auf Facebook?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Gib deinen Text ein</h3>
+        <p class="mt-2 leading-7 text-gray-700">Gib deinen Namen oder deine Beitragszeile in das Feld oben ein, um Textstile zu erstellen.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Wähle einen Schriftstil</h3>
+        <p class="mt-2 leading-7 text-gray-700">Das Tool erstellt viele Schriftvarianten für dich. Du kannst die wählen, die dir gefällt, oder zwei Stile in einer Zeile mischen.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Kopiere und füge ihn ein</h3>
+        <p class="mt-2 leading-7 text-gray-700">Du kannst den Stil direkt kopieren, indem du auf den Kopieren-Button klickst. Nach dem Kopieren füge ihn in deinen Beitrag, Kommentar oder das Namensfeld unter Profil bearbeiten ein und verwende ihn, wo du möchtest.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="So änderst du die Schrift auf Facebook durch Kopieren und Einfügen in drei Schritten" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Extra-Funktionen dieses Schriften-Generators</h2>
+        <p class="mt-4 leading-7 text-gray-700">Hier sind einige Funktionen unseres Schriften-Generators, die ihn zu einer besonderen Wahl machen.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Viele Schriftvarianten</h3>
+        <p class="mt-2 leading-7 text-gray-700">Eine weitere Funktion unseres Tools ist die Verfügbarkeit vieler Schriftkategorien. Du kannst eine Kategorie wie fett, Schreibschrift oder gotisch wählen und ein anderes Design für dein Profil, deine Seite oder deinen Gruppennamen aussuchen.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Beitragssymbole</h3>
+        <p class="mt-2 leading-7 text-gray-700">Unser Tool erlaubt dir, kleine Symbole zu deinem Text hinzuzufügen, indem du sie direkt kopierst. Ein oder zwei Symbole reichen, damit dein Beitrag, Geburtstagswunsch oder deine Messenger-Nachricht komplett aussieht.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Saubere und ordentliche Stile</h3>
+        <p class="mt-2 leading-7 text-gray-700">Manche Stile sind nah an normalen Buchstaben und leichter zu lesen. Sie sind nützlich, wenn du ein ordentliches Aussehen für deinen Namen möchtest.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Beispiele für Schriftvarianten und Beitragssymbole für ein Profil" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Wo kann man Facebook-Schriften verwenden?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Diese Schriftstile können für verschiedene Zwecke verwendet werden. Einige der wichtigsten sind die folgenden. Du kannst sie auch auf deiner Facebook-Seite, in Gruppen und in Marketplace-Angeboten verwenden. Derselbe Text funktioniert auch auf anderen sozialen Netzwerken wie WhatsApp, Instagram und X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Facebook-Beiträge</h3>
+        <p class="mt-3 leading-7 text-gray-700">Du kannst diese Schriften in deinem Beitrag verwenden, um ihm ein verziertes Aussehen zu geben. Halte eine Zeile schick und den Rest einfach, damit die Leute es leicht lesen können. Es funktioniert gut für Status-Updates, Zitate und Geburtstagsbeiträge.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Profilname</h3>
+        <p class="mt-3 leading-7 text-gray-700">Genauso kannst du diese Schriften verwenden, um einen anderen Profilnamen zu erstellen. Das gibt deinem Profil seine eigene Identität. Du kannst auch deine Intro-Zeile und den Namen deiner Seite gestalten.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Kommentare</h3>
+        <p class="mt-3 leading-7 text-gray-700">Du kannst fetten Text in deinem Kommentar verwenden, um die Aufmerksamkeit auf den wichtigen Punkt zu lenken. Das hilft deinem Kommentar aufzufallen, während die Leute durch ihren Feed scrollen.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Seiten und Gruppen</h3>
+        <p class="mt-3 leading-7 text-gray-700">Du kannst Schreibschrift-Text in deinem Seiten- oder Gruppenbeitrag verwenden, um ihm ein weiches und lustiges Aussehen zu geben. Er ist auch nützlich für Gruppenankündigungen, Seitenbeiträge und Veranstaltungsnamen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Welche Schriften funktionieren in deinem Beitrag?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Die meisten dieser Schriften funktionieren in deinem Beitrag. Facebook hat einige Schmuckzeichen blockiert, sodass manche Stile möglicherweise nicht richtig erscheinen. Du kannst einen Stil leicht testen, indem du ihn in deinen Beitrag setzt und siehst, ob er funktioniert. Für deinen Profilnamen kann Facebook dich bitten, die Änderung zu bestätigen, also wähle einen Stil, der lesbar bleibt.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Andere Tools</h2>
+    <p class="mt-4 leading-7 text-gray-700">Entdecke mehr von unseren beliebten Tools.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/de/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Instagram-Schriften</a>
+      <a href="/de/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Ästhetik-Bio-Maker</a>
+      <a href="/de/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Text zu Foto hinzufügen</a>
+      <a href="/de/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Ästhetische Schriften</a>
+      <a href="/de/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Coole Schriften</a>
+      <a href="/de/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Niedliche Schriften</a>
+      <a href="/de/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Kleiner Text</a>
+      <a href="/de/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Schreibschriften</a>
+      <a href="/de/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Blasenschriften</a>
+      <a href="/de/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Glitch-Text</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="de" heading="Facebook-Schriften FAQ" items={faq} />
+</FacebookFontsPage>

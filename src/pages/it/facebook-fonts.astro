@@ -1,0 +1,179 @@
+---
+// Article for the Facebook Fonts page (it). Written by hand; the tool above it comes from FacebookFontsPage.
+import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'Come posso cambiare il carattere nel mio post di Facebook?', answer: 'Puoi usare il nostro Generatore di font per Facebook per cambiare il carattere del tuo post. Scrivi il testo, copia uno stile elegante e incollalo nel post, nello stato o nella storia.' },
+  { question: 'Posso usare i font di Facebook nel nome del mio profilo?', answer: 'Sì, puoi usare testo decorato nel nome del profilo. Mantienilo semplice e leggibile, così i tuoi amici possono trovarti facilmente nella ricerca. Le regole sui nomi di Facebook potrebbero rifiutare alcuni caratteri decorati, quindi provalo prima di salvare.' },
+  { question: 'Il Generatore di font per Facebook è gratuito?', answer: 'Sì, il Generatore di font per Facebook è completamente gratuito. Non devi pagare nulla per iniziare a creare testo elegante.' },
+  { question: 'Posso copiare e incollare testo decorato nel mio commento su Facebook?', answer: 'Sì, puoi copiare qualsiasi stile da questa pagina e incollarlo nel commento, nel post, nel gruppo o nella chat di Messenger, ovunque vuoi usarlo.' },
+  { question: 'Come posso ottenere un carattere corsivo per Facebook?', answer: 'Puoi scegliere uno stile corsivo o script dall\'elenco qui sopra. Copialo e incollalo nel post o nel commento.' },
+  { question: 'Perché alcuni font di Facebook si vedono come quadratini sul mio telefono?', answer: 'Alcuni telefoni non supportano tutti i caratteri Unicode. Se vedi dei quadratini, scegli uno stile più semplice come il grassetto o il corsivo.' },
+];
+
+---
+
+<FacebookFontsPage lang="it">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font per Facebook da copiare e incollare</h2>
+        <p class="mt-4 leading-7 text-gray-700">Il nostro strumento <strong>Generatore di font per Facebook</strong> rende facile creare testo decorato per i tuoi post, commenti e nome del profilo Facebook gratis. Con un solo clic puoi copiare e incollare testo elegante dove vuoi. Lo strumento ti permette anche di generare <strong>font per post Facebook</strong> illimitati per il tuo stato, la storia e le didascalie dei reel usando i nostri <a href="/it/" class="font-semibold text-violet-700 underline">font da copiare e incollare</a>.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Generatore di font per Facebook che mostra font decorati per post da copiare e incollare" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Cos'è un Generatore di font per Facebook?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Uno strumento che trasforma le lettere normali in eleganti caratteri Unicode si chiama Generatore di font per Facebook. Questi caratteri fanno parte della tabella Unicode. Questi testi decorati possono essere usati nei punti in cui Facebook non ti permette di formattare il testo, come la tua presentazione, la bio e la didascalia della foto di copertina.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Font di testo o simboli di testo?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Questi caratteri eleganti non sono veri font. Sono caratteri Unicode separati che sembrano solo un font. Ecco perché puoi copiarli direttamente e il design andrà insieme al tuo testo.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Stili di font che puoi copiare</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/bold/" class="font-semibold text-violet-700 underline">Grassetto</a> e font corsivi</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/cursive/" class="font-semibold text-violet-700 underline">Font corsivi</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/bubble-fonts/" class="font-semibold text-violet-700 underline">Font a bolle</a></h4>
+        <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Font Double Struck</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/gothic-font/" class="font-semibold text-violet-700 underline">Font Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/underline/" class="font-semibold text-violet-700 underline">Font sottolineati</a></h4>
+        <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/strikethrough/" class="font-semibold text-violet-700 underline">Font barrati</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/upside-down-text/" class="font-semibold text-violet-700 underline">Font capovolti</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐu</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/glitch-text/" class="font-semibold text-violet-700 underline">Testo glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/it/symbols/" class="font-semibold text-violet-700 underline">Simboli</a> e font emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Come cambiare font su Facebook?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Scrivi il tuo testo</h3>
+        <p class="mt-2 leading-7 text-gray-700">Inserisci il tuo nome o la riga del post nella casella qui sopra per generare gli stili di testo.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Scegli uno stile di font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Lo strumento genererà molte varianti di font per te. Puoi scegliere quella che preferisci, oppure mescolare due stili in una sola riga.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Copialo e incollalo</h3>
+        <p class="mt-2 leading-7 text-gray-700">Puoi copiare lo stile direttamente cliccando sul pulsante Copia. Dopo aver copiato, incollalo nel post, nel commento o nel campo del nome in Modifica profilo e usalo dove vuoi.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Come cambiare font su Facebook copiando e incollando in tre passaggi" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Funzioni extra di questo generatore di font</h2>
+        <p class="mt-4 leading-7 text-gray-700">Ecco alcune funzioni del nostro generatore di font che lo rendono una scelta unica.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Molte varianti di font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Un'altra funzione del nostro strumento è la disponibilità di molte categorie di font. Puoi scegliere una categoria come grassetto, corsivo o gotico e scegliere un design diverso per il tuo profilo, la pagina o il nome del gruppo.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Simboli per i post</h3>
+        <p class="mt-2 leading-7 text-gray-700">Il nostro strumento ti permette di aggiungere piccoli simboli al testo copiandoli direttamente. Uno o due simboli bastano per far sembrare completo il tuo post, augurio di compleanno o messaggio su Messenger.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Stili puliti e ordinati</h3>
+        <p class="mt-2 leading-7 text-gray-700">Alcuni stili sono vicini alle lettere normali e più facili da leggere. Sono utili quando vuoi un aspetto ordinato per il tuo nome.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Esempi di varianti di font e simboli per post per un profilo" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Dove usare i font per Facebook?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Questi stili di font possono essere usati per diversi scopi. Alcuni dei principali sono i seguenti. Puoi usarli anche sulla tua pagina Facebook, nei gruppi e negli annunci di Marketplace. Lo stesso testo funziona anche su altri social network come WhatsApp, Instagram e X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Post di Facebook</h3>
+        <p class="mt-3 leading-7 text-gray-700">Puoi usare questi font nel tuo post per dargli un aspetto decorato. Mantieni una riga elegante e il resto semplice, così le persone possono leggerlo facilmente. Funziona bene per aggiornamenti di stato, citazioni e post di compleanno.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Nome del profilo</h3>
+        <p class="mt-3 leading-7 text-gray-700">Allo stesso modo, puoi usare questi font per creare un nome del profilo diverso. Questo dà al tuo profilo la sua identità. Puoi anche decorare la tua riga di presentazione e il nome della tua pagina.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Commenti</h3>
+        <p class="mt-3 leading-7 text-gray-700">Puoi usare il testo in grassetto nel commento per attirare l'attenzione sul punto importante. Questo aiuta il tuo commento a risaltare mentre le persone scorrono il loro feed.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Pagine e gruppi</h3>
+        <p class="mt-3 leading-7 text-gray-700">Puoi usare il testo corsivo nel post della tua pagina o del gruppo per dargli un aspetto morbido e divertente. È utile anche per annunci del gruppo, post della pagina e nomi di eventi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Quali font funzioneranno nel tuo post?</h2>
+    <p class="mt-4 leading-7 text-gray-700">La maggior parte di questi font funzionerà nel tuo post. Facebook ha bloccato alcuni caratteri decorati, quindi alcuni stili potrebbero non apparire correttamente. Puoi facilmente provare uno stile mettendolo nel post e vedendo se funziona. Per il nome del profilo, Facebook potrebbe chiederti di confermare la modifica, quindi scegli uno stile che resti leggibile.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Altri strumenti</h2>
+    <p class="mt-4 leading-7 text-gray-700">Scopri altri dei nostri strumenti più popolari.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/it/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font per Instagram</a>
+      <a href="/it/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Creatore di bio estetiche</a>
+      <a href="/it/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Aggiungi testo a foto</a>
+      <a href="/it/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font estetici</a>
+      <a href="/it/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font cool</a>
+      <a href="/it/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font carini</a>
+      <a href="/it/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Testo piccolo</a>
+      <a href="/it/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font corsivi</a>
+      <a href="/it/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font a bolle</a>
+      <a href="/it/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Testo glitch</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="it" heading="FAQ sui font per Facebook" items={faq} />
+</FacebookFontsPage>

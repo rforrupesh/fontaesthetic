@@ -1,0 +1,178 @@
+---
+// Article for the Facebook Fonts page (pl). Written by hand; the tool above it comes from FacebookFontsPage.
+import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [
+  { question: 'Jak mogę zmienić czcionkę w moim poście na Facebooku?', answer: 'Możesz użyć naszego Generatora czcionek Facebook, aby zmienić czcionkę w poście. Po prostu wpisz tekst, skopiuj stylową czcionkę i wklej ją do posta, statusu lub relacji.' },
+  { question: 'Czy mogę używać czcionek Facebook w nazwie profilu?', answer: 'Tak, możesz używać ozdobnego tekstu w nazwie profilu. Zachowaj prostotę i czytelność, aby znajomi łatwo znaleźli Cię w wyszukiwarce. Zasady nazw na Facebooku mogą odrzucić niektóre ozdobne znaki, więc przetestuj je przed zapisaniem.' },
+  { question: 'Czy Generator czcionek Facebook jest darmowy?', answer: 'Tak, Generator czcionek Facebook jest całkowicie darmowy. Nie musisz nic płacić, aby zacząć tworzyć stylowy tekst.' },
+  { question: 'Czy mogę kopiować i wklejać ozdobny tekst w komentarzu na Facebooku?', answer: 'Tak, możesz skopiować dowolny styl czcionki z tej strony i wkleić go w komentarzu, poście, grupie lub czacie Messenger, gdzie tylko chcesz go użyć.' },
+  { question: 'Jak mogę uzyskać czcionkę pisaną ręcznie na Facebooka?', answer: 'Możesz wybrać styl kursywy lub pisma ręcznego z listy powyżej. Po prostu skopiuj go i wklej do posta lub komentarza.' },
+  { question: 'Dlaczego niektóre czcionki Facebook pokazują się jako kwadraty na moim telefonie?', answer: 'Niektóre telefony nie obsługują każdego zestawu znaków Unicode. Jeśli widzisz kwadraty, wybierz prostszy styl, na przykład pogrubienie lub kursywę.' },
+];
+
+---
+
+<FacebookFontsPage lang="pl">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Czcionki Facebook kopiuj i wklej</h2>
+        <p class="mt-4 leading-7 text-gray-700">Nasze narzędzie <strong>Generator czcionek Facebook</strong> ułatwia darmowe tworzenie ozdobnego tekstu do Twoich postów, komentarzy i nazwy profilu na Facebooku. Jednym kliknięciem możesz kopiować i wklejać stylowy tekst, gdzie tylko chcesz. Narzędzie pozwala też tworzyć nieograniczone <strong>czcionki do postów na Facebooku</strong> do statusu, relacji i opisów rolek za pomocą naszych <a href="/pl/" class="font-semibold text-violet-700 underline">czcionek kopiuj i wklej</a>.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Generator czcionek Facebook pokazujący ozdobne czcionki do postów do kopiowania i wklejania" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Czym jest Generator czcionek Facebook?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Narzędzie, które zmienia zwykłe litery w stylowe znaki Unicode, nazywa się Generatorem czcionek Facebook. Te znaki są częścią tabeli Unicode. Ten ozdobny tekst można używać w miejscach, w których Facebook nie pozwala formatować tekstu, na przykład w Twoim intro, bio i opisie zdjęcia w tle.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Czcionki tekstowe czy symbole tekstowe?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Te stylowe znaki nie są prawdziwymi czcionkami. To osobne znaki Unicode, które tylko wyglądają jak czcionka. Dlatego możesz je kopiować bezpośrednio, a wygląd pójdzie razem z Twoim tekstem.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Style czcionek, które możesz skopiować</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/bold/" class="font-semibold text-violet-700 underline">Pogrubienie</a> i czcionki kursywą</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/cursive/" class="font-semibold text-violet-700 underline">Czcionki pisane ręcznie</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/bubble-fonts/" class="font-semibold text-violet-700 underline">Czcionki bąbelkowe</a></h4>
+        <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Czcionka Double Struck</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/gothic-font/" class="font-semibold text-violet-700 underline">Czcionka Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/underline/" class="font-semibold text-violet-700 underline">Czcionki podkreślone</a></h4>
+        <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/strikethrough/" class="font-semibold text-violet-700 underline">Czcionki przekreślone</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/upside-down-text/" class="font-semibold text-violet-700 underline">Czcionki do góry nogami</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐu</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/glitch-text/" class="font-semibold text-violet-700 underline">Tekst Glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/pl/symbols/" class="font-semibold text-violet-700 underline">Symbole</a> i czcionki emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Jak zmienić czcionkę na Facebooku?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Wpisz swój tekst</h3>
+        <p class="mt-2 leading-7 text-gray-700">Wpisz swoje imię lub linijkę posta w pole powyżej, aby wygenerować style tekstu.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Wybierz styl czcionki</h3>
+        <p class="mt-2 leading-7 text-gray-700">Narzędzie wygeneruje dla Ciebie wiele wariantów czcionek. Możesz wybrać ten, który Ci odpowiada, lub połączyć dwa style w jednej linijce.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Skopiuj i wklej</h3>
+        <p class="mt-2 leading-7 text-gray-700">Możesz skopiować styl bezpośrednio, klikając przycisk kopiowania. Po skopiowaniu wklej go do posta, komentarza lub pola nazwy w Edytuj profil i używaj, gdzie tylko chcesz.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Jak zmienić czcionkę na Facebooku przez kopiowanie i wklejanie w trzech krokach" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Dodatkowe funkcje tego generatora czcionek</h2>
+        <p class="mt-4 leading-7 text-gray-700">Oto kilka funkcji naszego narzędzia do generowania czcionek, które czynią je wyjątkowym wyborem.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Wiele wariantów czcionek</h3>
+        <p class="mt-2 leading-7 text-gray-700">Kolejną funkcją naszego narzędzia jest dostępność wielu kategorii czcionek. Możesz wybrać kategorię, na przykład pogrubienie, pismo ręczne lub gotyk, i wybrać inny wygląd dla nazwy swojego profilu, strony lub grupy.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Symbole do postów</h3>
+        <p class="mt-2 leading-7 text-gray-700">Nasze narzędzie pozwala dodawać małe symbole do tekstu, kopiując je bezpośrednio. Jeden lub dwa symbole wystarczą, aby Twój post, życzenia urodzinowe lub wiadomość w Messengerze wyglądały na kompletne.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Schludne i czyste style</h3>
+        <p class="mt-2 leading-7 text-gray-700">Niektóre style są zbliżone do zwykłych liter i łatwiejsze do czytania. Przydają się, gdy chcesz schludnego wyglądu swojej nazwy.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Przykłady wariantów czcionek i symboli do postów dla profilu" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Gdzie używać czcionek Facebook?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Te style czcionek można używać do kilku celów. Główne z nich to między innymi poniższe. Możesz ich też używać na swojej stronie na Facebooku, w grupach i w ogłoszeniach na Marketplace. Ten sam tekst działa też w innych sieciach społecznościowych, takich jak WhatsApp, Instagram i X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Posty na Facebooku</h3>
+        <p class="mt-3 leading-7 text-gray-700">Możesz używać tych czcionek w poście, aby nadać mu ozdobny wygląd. Jedną linijkę zostaw ozdobną, a resztę prostą, aby ludzie mogli łatwo ją przeczytać. Dobrze sprawdza się przy aktualizacjach statusu, cytatach i postach urodzinowych.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Nazwa profilu</h3>
+        <p class="mt-3 leading-7 text-gray-700">Podobnie możesz używać tych czcionek, aby utworzyć inną nazwę profilu. Daje to Twojemu profilowi własną tożsamość. Możesz też nadać styl swojej linijce intro i nazwie na stronie.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Komentarze</h3>
+        <p class="mt-3 leading-7 text-gray-700">Możesz użyć pogrubionego tekstu w komentarzu, aby zwrócić uwagę na ważny punkt. Pomaga to Twojemu komentarzowi wyróżnić się, gdy ludzie przewijają swój kanał.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Strony i grupy</h3>
+        <p class="mt-3 leading-7 text-gray-700">Możesz użyć tekstu pisanego ręcznie w poście na stronie lub w grupie, aby nadać mu miękki i zabawny wygląd. Przydaje się też do ogłoszeń w grupie, postów na stronie i nazw wydarzeń.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Które czcionki zadziałają w Twoim poście?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Większość tych czcionek zadziała w Twoim poście. Facebook zablokował niektóre ozdobne znaki, więc kilka stylów może nie wyświetlać się poprawnie. Możesz łatwo przetestować styl, wstawiając go do posta i sprawdzając, czy działa. W przypadku nazwy profilu Facebook może poprosić Cię o potwierdzenie zmiany, więc wybierz styl, który pozostanie czytelny.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Inne narzędzia</h2>
+    <p class="mt-4 leading-7 text-gray-700">Odkryj więcej naszych popularnych narzędzi.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/pl/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Czcionki Instagram</a>
+      <a href="/pl/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Estetyczny kreator bio</a>
+      <a href="/pl/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Dodaj tekst do zdjęcia</a>
+      <a href="/pl/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Czcionki estetyczne</a>
+      <a href="/pl/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fajne czcionki</a>
+      <a href="/pl/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Urocze czcionki</a>
+      <a href="/pl/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Mały tekst</a>
+      <a href="/pl/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Czcionki pisane ręcznie</a>
+      <a href="/pl/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Czcionki bąbelkowe</a>
+      <a href="/pl/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Tekst Glitch</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="pl" heading="FAQ czcionek Facebook" items={faq} />
+</FacebookFontsPage>

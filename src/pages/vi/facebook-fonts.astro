@@ -1,0 +1,178 @@
+---
+// Article for the Facebook Fonts page (vi). Written by hand; the tool above it comes from FacebookFontsPage.
+import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [
+  { question: 'Làm sao để đổi font trong bài đăng Facebook của tôi?', answer: 'Bạn có thể dùng Trình tạo font Facebook của chúng tôi để đổi font trong bài đăng. Chỉ cần nhập văn bản, sao chép một kiểu đẹp rồi dán vào bài đăng, trạng thái hoặc story của bạn.' },
+  { question: 'Tôi có thể dùng font Facebook trong tên hồ sơ không?', answer: 'Có, bạn có thể dùng chữ đẹp trong tên hồ sơ. Hãy giữ đơn giản và dễ đọc để bạn bè dễ tìm thấy bạn khi tìm kiếm. Quy tắc tên của Facebook có thể từ chối một số ký tự đẹp, vì vậy hãy thử trước khi lưu.' },
+  { question: 'Trình tạo font Facebook có miễn phí không?', answer: 'Có, Trình tạo font Facebook hoàn toàn miễn phí. Bạn không phải trả tiền để bắt đầu tạo chữ đẹp bằng công cụ này.' },
+  { question: 'Tôi có thể sao chép và dán chữ đẹp vào bình luận Facebook không?', answer: 'Có, bạn có thể sao chép bất kỳ kiểu font nào từ trang này và dán vào bình luận, bài đăng, nhóm hoặc cuộc trò chuyện Messenger, bất cứ nơi nào bạn muốn dùng.' },
+  { question: 'Làm sao để có font chữ viết tay cho Facebook?', answer: 'Bạn có thể chọn kiểu chữ viết tay hoặc script từ danh sách phía trên. Chỉ cần sao chép rồi dán vào bài đăng hoặc bình luận của bạn.' },
+  { question: 'Vì sao một số font Facebook hiển thị thành ô vuông trên điện thoại của tôi?', answer: 'Một số điện thoại không hỗ trợ mọi bộ ký tự Unicode. Nếu bạn thấy ô vuông, hãy chọn kiểu đơn giản hơn như chữ đậm hoặc chữ nghiêng.' },
+];
+
+---
+
+<FacebookFontsPage lang="vi">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font Facebook sao chép và dán</h2>
+        <p class="mt-4 leading-7 text-gray-700">Công cụ <strong>Trình tạo font Facebook</strong> của chúng tôi giúp bạn dễ dàng tạo chữ đẹp cho bài đăng, bình luận và tên hồ sơ Facebook của bạn miễn phí. Chỉ với một cú nhấp, bạn có thể sao chép và dán chữ đẹp bất cứ nơi nào bạn muốn. Công cụ cũng cho phép bạn tạo <strong>font bài đăng Facebook</strong> không giới hạn cho trạng thái, story và chú thích reel của bạn bằng <a href="/vi/" class="font-semibold text-violet-700 underline">font sao chép và dán</a> của chúng tôi.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Trình tạo font Facebook hiển thị font bài đăng đẹp để sao chép và dán" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Trình tạo font Facebook là gì?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Công cụ đổi chữ thường thành ký tự Unicode đẹp được gọi là Trình tạo font Facebook. Các ký tự này nằm trong bảng Unicode. Chữ đẹp này có thể dùng ở những nơi Facebook không cho bạn định dạng văn bản, như phần giới thiệu, bio và chú thích ảnh bìa của bạn.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Font chữ hay ký hiệu chữ?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Các ký tự đẹp này không phải font thật. Chúng là ký tự Unicode riêng, chỉ trông giống font. Vì vậy bạn có thể sao chép trực tiếp, và kiểu dáng sẽ đi cùng văn bản của bạn.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Các kiểu font bạn có thể sao chép</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/bold/" class="font-semibold text-violet-700 underline">Chữ đậm</a> và font nghiêng</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/cursive/" class="font-semibold text-violet-700 underline">Font chữ viết tay</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/bubble-fonts/" class="font-semibold text-violet-700 underline">Font bong bóng</a></h4>
+        <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Font Double Struck</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/gothic-font/" class="font-semibold text-violet-700 underline">Font Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/underline/" class="font-semibold text-violet-700 underline">Font gạch dưới</a></h4>
+        <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/strikethrough/" class="font-semibold text-violet-700 underline">Font gạch ngang</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/upside-down-text/" class="font-semibold text-violet-700 underline">Font chữ ngược</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐu</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/glitch-text/" class="font-semibold text-violet-700 underline">Chữ Glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/vi/symbols/" class="font-semibold text-violet-700 underline">Ký hiệu</a> và font emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Làm sao để đổi font trên Facebook?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Nhập văn bản của bạn</h3>
+        <p class="mt-2 leading-7 text-gray-700">Nhập tên hoặc dòng bài đăng của bạn vào ô phía trên để tạo các kiểu chữ.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Chọn một kiểu font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Công cụ sẽ tạo nhiều biến thể font cho bạn. Bạn có thể chọn kiểu bạn thấy thoải mái, hoặc kết hợp hai kiểu trong một dòng.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Sao chép và dán</h3>
+        <p class="mt-2 leading-7 text-gray-700">Bạn có thể sao chép kiểu trực tiếp bằng cách nhấp nút sao chép. Sau khi sao chép, dán vào bài đăng, bình luận hoặc trường tên Chỉnh sửa trang cá nhân và dùng bất cứ nơi nào bạn muốn.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Cách đổi font trên Facebook bằng sao chép và dán trong ba bước" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Tính năng thêm của trình tạo font này</h2>
+        <p class="mt-4 leading-7 text-gray-700">Đây là một số tính năng của công cụ tạo font của chúng tôi, giúp nó trở thành lựa chọn độc đáo.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Nhiều biến thể font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Một tính năng khác của công cụ là có nhiều danh mục font. Bạn có thể chọn danh mục như chữ đậm, chữ viết tay hoặc gothic và chọn kiểu khác cho tên hồ sơ, trang hoặc nhóm của bạn.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Ký hiệu bài đăng</h3>
+        <p class="mt-2 leading-7 text-gray-700">Công cụ của chúng tôi cho phép bạn thêm ký hiệu nhỏ cùng văn bản bằng cách sao chép trực tiếp. Một hoặc hai ký hiệu là đủ để bài đăng, lời chúc sinh nhật hoặc tin nhắn Messenger của bạn trông hoàn chỉnh.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Kiểu gọn gàng và sạch</h3>
+        <p class="mt-2 leading-7 text-gray-700">Một số kiểu gần giống chữ thường và dễ đọc hơn. Chúng hữu ích khi bạn muốn tên của mình trông gọn gàng.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Ví dụ về biến thể font và ký hiệu bài đăng cho một hồ sơ" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Dùng font Facebook ở đâu?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Các kiểu font này có thể dùng cho nhiều mục đích. Một số mục đích chính như sau. Bạn cũng có thể dùng chúng trên trang Facebook, trong nhóm và trên tin đăng Marketplace. Văn bản tương tự cũng dùng được trên các mạng xã hội khác như WhatsApp, Instagram và X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Bài đăng Facebook</h3>
+        <p class="mt-3 leading-7 text-gray-700">Bạn có thể dùng các font này trong bài đăng để nó trông được trang trí. Giữ một dòng đẹp và phần còn lại đơn giản, để mọi người dễ đọc. Nó phù hợp với cập nhật trạng thái, trích dẫn và bài đăng sinh nhật.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Tên hồ sơ</h3>
+        <p class="mt-3 leading-7 text-gray-700">Tương tự, bạn có thể dùng các font này để tạo tên hồ sơ khác biệt. Điều này cho hồ sơ của bạn dấu ấn riêng. Bạn cũng có thể tạo kiểu cho dòng giới thiệu và tên trên trang của bạn.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Bình luận</h3>
+        <p class="mt-3 leading-7 text-gray-700">Bạn có thể dùng chữ đậm trong bình luận để thu hút sự chú ý vào điểm quan trọng. Điều này giúp bình luận của bạn nổi bật khi mọi người lướt qua bảng tin của họ.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Trang và nhóm</h3>
+        <p class="mt-3 leading-7 text-gray-700">Bạn có thể dùng chữ viết tay trong bài đăng trang hoặc nhóm để nó trông nhẹ nhàng và vui. Nó cũng hữu ích cho thông báo nhóm, bài đăng trên trang và tên sự kiện.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font nào sẽ dùng được trong bài đăng của bạn?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Hầu hết các font này sẽ dùng được trong bài đăng của bạn. Facebook đã chặn một số ký tự đẹp, nên một vài kiểu có thể không hiển thị đúng. Bạn có thể dễ dàng thử một kiểu bằng cách đặt vào bài đăng và xem nó có hoạt động không. Đối với tên hồ sơ, Facebook có thể yêu cầu bạn xác nhận thay đổi, vì vậy hãy chọn kiểu vẫn dễ đọc.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Công cụ khác</h2>
+    <p class="mt-4 leading-7 text-gray-700">Khám phá thêm các công cụ phổ biến của chúng tôi.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/vi/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Instagram</a>
+      <a href="/vi/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Trình tạo bio aesthetic</a>
+      <a href="/vi/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Thêm chữ vào ảnh</a>
+      <a href="/vi/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font aesthetic</a>
+      <a href="/vi/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font ngầu</a>
+      <a href="/vi/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font dễ thương</a>
+      <a href="/vi/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Chữ nhỏ</a>
+      <a href="/vi/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font chữ viết tay</a>
+      <a href="/vi/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font bong bóng</a>
+      <a href="/vi/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Chữ Glitch</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="vi" heading="Câu hỏi thường gặp về font Facebook" items={faq} />
+</FacebookFontsPage>

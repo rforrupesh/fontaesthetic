@@ -1,0 +1,179 @@
+---
+// Article for the Facebook Fonts page (tr). Written by hand; the tool above it comes from FacebookFontsPage.
+import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+
+const faq = [
+  { question: 'Facebook gönderimdeki yazı tipini nasıl değiştirebilirim?', answer: 'Gönderinizdeki yazı tipini değiştirmek için Facebook Yazı Tipi Oluşturucumuzu kullanabilirsiniz. Metninizi yazın, şık bir stil kopyalayın ve gönderinize, durumunuza veya hikayenize yapıştırın.' },
+  { question: 'Profil adımda Facebook yazı tiplerini kullanabilir miyim?', answer: 'Evet, profil adınızda süslü metin kullanabilirsiniz. Arkadaşlarınızın sizi aramada kolayca bulabilmesi için basit ve okunaklı tutun. Facebook ad kuralları bazı süslü karakterleri reddedebilir, bu yüzden kaydetmeden önce test edin.' },
+  { question: 'Facebook Yazı Tipi Oluşturucu ücretsiz mi?', answer: 'Evet, Facebook Yazı Tipi Oluşturucu tamamen ücretsizdir. Onunla şık metin oluşturmaya başlamak için para ödemeniz gerekmez.' },
+  { question: 'Facebook yorumuma süslü metin kopyalayıp yapıştırabilir miyim?', answer: 'Evet, bu sayfadan herhangi bir yazı tipi stilini kopyalayıp yorumunuza, gönderinize, grubunuza veya Messenger sohbetinize istediğiniz yerde yapıştırabilirsiniz.' },
+  { question: 'Facebook için el yazısı yazı tipini nasıl alabilirim?', answer: 'Yukarıdaki listeden el yazısı veya script bir stil seçebilirsiniz. Kopyalayıp gönderinize veya yorumunuza yapıştırmanız yeterli.' },
+  { question: 'Bazı Facebook yazı tipleri telefonumda neden kutu olarak görünüyor?', answer: 'Bazı telefonlar her Unicode karakter kümesini desteklemez. Kutu görürseniz kalın veya italik gibi daha basit bir stil seçin.' },
+];
+
+---
+
+<FacebookFontsPage lang="tr">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebook Yazı Tipleri Kopyala ve Yapıştır</h2>
+        <p class="mt-4 leading-7 text-gray-700"><strong>Facebook Yazı Tipi Oluşturucu</strong> aracımız, Facebook gönderileriniz, yorumlarınız ve profil adınız için ücretsiz süslü metin oluşturmayı kolaylaştırır. Tek tıklamayla şık metni kopyalayıp istediğiniz yere yapıştırabilirsiniz. Araç ayrıca <a href="/tr/" class="font-semibold text-violet-700 underline">kopyala ve yapıştır yazı tiplerimizi</a> kullanarak durumunuz, hikayeniz ve reel açıklamalarınız için sınırsız <strong>Facebook gönderi yazı tipi</strong> oluşturmanıza olanak tanır.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Kopyala ve yapıştır için süslü gönderi yazı tiplerini gösteren Facebook yazı tipi oluşturucu" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebook Yazı Tipi Oluşturucu Nedir?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Normal harfleri şık Unicode karakterlerine dönüştüren araca Facebook Yazı Tipi Oluşturucu denir. Bu karakterler Unicode tablosunun bir parçasıdır. Bu süslü metinler, Facebook'un metninizi biçimlendirmenize izin vermediği yerlerde, örneğin tanıtımınızda, biyografinizde ve kapak fotoğrafı açıklamanızda kullanılabilir.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Metin Yazı Tipleri mi, Metin Sembolleri mi?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Bu şık karakterler gerçek yazı tipleri değildir. Sadece yazı tipi gibi görünen ayrı Unicode karakterleridir. Bu yüzden onları doğrudan kopyalayabilirsiniz ve tasarım metninizle birlikte gider.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Kopyalayabileceğiniz Yazı Tipi Stilleri</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/bold/" class="font-semibold text-violet-700 underline">Kalın</a> ve İtalik Yazı Tipleri</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/cursive/" class="font-semibold text-violet-700 underline">El Yazısı Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/bubble-fonts/" class="font-semibold text-violet-700 underline">Baloncuk Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Çift Çizgili Yazı Tipi</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/gothic-font/" class="font-semibold text-violet-700 underline">Fraktur Yazı Tipi</a></h4>
+        <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/underline/" class="font-semibold text-violet-700 underline">Altı Çizili Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/strikethrough/" class="font-semibold text-violet-700 underline">Üstü Çizili Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/upside-down-text/" class="font-semibold text-violet-700 underline">Ters Yazı Tipleri</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐu</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/glitch-text/" class="font-semibold text-violet-700 underline">Glitch Metni</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/tr/symbols/" class="font-semibold text-violet-700 underline">Semboller</a> ve Emoji Yazı Tipleri</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebook'ta Yazı Tipi Nasıl Değiştirilir?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Metninizi Yazın</h3>
+        <p class="mt-2 leading-7 text-gray-700">Metin stilleri oluşturmak için adınızı veya gönderi satırınızı yukarıdaki kutuya girin.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Bir Yazı Tipi Stili Seçin</h3>
+        <p class="mt-2 leading-7 text-gray-700">Araç sizin için birçok yazı tipi çeşidi oluşturacaktır. Rahat ettiğiniz birini seçebilir veya tek satırda iki stili karıştırıp eşleştirebilirsiniz.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Kopyalayıp Yapıştırın</h3>
+        <p class="mt-2 leading-7 text-gray-700">Kopyala düğmesine tıklayarak stili doğrudan kopyalayabilirsiniz. Kopyaladıktan sonra gönderinize, yorumunuza veya Profili Düzenle ad alanına yapıştırın ve istediğiniz yerde kullanın.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Üç adımda kopyala ve yapıştır ile Facebook'ta yazı tipi nasıl değiştirilir" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Bu Yazı Tipi Oluşturucunun Ekstra Özellikleri</h2>
+        <p class="mt-4 leading-7 text-gray-700">İşte yazı tipi oluşturucu aracımızın onu benzersiz bir seçim yapan bazı özellikleri.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Birçok Yazı Tipi Çeşidi</h3>
+        <p class="mt-2 leading-7 text-gray-700">Aracımızın bir başka özelliği de birçok yazı tipi kategorisinin bulunmasıdır. Kalın, el yazısı veya gotik gibi bir kategori seçebilir ve profiliniz, sayfanız veya grup adınız için farklı bir tasarım seçebilirsiniz.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Gönderi Sembolleri</h3>
+        <p class="mt-2 leading-7 text-gray-700">Aracımız, küçük sembolleri doğrudan kopyalayarak metninize eklemenize olanak tanır. Gönderinizin, doğum günü dileğinizin veya Messenger mesajınızın tamamlanmış görünmesi için bir veya iki sembol yeterlidir.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Düzenli ve Temiz Stiller</h3>
+        <p class="mt-2 leading-7 text-gray-700">Bazı stiller normal harflere yakındır ve okunması daha kolaydır. Adınız için düzenli bir görünüm istediğinizde bunlar yararlıdır.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Profil için yazı tipi çeşitleri ve gönderi sembolleri örnekleri" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Facebook Yazı Tipleri Nerede Kullanılır?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Bu yazı tipi stilleri çeşitli amaçlar için kullanılabilir. Bunların başlıcaları şunlardır. Bunları Facebook sayfanızda, gruplarda ve Marketplace ilanlarında da kullanabilirsiniz. Aynı metin WhatsApp, Instagram ve X gibi diğer sosyal ağlarda da çalışır.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Facebook Gönderileri</h3>
+        <p class="mt-3 leading-7 text-gray-700">Gönderinize süslü bir görünüm vermek için bu yazı tiplerini kullanabilirsiniz. İnsanların kolayca okuyabilmesi için bir satırı süslü, geri kalanını basit tutun. Durum güncellemeleri, alıntılar ve doğum günü gönderileri için iyi çalışır.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Profil Adı</h3>
+        <p class="mt-3 leading-7 text-gray-700">Benzer şekilde, farklı bir profil adı oluşturmak için bu yazı tiplerini kullanabilirsiniz. Bu, profilinize kendi kimliğini verir. Tanıtım satırınızı ve sayfanızdaki adı da süsleyebilirsiniz.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Yorumlar</h3>
+        <p class="mt-3 leading-7 text-gray-700">Önemli noktaya dikkat çekmek için yorumunuzda kalın metin kullanabilirsiniz. Bu, insanlar akışlarında kaydırırken yorumunuzun öne çıkmasına yardımcı olur.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Sayfalar ve Gruplar</h3>
+        <p class="mt-3 leading-7 text-gray-700">Sayfa veya grup gönderinize yumuşak ve eğlenceli bir görünüm vermek için el yazısı metin kullanabilirsiniz. Grup duyuruları, sayfa gönderileri ve etkinlik adları için de yararlıdır.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Gönderinizde Hangi Yazı Tipleri Çalışacak?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Bu yazı tiplerinin çoğu gönderinizde çalışacaktır. Facebook bazı süslü karakterleri engelledi, bu yüzden birkaç stil düzgün görünmeyebilir. Bir stili gönderinize koyup çalışıp çalışmadığını görerek kolayca test edebilirsiniz. Profil adınız için Facebook değişikliği onaylamanızı isteyebilir, bu yüzden okunaklı kalan bir stil seçin.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Diğer Araçlar</h2>
+    <p class="mt-4 leading-7 text-gray-700">Popüler araçlarımızdan daha fazlasını keşfedin.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/tr/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Instagram Yazı Tipleri</a>
+      <a href="/tr/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Estetik Biyografi Oluşturucu</a>
+      <a href="/tr/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Fotoğrafa Metin Ekle</a>
+      <a href="/tr/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Estetik Yazı Tipleri</a>
+      <a href="/tr/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Havalı Yazı Tipleri</a>
+      <a href="/tr/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Sevimli Yazı Tipleri</a>
+      <a href="/tr/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Küçük Metin</a>
+      <a href="/tr/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">El Yazısı Yazı Tipleri</a>
+      <a href="/tr/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Baloncuk Yazı Tipleri</a>
+      <a href="/tr/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Glitch Metni</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="tr" heading="Facebook Yazı Tipleri SSS" items={faq} />
+</FacebookFontsPage>

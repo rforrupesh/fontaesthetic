@@ -1,0 +1,178 @@
+---
+// Article for the Facebook Fonts page (id). Written by hand; the tool above it comes from FacebookFontsPage.
+import FacebookFontsPage from '../../components/FacebookFontsPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faq = [
+  { question: 'Bagaimana cara mengubah font di postingan Facebook saya?', answer: 'Kamu bisa memakai Generator Font Facebook kami untuk mengubah font di postinganmu. Cukup ketik teks kamu, salin gaya yang kamu suka, lalu tempel di postingan, status, atau story kamu.' },
+  { question: 'Bisakah saya memakai font Facebook di nama profil?', answer: 'Bisa, kamu bisa memakai teks cantik di nama profilmu. Buat tetap sederhana dan mudah dibaca agar teman-temanmu mudah menemukanmu di pencarian. Aturan nama Facebook bisa menolak beberapa karakter cantik, jadi uji dulu sebelum menyimpan.' },
+  { question: 'Apakah Generator Font Facebook gratis dipakai?', answer: 'Ya, Generator Font Facebook benar-benar gratis dipakai. Kamu tidak perlu membayar apa pun untuk mulai membuat teks bergaya dengan alat ini.' },
+  { question: 'Bisakah saya menyalin dan menempel teks cantik di komentar Facebook?', answer: 'Bisa, kamu bisa menyalin gaya font apa pun dari halaman ini dan menempelnya di komentar, postingan, grup, atau chat Messenger, di mana pun kamu ingin memakainya.' },
+  { question: 'Bagaimana cara mendapatkan font kursif untuk Facebook?', answer: 'Kamu bisa memilih gaya kursif atau script dari daftar di atas. Cukup salin lalu tempel di postingan atau komentar kamu.' },
+  { question: 'Mengapa beberapa font Facebook tampil sebagai kotak di ponsel saya?', answer: 'Beberapa ponsel tidak mendukung semua kumpulan karakter Unicode. Jika kamu melihat kotak, pilih gaya yang lebih sederhana seperti tebal atau miring.' },
+];
+
+---
+
+<FacebookFontsPage lang="id">
+<article class="prose wrap max-w-[820px] mx-auto py-10">
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 id="facebook-fonts-copy-and-paste" class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font Facebook Salin dan Tempel</h2>
+        <p class="mt-4 leading-7 text-gray-700">Alat <strong>Generator Font Facebook</strong> kami memudahkan kamu membuat teks cantik untuk postingan, komentar, dan nama profil Facebook kamu secara gratis. Dengan satu klik, kamu bisa menyalin dan menempel teks bergaya di mana pun kamu mau. Alat ini juga memungkinkan kamu membuat <strong>font postingan Facebook</strong> tanpa batas untuk status, story, dan caption reel kamu dengan memakai <a href="/id/" class="font-semibold text-violet-700 underline">font salin dan tempel</a> kami.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fonts-generator-preview.webp" alt="Generator font Facebook yang menampilkan font postingan cantik untuk disalin dan ditempel" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Apa Itu Generator Font Facebook?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Alat yang mengubah huruf biasa menjadi karakter Unicode yang bergaya disebut Generator Font Facebook. Karakter-karakter ini adalah bagian dari tabel Unicode. Teks cantik ini bisa dipakai di tempat-tempat di mana Facebook tidak mengizinkan kamu memformat teks, seperti intro, bio, dan caption foto sampul kamu.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Font Teks atau Simbol Teks?</h3>
+    <p class="mt-3 leading-7 text-gray-700">Karakter bergaya ini bukan font asli. Ini adalah karakter Unicode terpisah yang hanya terlihat seperti font. Karena itu kamu bisa menyalinnya langsung, dan desainnya akan ikut bersama teks kamu.</p>
+
+    <h3 class="mt-8 text-xl font-bold text-gray-900">Gaya Font yang Bisa Kamu Salin</h3>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/bold/" class="font-semibold text-violet-700 underline">Tebal</a> dan Font Miring</h4>
+        <p class="mt-2 text-gray-700">𝐇𝐞𝐥𝐥𝐨 · 𝐻𝑒𝑙𝑙𝑜</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/cursive/" class="font-semibold text-violet-700 underline">Font Kursif</a></h4>
+        <p class="mt-2 text-gray-700">𝒩𝒶𝓂𝑒</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/bubble-fonts/" class="font-semibold text-violet-700 underline">Font Gelembung</a></h4>
+        <p class="mt-2 text-gray-700">Ⓟⓞⓢⓣ</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900">Font Double Struck</h4>
+        <p class="mt-2 text-gray-700">ℂ𝕠𝕞𝕞𝕖𝕟𝕥</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/gothic-font/" class="font-semibold text-violet-700 underline">Font Fraktur</a></h4>
+        <p class="mt-2 text-gray-700">𝕻𝖆𝖌𝖊</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/underline/" class="font-semibold text-violet-700 underline">Font Garis Bawah</a></h4>
+        <p class="mt-2 text-gray-700">G̲r̲o̲u̲p̲</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/strikethrough/" class="font-semibold text-violet-700 underline">Font Coret</a></h4>
+        <p class="mt-2 text-gray-700">P̶r̶o̶f̶i̶l̶e̶</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/upside-down-text/" class="font-semibold text-violet-700 underline">Font Terbalik</a></h4>
+        <p class="mt-2 text-gray-700">ǝɯɐu</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/glitch-text/" class="font-semibold text-violet-700 underline">Teks Glitch</a></h4>
+        <p class="mt-2 text-gray-700">G̷l̷i̷t̷c̷h̷</p>
+      </div>
+      <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4">
+        <h4 class="font-bold text-gray-900"><a href="/id/symbols/" class="font-semibold text-violet-700 underline">Simbol</a> dan Font Emoji</h4>
+        <p class="mt-2 text-gray-700">★ Dream ★ · ⋆ Smile ⋆</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <div class="grid items-start gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Bagaimana Cara Mengubah Font di Facebook?</h2>
+
+        <h3 class="mt-6 font-bold text-gray-900">1. Ketik Teks Kamu</h3>
+        <p class="mt-2 leading-7 text-gray-700">Masukkan nama atau baris postingan kamu di kotak di atas untuk membuat gaya teks.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">2. Pilih Gaya Font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Alat ini akan membuat banyak variasi font untuk kamu. Kamu bisa memilih yang paling nyaman untukmu, atau memadukan dua gaya dalam satu baris.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">3. Salin dan Tempel</h3>
+        <p class="mt-2 leading-7 text-gray-700">Kamu bisa menyalin gaya langsung dengan mengklik tombol salin. Setelah disalin, tempel di postingan, komentar, atau kolom nama Edit Profil kamu dan pakai di mana pun kamu mau.</p>
+      </div>
+      <figure class="md:sticky md:top-6">
+        <img src="/images/how-to-copy-paste-facebook-fonts.webp" alt="Cara mengubah font di Facebook dengan salin dan tempel dalam tiga langkah" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-pink-50 p-6 shadow-sm md:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Fitur Tambahan Generator Font Ini</h2>
+        <p class="mt-4 leading-7 text-gray-700">Berikut beberapa fitur alat generator font kami yang membuatnya menjadi pilihan yang unik.</p>
+
+        <h3 class="mt-6 font-bold text-gray-900">Banyak Variasi Font</h3>
+        <p class="mt-2 leading-7 text-gray-700">Fitur lain dari alat kami adalah tersedianya banyak kategori font. Kamu bisa memilih kategori seperti tebal, kursif, atau gotik dan memilih desain yang berbeda untuk nama profil, halaman, atau grup kamu.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Simbol Postingan</h3>
+        <p class="mt-2 leading-7 text-gray-700">Alat kami memungkinkan kamu menambahkan simbol kecil bersama teksmu dengan menyalinnya langsung. Satu atau dua simbol sudah cukup untuk membuat postingan, ucapan ulang tahun, atau pesan Messenger kamu terlihat lengkap.</p>
+
+        <h3 class="mt-5 font-bold text-gray-900">Gaya Rapi dan Bersih</h3>
+        <p class="mt-2 leading-7 text-gray-700">Beberapa gaya mirip dengan huruf biasa dan lebih mudah dibaca. Ini berguna saat kamu ingin tampilan yang rapi untuk namamu.</p>
+      </div>
+      <figure>
+        <img src="/images/facebook-fancy-fonts-examples.webp" alt="Contoh variasi font dan simbol postingan untuk sebuah profil" class="w-full rounded-xl shadow" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="not-prose my-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Di Mana Memakai Font Facebook?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Gaya font ini bisa dipakai untuk beberapa keperluan. Beberapa yang utama adalah sebagai berikut. Kamu juga bisa memakainya di halaman Facebook, di grup, dan di iklan Marketplace. Teks yang sama juga berfungsi di jejaring sosial lain seperti WhatsApp, Instagram, dan X.</p>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Postingan Facebook</h3>
+        <p class="mt-3 leading-7 text-gray-700">Kamu bisa memakai font ini di postinganmu untuk memberinya tampilan yang terhias. Buat satu baris cantik dan sisanya sederhana, agar orang mudah membacanya. Ini cocok untuk pembaruan status, kutipan, dan postingan ulang tahun.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Nama Profil</h3>
+        <p class="mt-3 leading-7 text-gray-700">Begitu juga, kamu bisa memakai font ini untuk membuat nama profil yang berbeda. Ini memberi profilmu identitasnya sendiri. Kamu juga bisa memberi gaya pada baris intro dan nama di halamanmu.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Komentar</h3>
+        <p class="mt-3 leading-7 text-gray-700">Kamu bisa memakai teks tebal di komentarmu untuk menarik perhatian ke poin penting. Ini membantu komentarmu menonjol saat orang menggulir feed mereka.</p>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-violet-300">
+        <h3 class="text-lg font-bold text-gray-900">Halaman dan Grup</h3>
+        <p class="mt-3 leading-7 text-gray-700">Kamu bisa memakai teks kursif di postingan halaman atau grupmu untuk memberinya tampilan yang lembut dan menyenangkan. Ini juga berguna untuk pengumuman grup, postingan halaman, dan nama acara.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Font Mana yang Berfungsi di Postinganmu?</h2>
+    <p class="mt-4 leading-7 text-gray-700">Sebagian besar font ini akan berfungsi di postinganmu. Facebook telah memblokir beberapa karakter cantik, jadi beberapa gaya mungkin tidak tampil dengan benar. Kamu bisa dengan mudah menguji gaya dengan menaruhnya di postinganmu dan melihat apakah berfungsi. Untuk nama profilmu, Facebook mungkin memintamu mengonfirmasi perubahan, jadi pilih gaya yang tetap mudah dibaca.</p>
+  </section>
+
+  <section class="not-prose my-8 rounded-2xl border border-violet-100 bg-white p-6 shadow-sm md:p-8">
+    <h2 class="flex items-center gap-3 text-2xl font-bold text-gray-900"><span class="h-8 w-1.5 rounded-full bg-gradient-to-b from-violet-600 to-pink-500"></span>Alat Lainnya</h2>
+    <p class="mt-4 leading-7 text-gray-700">Temukan alat populer kami lainnya.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/id/instagram-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Instagram</a>
+      <a href="/id/bio-maker/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Pembuat Bio Estetik</a>
+      <a href="/id/add-text-to-photo/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Tambah Teks ke Foto</a>
+      <a href="/id/aesthetic-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Estetik</a>
+      <a href="/id/cool-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Keren</a>
+      <a href="/id/cute-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Lucu</a>
+      <a href="/id/small-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Teks Kecil</a>
+      <a href="/id/cursive/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Kursif</a>
+      <a href="/id/bubble-fonts/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Font Gelembung</a>
+      <a href="/id/glitch-text/" class="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm transition hover:bg-violet-100">Teks Glitch</a>
+    </div>
+  </section>
+
+</article>
+
+
+  <FaqSection lang="id" heading="FAQ Font Facebook" items={faq} />
+</FacebookFontsPage>
