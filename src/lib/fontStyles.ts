@@ -245,7 +245,7 @@ function apply(name: string, text: string): string {
 }
 
 // Alphabets that mix well with each other / with marks and decorations.
-const MIX_ALPHABETS = ['Bold', 'Italic', 'Cursive', 'Double Struck', 'Fraktur', 'Monospace', 'Sans Bold', 'Bubbles'];
+const MIX_ALPHABETS = ['Bold', 'Cursive', 'Fraktur', 'Bubbles', 'Dark Squares', 'Squiggle', 'Asian', 'Tribal'];
 const MARK_ALPHABETS = ['Bold', 'Italic', 'Bold Italic', 'Cursive', 'Cursive Bold', 'Double Struck', 'Fraktur', 'Fraktur Bold', 'Monospace', 'Sans Bold', 'Sans Italic', 'Sans Bold Italic'];
 const DECOR_ALPHABETS = ['Bold', 'Italic', 'Bold Italic', 'Cursive', 'Cursive Bold', 'Double Struck', 'Fraktur', 'Fraktur Bold', 'Monospace', 'Sans Bold', 'Small Caps', 'Bubbles', 'Dark Squares', 'Vaporwave', 'Squiggle 2', 'Asian'];
 
@@ -349,12 +349,12 @@ function altCase(name: string) {
 }
 
 const mixes: Omit<FontStyle, 'slug'>[] = [
-  { name: 'Random Mix', transform: mixer(RANDOM_MIX_ALPHABETS) },
+  { name: 'Crazy Mix', transform: mixer(RANDOM_MIX_ALPHABETS) },
 ];
 for (let a = 0; a < MIX_ALPHABETS.length; a++) {
   for (let b = a + 1; b < MIX_ALPHABETS.length; b++) {
     const names = [MIX_ALPHABETS[a], MIX_ALPHABETS[b]];
-    mixes.push({ name: `Mix: ${names.join(' + ')}`, transform: mixer(names) });
+    mixes.push({ name: `${names.join(' × ')} Mix`, transform: mixer(names) });
   }
 }
 [
@@ -364,7 +364,7 @@ for (let a = 0; a < MIX_ALPHABETS.length; a++) {
   ['Bold', 'Double Struck', 'Monospace'],
   ['Italic', 'Fraktur Bold', 'Sans Italic'],
   ['Cursive', 'Small Caps', 'Bold'],
-].forEach((names) => mixes.push({ name: `Mix: ${names.join(' + ')}`, transform: mixer(names) }));
+].forEach((names) => mixes.push({ name: `${names.join(' × ')} Mix`, transform: mixer(names) }));
 ['Bold', 'Italic', 'Cursive', 'Fraktur', 'Double Struck', 'Monospace'].forEach((n) =>
   mixes.push({ name: `Alternating Case ${n}`, transform: altCase(n) }));
 
