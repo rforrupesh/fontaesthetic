@@ -15,7 +15,7 @@
     "contact": "Contactez-nous",
     "privacy": "Politique de Confidentialité",
     "blog": "Blog",
-    "madeWith": "500+ Police d'écriture en ligne gratuite pour créer des textes stylés sur Insta. Choisissez parmi différentes polices d'écriture, générez votre texte et copiez-collez votre style préféré en un seul clic.",
+    "madeWith": "Police d'écriture en ligne gratuite",
     "follow": "Suivez-nous"
   },
   "sidebar": {
@@ -24,7 +24,7 @@
     "recent": "Articles Récents"
   },
   "tool": {
-    "placeholder": "police decriture",
+    "placeholder": "police d'écriture",
     "copy": "Copier",
     "copied": "Copié !",
     "favorite": "Ajouter aux favoris",
