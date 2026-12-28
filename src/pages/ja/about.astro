@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('ja');
 
-const features = [
-  { title: "登録不要", text: "ページを開いて入力するだけ。アカウントもダウンロードも不要です。" },
-  { title: "どこでも使える", text: "Instagram、WhatsApp、Discord、Twitter/Xなどに貼り付けられます。" },
-  { title: "100%無料", text: "隠れた料金もプレミアムプランもありません。" },
-];
 ---
 <BaseLayout lang="ja" title={`概要 — ${strings.site.name}`} description="無料オンラインフォントジェネレーター、AestheticFontsについて詳しく知る。" path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="普通のテキストを、どこにでもコピー＆ペーストできるおしゃれなUnicodeフォントに変える無料のオンラインフォントジェネレーターです。"
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      クリエイター、マーケター、そしてテキストを目立たせたいすべての人のために。
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      ご質問やご提案はありますか？
-      <a href={getPath('ja', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">AestheticFontsを作った理由</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">普段のキーボードで打てるのは、飾りのない文字だけです。Instagramなどで見かけるおしゃれな名前やプロフィールを自分も使いたいのに、多くのアプリにはその機能がありません。</p>
+    <p class="text-text-muted leading-relaxed mt-4">そこで、無料のフォント変換ツール AestheticFonts を作りました。どんな文章もUnicodeスタイルに変換し、コピーしてどこでも使えます。フォントのインストールやダウンロードは不要です。すべてオンラインで、料金もかかりません。</p>
+    <p class="text-text-muted leading-relaxed mt-4">つまり、毎日の文章づくりや創作にとても役立つツールです。Instagram・Facebook・Twitterの名前やキャプション、コメント、ゲーム名、WhatsAppのステータスに使われています。長いプロフィール一覧では普通の名前は目立たないため、インスタのプロフィール用のおしゃれな名前を探して訪れる方も多くいます。</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">このサイトのツール</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">フォントジェネレーター</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">当サイトのメインページです。190種類以上の文字スタイルが一か所にそろっています。名前や文章を一度入力し、好きなデザインを選んで貼り付けるだけ。見た目を変えるためにいくつもサイトを回る必要はありません。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">フォントジェネレーター</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">InstagramとFacebookのフォント</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">SNSを毎日使う方向けの2ページです。プロフィール名、自己紹介、キャプションに使えるおしゃれな文字をコピペで作れて、アカウントが目立ちます。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Instagramフォント</a></li><li><a href="/ja/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Facebookフォント</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">クールなフォント集</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">やわらかな筆記体、おしゃれ、かわいい、ゴシック、バブル、ホラーなど多彩な文字があります。迷ったらランダム機能で毎回違うデザインを試せます。自己紹介向けの筆記体や、短い名前向けのバブル文字もあります。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">クールフォント</a></li><li><a href="/ja/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">おしゃれフォント</a></li><li><a href="/ja/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">かわいいフォント</a></li><li><a href="/ja/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">筆記体</a></li><li><a href="/ja/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ゴシック体</a></li><li><a href="/ja/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">バブル文字</a></li><li><a href="/ja/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ホラー文字</a></li><li><a href="/ja/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ランダムフォント</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">テキストエフェクト</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">太字、斜体、下線、取り消し線、上下逆さま、グリッチ、ザルゴ、大文字、小文字、数字など、別の形で文字を変化させます。Facebook投稿の太字見出しや、ゲーム名用のグリッチ文字も作れます。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">太字</a></li><li><a href="/ja/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">斜体</a></li><li><a href="/ja/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">下線</a></li><li><a href="/ja/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">取り消し線</a></li><li><a href="/ja/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">逆さ文字</a></li><li><a href="/ja/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">グリッチ文字</a></li><li><a href="/ja/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ザルゴ文字</a></li><li><a href="/ja/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">大きい文字</a></li><li><a href="/ja/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">小さい文字</a></li><li><a href="/ja/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">数字フォント</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">記号とテキストアート</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">ハート、星、矢印などのUnicode記号をワンタップで取得できます。単語を文字や記号で描いた大きなアートにも変換できます。ユーザー名を飾る記号や絵文字もまとめています。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">記号</a></li><li><a href="/ja/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">テキストアート</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">プロフィール作成と写真への文字入れ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">自己紹介に何を書くか迷う方には、名前入りの例文を用意しています。もう一つは写真に飾り文字を入れるツールです。記号付きの自己紹介アイデアから選ぶだけです。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">プロフィール作成</a></li><li><a href="/ja/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">写真に文字入れ</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">AestheticFontsが選ばれる理由</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">ずっと無料</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">すべてのツールは無料です。有料プランや隠れた料金はありません。</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">登録不要</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">アカウントは不要です。ページを開いて入力し、結果を使うだけです。</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">多くのアプリで使える</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">これらは標準の文字体系の一部なので、Instagram、Facebook、TikTok、WhatsApp、Discord、Xなど多くの場所で使えます。端末によって一部の文字の見え方が違う場合があるため、読みやすいデザインを選んでください。</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">かんたん操作</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">とてもシンプルなので、事前に覚えることはありません。スマホでもパソコンでも数秒で完了します。キャプションやコメント用のUnicode変換ツールとしても使えます。</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">ブログを読む</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">タイポグラフィなどの役立つガイド記事も公開しています。自分に合うフォントの選び方をやさしく学べます。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ja/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ブログを読む</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">あなたの言語で</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">英語が苦手な方のために、ほかに12の言語でも利用できます。下から言語を選んでください。</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/ar/" hreflang="ar" lang="ar" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">العربية</a></li><li><a href="/th/" hreflang="th" lang="th" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ไทย</a></li><li><a href="/tr/" hreflang="tr" lang="tr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bahasa Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tiếng Việt</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li><li><a href="/pt/" hreflang="pt" lang="pt" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Português</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">もっと見る</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">トップページに名前や短い一文を入力して、文字の変化を確かめてください。次の自己紹介やTikTok・ゲームのユーザー名もそこで作れます。</p>
+    <a href="/ja/" class="btn">ジェネレーターを試す <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">ご質問やご要望は、お問い合わせページからお送りください。すべてのメッセージに目を通しています。</p>
+    <a href="/ja/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">お問い合わせ</a>
+  </section>
+</article>
 </BaseLayout>

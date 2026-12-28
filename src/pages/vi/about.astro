@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('vi');
 
-const features = [
-  { title: "Không cần đăng ký", text: "Chỉ cần mở trang và bắt đầu gõ. Không cần tài khoản, không cần tải về." },
-  { title: "Dùng được ở mọi nơi", text: "Dán vào Instagram, WhatsApp, Discord, Twitter/X và nhiều nơi khác." },
-  { title: "Miễn phí 100%", text: "Không phí ẩn, không có gói trả phí, không bao giờ." },
-];
 ---
 <BaseLayout lang="vi" title={`Giới thiệu — ${strings.site.name}`} description="Tìm hiểu thêm về AestheticFonts, trình tạo phông chữ trực tuyến miễn phí." path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="Trình tạo phông chữ trực tuyến miễn phí, biến văn bản thường thành các phông chữ Unicode phong cách để bạn sao chép và dán ở bất cứ đâu."
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      Dành cho người sáng tạo, nhà tiếp thị và bất kỳ ai muốn văn bản của mình nổi bật.
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      Bạn có câu hỏi hoặc đề xuất?
-      <a href={getPath('vi', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Vì sao chúng tôi tạo ra AestheticFonts</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">Bàn phím bạn dùng chỉ gõ được chữ thường. Bạn cũng muốn có tên và tiểu sử đẹp như trên Instagram hay mạng xã hội khác, nhưng nhiều ứng dụng không có tùy chọn này.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Vì thế chúng tôi tạo ra AestheticFonts, công cụ tạo phông chữ miễn phí. Bạn có thể tạo kiểu Unicode cho mọi văn bản hay đoạn văn, rồi sao chép và dùng ở bất cứ đâu. Không cần cài đặt hay tải phông chữ. Mọi thứ đều trực tuyến và không tốn phí.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Nói đơn giản, công cụ đổi kiểu chữ này rất hữu ích cho việc viết hằng ngày và sáng tạo. Mọi người dùng nó cho tên, chú thích, bình luận trên Instagram, Facebook, Twitter, tên game và trạng thái WhatsApp. Nhiều người đến đây để tìm tên đẹp cho tiểu sử Instagram, vì tên bình thường khó nổi bật trong danh sách dài.</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Các công cụ trên trang web</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">Công cụ tạo phông chữ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Đây là trang chính. Có hơn 190 kiểu chữ ở cùng một nơi. Chỉ cần nhập tên hoặc câu một lần, chọn mẫu và dán vào nơi bạn muốn. Không cần vào nhiều trang để có nhiều kiểu.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tạo phông chữ</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">Phông chữ Instagram và Facebook</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Hai trang này dành cho người dùng mạng xã hội mỗi ngày. Tạo chữ đẹp để sao chép cho tên, tiểu sử hay chú thích, giúp tài khoản của bạn khác biệt.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông chữ Instagram</a></li><li><a href="/vi/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông chữ Facebook</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">Bộ sưu tập phông chữ ngầu</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Nhiều kiểu chữ: chữ viết tay mềm mại, thẩm mỹ, dễ thương, gothic, bong bóng và rùng rợn. Nếu khó chọn, tùy chọn ngẫu nhiên sẽ cho mẫu khác mỗi lần. Có cả chữ viết tay cho tiểu sử và chữ bong bóng cho tên ngắn.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông chữ ngầu</a></li><li><a href="/vi/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông chữ thẩm mỹ</a></li><li><a href="/vi/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông chữ dễ thương</a></li><li><a href="/vi/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ viết tay</a></li><li><a href="/vi/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông gothic</a></li><li><a href="/vi/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ bong bóng</a></li><li><a href="/vi/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ rùng rợn</a></li><li><a href="/vi/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông ngẫu nhiên</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">Hiệu ứng chữ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Nhóm này đổi chữ theo cách khác: đậm, nghiêng, gạch chân, gạch ngang, lộn ngược, glitch, zalgo, to, nhỏ và số. Tạo tiêu đề đậm cho Facebook hoặc chữ glitch cho tên game.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ đậm</a></li><li><a href="/vi/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ nghiêng</a></li><li><a href="/vi/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Gạch chân</a></li><li><a href="/vi/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Gạch ngang</a></li><li><a href="/vi/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ lộn ngược</a></li><li><a href="/vi/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ glitch</a></li><li><a href="/vi/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ zalgo</a></li><li><a href="/vi/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ to</a></li><li><a href="/vi/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ nhỏ</a></li><li><a href="/vi/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Phông chữ số</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">Ký hiệu và nghệ thuật chữ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Lấy trái tim, ngôi sao, mũi tên và ký hiệu Unicode khác chỉ với một chạm. Bạn cũng có thể biến một từ thành hình lớn ghép từ chữ và ký tự. Ký hiệu và emoji trang trí tên người dùng đều có ở đây.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Ký hiệu</a></li><li><a href="/vi/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Nghệ thuật chữ</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">Tạo tiểu sử và thêm chữ vào ảnh</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Nhiều người không biết viết gì về mình: công cụ đầu cho bạn các câu có sẵn kèm tên. Công cụ thứ hai thêm chữ trang trí lên ảnh. Ý tưởng tiểu sử kèm ký hiệu đã sẵn, chỉ việc chọn.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tạo tiểu sử</a></li><li><a href="/vi/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Chữ trên ảnh</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Vì sao mọi người dùng AestheticFonts</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">Luôn miễn phí</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Mọi công cụ đều miễn phí. Không có gói cao cấp hay phí ẩn.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">Không cần đăng ký</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Không cần tài khoản. Mở trang, nhập chữ và lấy kết quả.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">Dùng được trên nhiều ứng dụng</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Các chữ này thuộc hệ thống ký tự tiêu chuẩn nên dùng được trên Instagram, Facebook, TikTok, WhatsApp, Discord, X và nhiều nền tảng khác. Trên một số điện thoại, vài ký tự có thể hơi khác, hãy chọn mẫu rõ ràng, dễ đọc.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">Dễ sử dụng</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Công cụ rất đơn giản, không cần học gì trước. Chỉ vài giây là xong, trên điện thoại hay máy tính. Trang web cũng là bộ chuyển đổi Unicode cho chú thích và bình luận.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">Đọc blog</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Chúng tôi cũng viết bài hướng dẫn về kiểu chữ và chủ đề hữu ích khác. Tìm hiểu cách chọn phông chữ bằng lời lẽ dễ hiểu.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/vi/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Đọc blog</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">Bằng ngôn ngữ của bạn</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Tiếng Anh không dễ với tất cả mọi người, nên dịch vụ này còn có 12 ngôn ngữ khác. Hãy chọn ngôn ngữ bên dưới.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/ar/" hreflang="ar" lang="ar" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">العربية</a></li><li><a href="/th/" hreflang="th" lang="th" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ไทย</a></li><li><a href="/tr/" hreflang="tr" lang="tr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bahasa Indonesia</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li><li><a href="/pt/" hreflang="pt" lang="pt" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Português</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Khám phá thêm</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Nhập tên hoặc một dòng ngắn ở trang chủ và xem chữ của bạn khác đi thế nào. Bạn có thể chuẩn bị tiểu sử hay tên TikTok, tên game ngay tại đó.</p>
+    <a href="/vi/" class="btn">Thử tạo phông chữ <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Bạn có câu hỏi hay góp ý? Hãy viết cho chúng tôi qua trang Liên hệ. Chúng tôi đọc mọi tin nhắn.</p>
+    <a href="/vi/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Liên hệ</a>
+  </section>
+</article>
 </BaseLayout>

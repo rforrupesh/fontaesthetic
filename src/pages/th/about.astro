@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('th');
 
-const features = [
-  { title: 'ไม่ต้องสมัครสมาชิก', text: 'เปิดหน้าเว็บแล้วเริ่มพิมพ์ได้เลย ไม่ต้องมีบัญชี ไม่ต้องดาวน์โหลด' },
-  { title: 'ใช้ได้ทุกที่', text: 'วางบน Instagram, WhatsApp, Discord, Twitter/X และอื่น ๆ' },
-  { title: 'ฟรี 100%', text: 'ไม่มีค่าใช้จ่ายแอบแฝง ไม่มีแพ็กเกจพรีเมียม' },
-];
 ---
 <BaseLayout lang="th" title={`เกี่ยวกับเรา — ${strings.site.name}`} description="ทำความรู้จัก AestheticFonts เครื่องมือสร้างฟอนต์ออนไลน์ฟรี" path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="เครื่องมือสร้างฟอนต์ออนไลน์ฟรีที่เปลี่ยนข้อความธรรมดาของคุณให้เป็นฟอนต์ยูนิโค้ดสวยงาม พร้อมคัดลอกไปวางได้ทุกที่"
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      สร้างขึ้นสำหรับครีเอเตอร์ นักการตลาด และทุกคนที่อยากให้ข้อความของตัวเองโดดเด่นกว่าใคร
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      มีคำถามหรือข้อเสนอแนะ?
-      <a href={getPath('th', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">ทำไมเราจึงสร้าง AestheticFonts</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">คีย์บอร์ดที่คุณใช้พิมพ์ได้แค่ตัวอักษรธรรมดา คุณคงอยากมีชื่อและไบโอสวยๆ แบบที่เห็นใน Instagram หรือโซเชียลอื่น แต่หลายแอปไม่มีตัวเลือกนี้</p>
+    <p class="text-text-muted leading-relaxed mt-4">เราจึงสร้าง AestheticFonts เครื่องมือสร้างฟอนต์ฟรี คุณสามารถแปลงข้อความหรือย่อหน้าใดก็ได้เป็นสไตล์ Unicode แล้วคัดลอกไปใช้ได้ทุกที่ ไม่ต้องติดตั้งหรือดาวน์โหลดฟอนต์ ใช้งานออนไลน์ได้ครบและไม่มีค่าใช้จ่าย</p>
+    <p class="text-text-muted leading-relaxed mt-4">พูดง่ายๆ เครื่องมือเปลี่ยนสไตล์ตัวอักษรนี้มีประโยชน์มากสำหรับการเขียนในชีวิตประจำวันและงานสร้างสรรค์ ผู้คนใช้ทำชื่อ แคปชัน และคอมเมนต์บน Instagram, Facebook, Twitter ชื่อในเกม และสถานะ WhatsApp หลายคนเข้ามาเพราะกำลังหาชื่อเท่ๆ สำหรับไบโอ Instagram เพราะชื่อธรรมดาไม่เด่นในรายการโปรไฟล์ยาวๆ</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">เครื่องมือบนเว็บไซต์นี้</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">เครื่องมือสร้างฟอนต์</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">นี่คือหน้าหลักของเรา มีสไตล์ตัวอักษรกว่า 190 แบบในที่เดียว พิมพ์ชื่อหรือประโยคครั้งเดียว เลือกแบบที่ชอบ แล้ววางได้ทุกที่ ไม่ต้องเข้าหลายเว็บเพื่อหาหลายแบบ</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">สร้างฟอนต์</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">ฟอนต์ Instagram และ Facebook</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">สองหน้านี้สำหรับคนที่ใช้โซเชียลทุกวัน สร้างข้อความสวยๆ สำหรับชื่อโปรไฟล์ ไบโอ หรือแคปชัน ให้บัญชีของคุณโดดเด่น</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์ Instagram</a></li><li><a href="/th/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์ Facebook</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">รวมฟอนต์เท่</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">ตัวอักษรหลายแบบ ทั้งลายมือ แนวเอสเทติก น่ารัก โกธิค ฟองสบู่ และสยองขวัญ ถ้าเลือกไม่ถูก ตัวเลือกสุ่มจะให้แบบใหม่ทุกครั้ง มีตัวเขียนสำหรับไบโอและตัวอักษรฟองสำหรับชื่อสั้นด้วย</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์เท่</a></li><li><a href="/th/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์เอสเทติก</a></li><li><a href="/th/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์น่ารัก</a></li><li><a href="/th/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ตัวเขียน</a></li><li><a href="/th/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์โกธิค</a></li><li><a href="/th/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์ฟองสบู่</a></li><li><a href="/th/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ข้อความสยอง</a></li><li><a href="/th/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์สุ่ม</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">เอฟเฟกต์ข้อความ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">กลุ่มนี้เปลี่ยนตัวอักษรในอีกแบบ ทั้งตัวหนา ตัวเอียง ขีดเส้นใต้ ขีดฆ่า กลับหัว glitch zalgo ตัวใหญ่ ตัวเล็ก และตัวเลข ทำหัวข้อตัวหนาสำหรับ Facebook หรือข้อความ glitch สำหรับชื่อเกมได้</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ตัวหนา</a></li><li><a href="/th/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ตัวเอียง</a></li><li><a href="/th/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ขีดเส้นใต้</a></li><li><a href="/th/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ขีดฆ่า</a></li><li><a href="/th/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ข้อความกลับหัว</a></li><li><a href="/th/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ข้อความ Glitch</a></li><li><a href="/th/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ข้อความ Zalgo</a></li><li><a href="/th/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ตัวใหญ่</a></li><li><a href="/th/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ตัวเล็ก</a></li><li><a href="/th/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ฟอนต์ตัวเลข</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">สัญลักษณ์และศิลปะตัวอักษร</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">หยิบหัวใจ ดาว ลูกศร และสัญลักษณ์ Unicode อื่นๆ ได้ในแตะเดียว และแปลงคำเป็นภาพขนาดใหญ่จากตัวอักษรและเครื่องหมายได้ รวมสัญลักษณ์และอีโมจิตกแต่งชื่อผู้ใช้ไว้ที่นี่</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">สัญลักษณ์</a></li><li><a href="/th/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ศิลปะตัวอักษร</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">สร้างไบโอและใส่ข้อความบนรูป</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">หลายคนไม่รู้จะเขียนอะไรเกี่ยวกับตัวเอง เครื่องมือแรกมีประโยคสำเร็จรูปพร้อมชื่อคุณ เครื่องมือที่สองใส่ตัวอักษรตกแต่งบนรูป มีไอเดียไบโอพร้อมสัญลักษณ์ให้เลือกได้เลย</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">สร้างไบโอ</a></li><li><a href="/th/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ข้อความบนรูป</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">ทำไมผู้คนจึงใช้ AestheticFonts</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">ฟรีเสมอ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">ทุกเครื่องมือใช้ฟรี ไม่มีแพ็กเกจพรีเมียมหรือค่าใช้จ่ายแอบแฝง</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">ไม่ต้องสมัคร</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">ไม่ต้องมีบัญชี เปิดหน้า พิมพ์ข้อความ แล้วรับผลลัพธ์</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">ใช้ได้กับหลายแอป</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">ตัวอักษรเหล่านี้เป็นส่วนหนึ่งของระบบอักขระมาตรฐาน จึงใช้ได้บน Instagram, Facebook, TikTok, WhatsApp, Discord, X และอื่นๆ โทรศัพท์บางรุ่นอาจแสดงบางตัวต่างไปเล็กน้อย ควรเลือกแบบที่อ่านง่าย</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">ใช้งานง่าย</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">เครื่องมือของเราเรียบง่ายมาก ไม่ต้องเรียนรู้ก่อน เสร็จในไม่กี่วินาทีทั้งบนมือถือและคอมพิวเตอร์ ใช้เป็นตัวแปลง Unicode สำหรับแคปชันและคอมเมนต์ได้ด้วย</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">อ่านบล็อกของเรา</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">เรายังเขียนบทความแนะนำเรื่องตัวอักษรและหัวข้อที่มีประโยชน์ เรียนรู้วิธีเลือกฟอนต์ด้วยภาษาง่ายๆ</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/th/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">อ่านบล็อก</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">ในภาษาของคุณ</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">ภาษาอังกฤษอาจไม่ง่ายสำหรับทุกคน จึงมีให้บริการในอีก 12 ภาษา เลือกภาษาของคุณด้านล่าง</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/ar/" hreflang="ar" lang="ar" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">العربية</a></li><li><a href="/tr/" hreflang="tr" lang="tr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bahasa Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tiếng Việt</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li><li><a href="/pt/" hreflang="pt" lang="pt" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Português</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">ค้นพบเพิ่มเติม</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">พิมพ์ชื่อหรือข้อความสั้นๆ ที่หน้าแรกแล้วดูว่าตัวอักษรเปลี่ยนไปได้แค่ไหน เตรียมไบโอหรือชื่อผู้ใช้สำหรับ TikTok และเกมได้จากที่นั่น</p>
+    <a href="/th/" class="btn">ลองสร้างฟอนต์ <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">มีคำถามหรือข้อเสนอแนะ? เขียนถึงเราทางหน้าติดต่อ เราอ่านทุกข้อความ</p>
+    <a href="/th/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ติดต่อเรา</a>
+  </section>
+</article>
 </BaseLayout>

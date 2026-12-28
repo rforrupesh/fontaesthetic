@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('pt');
 
-const features = [
-  { title: "Sem cadastro", text: "Basta abrir a página e começar a digitar. Sem contas, sem downloads." },
-  { title: "Funciona em qualquer lugar", text: "Cole no Instagram, WhatsApp, Discord, Twitter/X e mais." },
-  { title: "100% grátis", text: "Sem taxas ocultas, sem plano premium, nunca." },
-];
 ---
 <BaseLayout lang="pt" title={`Sobre — ${strings.site.name}`} description="Saiba mais sobre o AestheticFonts, o gerador de fontes online gratuito." path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="Um gerador de fontes online gratuito que transforma texto comum em fontes Unicode estilosas para copiar e colar em qualquer lugar."
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      Feito para criadores, profissionais de marketing e qualquer pessoa que queira destacar seu texto.
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      Tem uma dúvida ou sugestão?
-      <a href={getPath('pt', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Por que criamos o AestheticFonts</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">O teclado que você usa só escreve texto simples. Você também quer os nomes e bios estilosos que vê no Instagram e em outras redes, mas muitos aplicativos não oferecem essa opção.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Por isso criamos o AestheticFonts, um gerador de fontes gratuito. Com ele você dá estilo Unicode a qualquer texto ou parágrafo, copia e usa onde quiser. Não precisa instalar nem baixar fontes. Tudo funciona online e sem nenhum pagamento.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Resumindo, este transformador de texto é muito útil para a escrita do dia a dia e para a criatividade. Ele é usado em nomes, legendas e comentários no Instagram, Facebook e Twitter, nicks de jogos e status do WhatsApp. Muitos chegam aqui procurando um nome estiloso para a bio do Instagram, porque um nome comum não se destaca numa longa lista de perfis.</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Ferramentas disponíveis neste site</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">Gerador de fontes</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">É a página principal. Aqui há mais de 190 estilos de texto em um só lugar. Digite seu nome ou uma frase uma única vez, escolha um design e cole onde quiser. Não é preciso visitar vários sites para ter visuais diferentes.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Gerador de fontes</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">Fontes para Instagram e Facebook</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Estas duas páginas são para quem usa redes sociais todos os dias. Crie texto estiloso para copiar e colar no nome, bio ou legenda e faça sua conta se destacar.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes Instagram</a></li><li><a href="/pt/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes Facebook</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">Coleção de fontes legais</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Letras em vários estilos: cursiva suave, estéticas, fofas, góticas, bolha e assustadoras. Se não souber qual escolher, a opção aleatória mostra um design diferente a cada vez. Há também cursiva para bios e letras bolha para nomes curtos.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes legais</a></li><li><a href="/pt/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes estéticas</a></li><li><a href="/pt/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes fofas</a></li><li><a href="/pt/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Cursiva</a></li><li><a href="/pt/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fonte gótica</a></li><li><a href="/pt/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes bolha</a></li><li><a href="/pt/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto assustador</a></li><li><a href="/pt/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fontes aleatórias</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">Efeitos de texto</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Este grupo muda a escrita de outro jeito: negrito, itálico, sublinhado, tachado, de cabeça para baixo, glitch, zalgo, grande, pequeno e números. Prepare títulos em negrito para o Facebook ou texto glitch para seu nick.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Negrito</a></li><li><a href="/pt/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Itálico</a></li><li><a href="/pt/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Sublinhado</a></li><li><a href="/pt/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tachado</a></li><li><a href="/pt/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto invertido</a></li><li><a href="/pt/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto glitch</a></li><li><a href="/pt/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto zalgo</a></li><li><a href="/pt/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto grande</a></li><li><a href="/pt/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto pequeno</a></li><li><a href="/pt/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Números estilosos</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">Símbolos e arte em texto</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Pegue corações, estrelas, setas e outros símbolos Unicode com um toque. Você também pode transformar uma palavra em um grande desenho feito de letras e sinais. Símbolos e emojis para enfeitar o nome de usuário estão reunidos aqui.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Símbolos</a></li><li><a href="/pt/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Arte em texto</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">Criador de bio e texto na foto</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Muita gente não sabe o que escrever sobre si: a primeira opção traz frases prontas com seu nome. A segunda coloca letras decorativas na sua foto. Já há ideias de bio com símbolos, é só escolher.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Criador de bio</a></li><li><a href="/pt/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Texto na foto</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Por que as pessoas usam o AestheticFonts</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">Sempre grátis</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Todas as ferramentas são gratuitas. Sem plano premium e sem cobranças escondidas.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">Sem cadastro</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Não é preciso criar conta. Abra a página, digite e pegue o resultado.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">Funciona em muitos apps</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Essas letras fazem parte de um sistema padrão de caracteres, por isso funcionam no Instagram, Facebook, TikTok, WhatsApp, Discord, X e muitos outros. Em alguns celulares certos caracteres ficam um pouco diferentes, escolha um design claro e legível.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">Fácil de usar</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Nossos geradores são bem simples, não há nada para aprender. Em poucos segundos está pronto, no celular ou no computador. O site também serve como conversor Unicode para legendas e comentários.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">Leia nosso blog</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Também publicamos artigos com guias de tipografia e outros temas úteis. Aprenda de forma simples a escolher a fonte certa.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/pt/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Ler o blog</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">No seu idioma</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">O inglês não é fácil para todos, por isso oferecemos o mesmo em outros 12 idiomas. Escolha o seu abaixo.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/ar/" hreflang="ar" lang="ar" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">العربية</a></li><li><a href="/th/" hreflang="th" lang="th" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ไทย</a></li><li><a href="/tr/" hreflang="tr" lang="tr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bahasa Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tiếng Việt</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Descubra mais</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Digite seu nome ou uma frase curta na página inicial e veja como o texto pode mudar. Lá você prepara sua próxima bio ou nome de usuário para o TikTok ou jogos.</p>
+    <a href="/pt/" class="btn">Testar o gerador <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Tem alguma dúvida ou sugestão? Escreva para nós pela página de contato. Lemos todas as mensagens.</p>
+    <a href="/pt/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fale conosco</a>
+  </section>
+</article>
 </BaseLayout>

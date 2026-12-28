@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('ar');
 
-const features = [
-  { title: 'بدون تسجيل', text: 'فقط افتح الصفحة وابدأ بالكتابة. لا حساب، لا تنزيل.' },
-  { title: 'يعمل في كل مكان', text: 'الصقه على إنستغرام وواتساب وديسكورد وتويتر/إكس وغيرها.' },
-  { title: 'مجاني 100%', text: 'لا رسوم خفية، ولا خطط مدفوعة.' },
-];
 ---
 <BaseLayout lang="ar" title={`من نحن — ${strings.site.name}`} description="تعرّف على AestheticFonts، مولد الخطوط المجاني عبر الإنترنت." path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="مولد خطوط مجاني عبر الإنترنت يحوّل نصك العادي إلى خطوط يونيكود أنيقة يمكنك نسخها ولصقها في أي مكان."
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      صُنع للمبدعين والمسوّقين ولكل من يريد أن يبرز نصه بشكل مختلف.
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      هل لديك سؤال أو اقتراح؟
-      <a href={getPath('ar', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">لماذا أنشأنا AestheticFonts</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">لوحة المفاتيح التي تستخدمها تكتب نصًا عاديًا فقط. وأنت أيضًا تريد الأسماء والنبذات الأنيقة التي تراها على إنستغرام وغيره، لكن كثيرًا من التطبيقات لا توفر هذا الخيار.</p>
+    <p class="text-text-muted leading-relaxed mt-4">لذلك أنشأنا لك AestheticFonts، وهو مولّد خطوط مجاني. يمكنك تنسيق أي نص أو فقرة إنجليزية بأنماط يونيكود ثم نسخه واستخدامه في أي مكان. لا حاجة لتثبيت أو تنزيل أي خطوط. كل شيء متاح عبر الإنترنت ودون أي دفع.</p>
+    <p class="text-text-muted leading-relaxed mt-4">ببساطة، محوّل أنماط النص هذا مفيد جدًا لكتابتك اليومية وإبداعك. يستخدمه الناس للأسماء والتعليقات على إنستغرام وفيسبوك وتويتر، وأسماء الألعاب وحالات واتساب. ويأتي كثير من الزوار بحثًا عن اسم مزخرف لنبذة إنستغرام، لأن الاسم العادي لا يلفت الانتباه في قائمة طويلة من الحسابات.</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">الأدوات المتوفرة في الموقع</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">مولّد الخطوط</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">هذه صفحتنا الرئيسية. تجد فيها أكثر من 190 نمطًا للنص في مكان واحد. اكتب اسمك أو جملتك مرة واحدة، واختر التصميم، والصقه حيث تشاء. لا حاجة لزيارة مواقع متعددة للحصول على أشكال مختلفة.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">مولّد الخطوط</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">خطوط إنستغرام وفيسبوك</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">هاتان الصفحتان لمن يستخدم التطبيقات الاجتماعية يوميًا. أنشئ نصًا مزخرفًا لاسم الحساب أو النبذة أو التعليق، واجعل حسابك مميزًا.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط إنستغرام</a></li><li><a href="/ar/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط فيسبوك</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">مجموعة الخطوط الرائعة</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">حروف بأشكال كثيرة: خط متصل ناعم، وأنماط جمالية ولطيفة وقوطية وفقاعية ومخيفة. إذا احترت، يمنحك الخيار العشوائي تصميمًا مختلفًا كل مرة. وتجد أيضًا الخط المتصل للنبذة وحروف الفقاعات للأسماء القصيرة.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط رائعة</a></li><li><a href="/ar/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط جمالية</a></li><li><a href="/ar/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط لطيفة</a></li><li><a href="/ar/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">الخط المتصل</a></li><li><a href="/ar/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">الخط القوطي</a></li><li><a href="/ar/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خط الفقاعات</a></li><li><a href="/ar/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">نص مخيف</a></li><li><a href="/ar/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط عشوائية</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">تأثيرات النص</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">تغيّر هذه المجموعة شكل كتابتك بطرق أخرى: عريض، مائل، مسطّر، مشطوب، مقلوب، غليتش، زالغو، كبير، صغير وأرقام. جهّز عناوين عريضة لمنشورات فيسبوك أو نص غليتش لاسم اللعب.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">عريض</a></li><li><a href="/ar/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">مائل</a></li><li><a href="/ar/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">مسطّر</a></li><li><a href="/ar/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">مشطوب</a></li><li><a href="/ar/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">نص مقلوب</a></li><li><a href="/ar/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">نص غليتش</a></li><li><a href="/ar/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">نص زالغو</a></li><li><a href="/ar/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">نص كبير</a></li><li><a href="/ar/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">نص صغير</a></li><li><a href="/ar/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">خطوط الأرقام</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">الرموز وفن النص</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">احصل على القلوب والنجوم والأسهم ورموز يونيكود الأخرى بلمسة واحدة. ويمكنك تحويل أي كلمة إلى رسم كبير من الحروف والعلامات. جمعنا هنا الرموز والإيموجي لتزيين اسم المستخدم.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">الرموز</a></li><li><a href="/ar/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">فن النص</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">صانع النبذة والكتابة على الصور</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">كثيرون لا يعرفون ماذا يكتبون عن أنفسهم: الأداة الأولى تقدم جملًا جاهزة باسمك. والثانية تضيف حروفًا مزخرفة إلى صورتك. أفكار النبذة مع الرموز جاهزة، ما عليك إلا الاختيار.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">صانع النبذة</a></li><li><a href="/ar/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">الكتابة على الصور</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">لماذا يستخدم الناس AestheticFonts</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">مجاني دائمًا</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">جميع الأدوات مجانية. لا توجد خطة مدفوعة ولا رسوم خفية.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">بدون تسجيل</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">لا حاجة لإنشاء حساب. افتح الصفحة واكتب وخذ النتيجة.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">يعمل في تطبيقات كثيرة</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">هذه الحروف جزء من نظام محارف قياسي، لذا تعمل على إنستغرام وفيسبوك وتيك توك وواتساب وديسكورد وX وغيرها. قد تظهر بعض المحارف مختلفة قليلًا على بعض الهواتف، فاختر تصميمًا واضحًا.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">سهل الاستخدام</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">مولّداتنا بسيطة جدًا ولا تحتاج إلى تعلّم أي شيء. تنتهي خلال ثوانٍ على الهاتف أو الحاسوب. ويعمل الموقع أيضًا كمحوّل يونيكود للتعليقات والأوصاف.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">اقرأ مدونتنا</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">نكتب أيضًا مقالات إرشادية حول الطباعة ومواضيع مفيدة أخرى. تعلّم بلغة بسيطة كيف تختار الخط المناسب.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/ar/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">اقرأ المدونة</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">بلغتك</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">الإنجليزية ليست سهلة للجميع، لذلك تتوفر الخدمة نفسها بـ 12 لغة أخرى. اختر لغتك من الأسفل.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/th/" hreflang="th" lang="th" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ไทย</a></li><li><a href="/tr/" hreflang="tr" lang="tr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bahasa Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tiếng Việt</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li><li><a href="/pt/" hreflang="pt" lang="pt" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Português</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">اكتشف المزيد</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">اكتب اسمك أو سطرًا قصيرًا في الصفحة الرئيسية وشاهد كيف يمكن أن تبدو كتابتك. ومن هناك جهّز نبذتك القادمة أو اسمك على تيك توك أو في الألعاب.</p>
+    <a href="/ar/" class="btn">جرّب مولّد الخطوط <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">هل لديك سؤال أو اقتراح؟ راسلنا عبر صفحة الاتصال. نقرأ كل رسالة تصلنا.</p>
+    <a href="/ar/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">اتصل بنا</a>
+  </section>
+</article>
 </BaseLayout>

@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('id');
 
-const features = [
-  { title: "Tanpa perlu daftar", text: "Cukup buka halaman dan mulai mengetik. Tanpa akun, tanpa unduhan." },
-  { title: "Bisa dipakai di mana saja", text: "Tempel ke Instagram, WhatsApp, Discord, Twitter/X, dan lainnya." },
-  { title: "100% gratis", text: "Tanpa biaya tersembunyi, tanpa paket premium, selamanya." },
-];
 ---
 <BaseLayout lang="id" title={`Tentang — ${strings.site.name}`} description="Pelajari lebih lanjut tentang AestheticFonts, generator font online gratis." path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="Generator font online gratis yang mengubah teks biasa menjadi font Unicode yang keren, siap disalin dan ditempel di mana saja."
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      Dibuat untuk kreator, pemasar, dan siapa pun yang ingin teksnya tampil menonjol.
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      Punya pertanyaan atau saran?
-      <a href={getPath('id', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Mengapa Kami Membuat AestheticFonts</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">Keyboard yang Anda pakai hanya menghasilkan teks biasa. Anda juga ingin nama dan bio bergaya seperti di Instagram dan media sosial lain, tetapi banyak aplikasi tidak menyediakan pilihan ini.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Karena itu kami membuat AestheticFonts, generator font gratis. Anda bisa mendesain teks atau paragraf apa pun dengan gaya Unicode, lalu menyalin dan memakainya di mana saja. Tidak perlu memasang atau mengunduh font. Semuanya online dan tanpa biaya.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Singkatnya, pengubah gaya teks ini sangat berguna untuk tulisan harian dan kreativitas Anda. Orang memakainya untuk nama, caption, dan komentar di Instagram, Facebook, dan Twitter, nama game, serta status WhatsApp. Banyak pengunjung datang mencari nama bergaya untuk bio Instagram, karena nama biasa tidak terlihat di daftar profil yang panjang.</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Alat yang Tersedia di Situs Ini</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">Generator Font</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Ini halaman utama kami. Ada lebih dari 190 gaya teks di satu tempat. Ketik nama atau kalimat sekali saja, pilih desain, lalu tempel di mana pun. Tidak perlu membuka banyak situs untuk tampilan berbeda.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Generator Font</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">Font Instagram dan Facebook</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Dua halaman ini untuk pengguna media sosial harian. Buat teks bergaya untuk nama profil, bio, atau caption agar akun Anda tampil beda.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Instagram</a></li><li><a href="/id/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Facebook</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">Koleksi Font Keren</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Huruf dalam banyak gaya: sambung yang lembut, estetik, imut, gotik, gelembung, dan seram. Jika bingung, opsi acak memberi desain berbeda setiap kali. Tersedia juga tulisan sambung untuk bio dan huruf gelembung untuk nama pendek.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Keren</a></li><li><a href="/id/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Estetik</a></li><li><a href="/id/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Imut</a></li><li><a href="/id/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tulisan Sambung</a></li><li><a href="/id/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Gotik</a></li><li><a href="/id/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Gelembung</a></li><li><a href="/id/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks Seram</a></li><li><a href="/id/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Acak</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">Efek Teks</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Kelompok ini mengubah tulisan dengan cara lain: tebal, miring, garis bawah, coret, terbalik, glitch, zalgo, besar, kecil, dan angka. Siapkan judul tebal untuk Facebook atau teks glitch untuk nama game.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tebal</a></li><li><a href="/id/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Miring</a></li><li><a href="/id/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Garis Bawah</a></li><li><a href="/id/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Coret</a></li><li><a href="/id/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks Terbalik</a></li><li><a href="/id/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks Glitch</a></li><li><a href="/id/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks Zalgo</a></li><li><a href="/id/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks Besar</a></li><li><a href="/id/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks Kecil</a></li><li><a href="/id/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Font Angka</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">Simbol dan Seni Teks</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Ambil hati, bintang, panah, dan simbol Unicode lain dengan sekali ketuk. Anda juga bisa mengubah kata menjadi karya besar dari huruf dan tanda. Simbol dan emoji untuk menghias username ada di sini.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Simbol</a></li><li><a href="/id/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Seni Teks</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">Pembuat Bio dan Teks di Foto</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Banyak orang bingung menulis tentang diri sendiri: alat pertama memberi kalimat siap pakai dengan nama Anda. Alat kedua menambahkan huruf dekoratif pada foto. Ide bio dengan simbol sudah siap, tinggal pilih.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Pembuat Bio</a></li><li><a href="/id/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Teks di Foto</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Mengapa Orang Memakai AestheticFonts</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">Selalu Gratis</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Semua alat di situs ini gratis. Tidak ada paket premium atau biaya tersembunyi.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">Tanpa Daftar</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Tidak perlu akun. Buka halaman, ketik kata Anda, dan ambil hasilnya.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">Berfungsi di Banyak Aplikasi</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Huruf ini bagian dari sistem karakter standar, jadi bisa dipakai di Instagram, Facebook, TikTok, WhatsApp, Discord, X, dan lainnya. Di beberapa ponsel ada karakter yang tampak sedikit berbeda, jadi pilih desain yang jelas.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">Mudah Dipakai</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Generator kami sangat sederhana, tidak perlu belajar apa pun. Selesai dalam hitungan detik di ponsel maupun komputer. Situs ini juga berfungsi sebagai konverter Unicode untuk caption dan komentar.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">Baca Blog Kami</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Kami juga menulis artikel panduan tipografi dan topik berguna lain. Pelajari cara memilih font dengan bahasa sederhana.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/id/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Baca Blog</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">Dalam Bahasa Anda</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Bahasa Inggris tidak mudah bagi semua orang, jadi layanan yang sama tersedia dalam 12 bahasa lain. Pilih bahasa Anda di bawah.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/ar/" hreflang="ar" lang="ar" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">العربية</a></li><li><a href="/th/" hreflang="th" lang="th" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ไทย</a></li><li><a href="/tr/" hreflang="tr" lang="tr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Türkçe</a></li><li><a href="/vi/" hreflang="vi" lang="vi" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tiếng Việt</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li><li><a href="/pt/" hreflang="pt" lang="pt" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Português</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Jelajahi Lebih Banyak</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Ketik nama atau kalimat pendek di beranda dan lihat betapa berbedanya tulisan Anda. Siapkan bio atau username TikTok dan game Anda di sana.</p>
+    <a href="/id/" class="btn">Coba Generator Font <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Ada pertanyaan atau saran? Tulis kepada kami lewat halaman Kontak. Kami membaca setiap pesan.</p>
+    <a href="/id/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Hubungi Kami</a>
+  </section>
+</article>
 </BaseLayout>

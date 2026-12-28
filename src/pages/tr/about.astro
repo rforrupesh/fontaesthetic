@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { t, getPath } from '../../i18n';
+import { t } from '../../i18n';
 const strings = t('tr');
 
-const features = [
-  { title: 'Kayıt gerektirmez', text: 'Sayfayı açın ve yazmaya başlayın. Hesap veya indirme gerekmez.' },
-  { title: 'Her yerde çalışır', text: "Instagram, WhatsApp, Discord, Twitter/X ve daha fazlasına yapıştırın." },
-  { title: '%100 ücretsiz', text: 'Gizli ücret yok, premium teklif yok.' },
-];
 ---
 <BaseLayout lang="tr" title={`Hakkımızda — ${strings.site.name}`} description="Ücretsiz font oluşturucu AestheticFonts hakkında daha fazla bilgi edinin." path="/about/">
   <PageHero
@@ -16,26 +11,102 @@ const features = [
     subtitle="Metninizi her yere kopyalayıp yapıştırabileceğiniz şık Unicode fontlarına dönüştüren ücretsiz, çevrimiçi bir font oluşturucu."
   />
 
-  <section class="wrap py-10 max-w-[820px] mx-auto">
-    <div class="grid sm:grid-cols-3 gap-5 mb-8">
-      {features.map((f) => (
-        <div class="card p-5">
-          <div class="w-8 h-8 rounded-md bg-primary/15 text-primary flex items-center justify-center mb-3">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </div>
-          <h3 class="text-[1.02rem] mb-1.5">{f.title}</h3>
-          <p class="text-text-muted text-[.9rem] m-0">{f.text}</p>
-        </div>
-      ))}
-    </div>
+  <article class="wrap mx-auto max-w-[1100px] px-4 py-12 space-y-16">
 
-    <p class="text-text-muted text-center max-w-[560px] mx-auto">
-      Yaratıcılar, pazarlamacılar ve metninin öne çıkmasını isteyen herkes için tasarlandı.
-    </p>
-
-    <p class="text-text-muted text-center mt-2">
-      Bir sorunuz veya öneriniz mi var?
-      <a href={getPath('tr', '/contact/')} class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors duration-150">{strings.footer.contact}</a>
-    </p>
+  <section class="mx-auto max-w-[760px]">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">AestheticFonts'u neden yaptık</h2>
+    <p class="text-lg text-center leading-relaxed mb-6">Kullandığınız klavye yalnızca düz metin yazar. Instagram ve diğer sosyal medyada gördüğünüz şık isim ve biyografileri siz de istersiniz, ama birçok uygulama bu seçeneği sunmaz.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Bu yüzden sizin için ücretsiz bir yazı tipi oluşturucu olan AestheticFonts'u yaptık. Her metni veya paragrafı Unicode stiliyle tasarlayıp kopyalayabilir ve her yerde kullanabilirsiniz. Yazı tipi kurmanız ya da indirmeniz gerekmez. Her şey çevrim içidir ve ödeme yoktur.</p>
+    <p class="text-text-muted leading-relaxed mt-4">Kısacası bu metin stili değiştirici günlük yazılarınızda ve yaratıcılığınızda çok işinize yarar. Instagram, Facebook ve Twitter'da isim, açıklama ve yorumlar, oyun takma adları ve WhatsApp durumları için kullanılır. Birçok ziyaretçi Instagram biyografisi için şık isim arayarak gelir, çünkü sıradan bir isim uzun profil listesinde fark edilmez.</p>
   </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Bu sitedeki araçlar</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝔸𝕒</span>
+        <h3 class="text-lg font-bold mb-2">Yazı tipi oluşturucu</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Sitemizin ana sayfasıdır. 190'dan fazla metin stili tek yerde. Adınızı veya cümlenizi bir kez yazın, bir tasarım seçin ve istediğiniz yere yapıştırın. Farklı görünümler için ayrı sitelere gitmenize gerek yok.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Yazı tipi oluşturucu</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">@</span>
+        <h3 class="text-lg font-bold mb-2">Instagram ve Facebook yazı tipleri</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Bu iki sayfa sosyal uygulamaları her gün kullananlar içindir. Profil adı, biyografi veya açıklama için kopyala-yapıştır şık metin hazırlayın ve hesabınız öne çıksın.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/instagram-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Instagram yazı tipleri</a></li><li><a href="/tr/facebook-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Facebook yazı tipleri</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✦</span>
+        <h3 class="text-lg font-bold mb-2">Havalı yazı tipleri</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Birçok görünümde harfler: yumuşak el yazısı, estetik, sevimli, gotik, balon ve ürkütücü. Karar veremezseniz rastgele seçeneği her seferinde farklı bir tasarım verir. Biyografi için el yazısı ve kısa isimler için balon harfler de burada.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/cool-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Havalı yazı tipleri</a></li><li><a href="/tr/aesthetic-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Estetik yazı tipleri</a></li><li><a href="/tr/cute-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Sevimli yazı tipleri</a></li><li><a href="/tr/cursive/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">El yazısı</a></li><li><a href="/tr/gothic-font/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Gotik yazı</a></li><li><a href="/tr/bubble-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Balon yazı</a></li><li><a href="/tr/creepy-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Ürkütücü metin</a></li><li><a href="/tr/random-fonts/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Rastgele yazı tipleri</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">𝐁𝐼</span>
+        <h3 class="text-lg font-bold mb-2">Metin efektleri</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Bu grup yazınızı başka şekilde değiştirir: kalın, italik, altı çizili, üstü çizili, ters, glitch, zalgo, büyük, küçük ve sayılar. Facebook gönderileri için kalın başlık ya da oyun adınız için glitch metin hazırlayın.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/bold/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Kalın</a></li><li><a href="/tr/italic/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">İtalik</a></li><li><a href="/tr/underline/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Altı çizili</a></li><li><a href="/tr/strikethrough/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Üstü çizili</a></li><li><a href="/tr/upside-down-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Ters metin</a></li><li><a href="/tr/glitch-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Glitch metin</a></li><li><a href="/tr/zalgo-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Zalgo metin</a></li><li><a href="/tr/big-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Büyük metin</a></li><li><a href="/tr/small-text/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Küçük metin</a></li><li><a href="/tr/number-font-generator/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Sayı yazı tipleri</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">♡</span>
+        <h3 class="text-lg font-bold mb-2">Semboller ve metin sanatı</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Kalp, yıldız, ok ve diğer Unicode sembollerini tek dokunuşla alın. Bir kelimeyi harf ve işaretlerden oluşan büyük bir çizime de dönüştürebilirsiniz. Kullanıcı adı süslemek için semboller ve emojiler burada toplandı.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/symbols/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Semboller</a></li><li><a href="/tr/text-art/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Metin sanatı</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✎</span>
+        <h3 class="text-lg font-bold mb-2">Biyografi oluşturucu ve fotoğrafa yazı</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Birçok kişi kendisi hakkında ne yazacağını bilmez: ilk araç adınızla hazır cümleler verir. İkincisi fotoğrafınıza süslü harfler ekler. Sembollü biyografi fikirleri hazır, yalnızca seçin.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/bio-maker/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Biyografi oluşturucu</a></li><li><a href="/tr/add-text-to-photo/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Fotoğrafa yazı</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">İnsanlar AestheticFonts'u neden kullanıyor</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">★</span>
+        <h3 class="text-lg font-bold mb-2">Her zaman ücretsiz</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Sitedeki tüm araçlar ücretsizdir. Premium plan ve gizli ücret yoktur.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">➜</span>
+        <h3 class="text-lg font-bold mb-2">Üyelik yok</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Hesap açmanız gerekmez. Sayfayı açın, yazın ve sonucu alın.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">⌘</span>
+        <h3 class="text-lg font-bold mb-2">Birçok uygulamada çalışır</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Bu harfler standart bir karakter sisteminin parçasıdır; Instagram, Facebook, TikTok, WhatsApp, Discord, X ve daha birçok platformda çalışır. Bazı telefonlarda birkaç karakter farklı görünebilir, okunaklı bir tasarım seçin.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✓</span>
+        <h3 class="text-lg font-bold mb-2">Kullanımı kolay</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Oluşturucularımız çok basittir, önceden bir şey öğrenmeniz gerekmez. Telefonda veya bilgisayarda birkaç saniyede biter. Site, açıklama ve yorumlar için Unicode dönüştürücü olarak da çalışır.</p>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">✐</span>
+        <h3 class="text-lg font-bold mb-2">Blogumuzu okuyun</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">Tipografi ve diğer faydalı konularda rehber yazılar da yayımlıyoruz. Doğru yazı tipini seçmeyi sade bir dille öğrenin.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/tr/blog/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Blogu oku</a></li></ul>
+      </section>
+      <section class="card !rounded-2xl flex flex-col min-w-0 p-6 transition hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+        <span class="grid place-items-center size-11 mb-4 rounded-xl bg-primary/15 text-primary text-lg" aria-hidden="true">文</span>
+        <h3 class="text-lg font-bold mb-2">Kendi dilinizde</h3>
+        <p class="text-text-muted leading-relaxed text-[.95rem] mb-4">İngilizce herkese kolay gelmez, bu yüzden aynı hizmet 12 başka dilde de sunuluyor. Aşağıdan dilinizi seçin.</p>
+        <ul class="flex flex-wrap gap-2 mt-auto"><li><a href="/" hreflang="en" lang="en" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">English</a></li><li><a href="/fr/" hreflang="fr" lang="fr" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Français</a></li><li><a href="/ar/" hreflang="ar" lang="ar" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">العربية</a></li><li><a href="/th/" hreflang="th" lang="th" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">ไทย</a></li><li><a href="/id/" hreflang="id" lang="id" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bahasa Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Tiếng Việt</a></li><li><a href="/pl/" hreflang="pl" lang="pl" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Polski</a></li><li><a href="/es/" hreflang="es" lang="es" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Español</a></li><li><a href="/it/" hreflang="it" lang="it" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Deutsch</a></li><li><a href="/pt/" hreflang="pt" lang="pt" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Português</a></li></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="card !rounded-2xl text-center px-6 py-10 bg-linear-to-br from-primary/15 via-surface to-accent/15">
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-center mb-6">Daha fazlasını keşfedin</h2>
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Ana sayfaya adınızı veya kısa bir satır yazın ve yazınızın ne kadar farklı görünebileceğini görün. Sonraki biyografinizi ya da TikTok ve oyun kullanıcı adınızı oradan hazırlayın.</p>
+    <a href="/tr/" class="btn">Oluşturucuyu dene <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span></a>
+    <hr class="max-w-[620px] mx-auto my-8 border-border" />
+    <p class="text-text-muted leading-relaxed max-w-[620px] mx-auto mb-5">Sorunuz veya öneriniz mi var? İletişim sayfasından bize yazın. Her mesajı okuyoruz.</p>
+    <a href="/tr/contact/" class="inline-block rounded-full border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-primary hover:border-primary hover:text-white">Bize ulaşın</a>
+  </section>
+</article>
 </BaseLayout>
