@@ -63,7 +63,6 @@ html[data-theme="light"] {
   .ad-box { width: 100%; min-width: 250px; min-height: 100px; margin: 1.5rem auto; max-width: 720px; text-align: center; list-style: none; clear: both; }
   .ad-row { min-height: 90px; margin: .75rem auto; }
   .ad-label { display: block; font-size: .65rem; letter-spacing: .05em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: .25rem; }
-  .ad-box:has(ins[data-ad-status="unfilled"]) { display: none; }
 
   .btn {
     @apply inline-flex items-center gap-1.5 bg-primary text-white border-0 px-4 py-2.5

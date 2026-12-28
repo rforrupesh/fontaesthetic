@@ -70,7 +70,7 @@ import { AD_CLIENT, AD_UNIT, AD_ROW_SLOT } from '../lib/ads';
     // 4. Every other page gets at least one ad, at the bottom of the content.
     if (!main.querySelector('[data-ad]')) main.append(box());
 
-    // Load each ad only when it is near the screen and actually visible.
+    // Put the AdSense code into a box.
     function load(el) {
       if (!el.offsetWidth) return false;
       var ins = document.createElement('ins');
@@ -94,11 +94,7 @@ import { AD_CLIENT, AD_UNIT, AD_ROW_SLOT } from '../lib/ads';
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       return true;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && load(e.target)) io.unobserve(e.target);
-      });
-    }, { rootMargin: '400px 0px' });
-    main.querySelectorAll('[data-ad]').forEach(function (el) { io.observe(el); });
+    // Load all ads straight away (hidden boxes, like the PC-only sidebar, are skipped).
+    main.querySelectorAll('[data-ad]').forEach(load);
   })();
 </script>
