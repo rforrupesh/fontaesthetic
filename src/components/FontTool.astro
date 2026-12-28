@@ -172,7 +172,7 @@ const rows = FONT_STYLES.slice(0, INITIAL_COUNT).map((style) => ({
     });
     // Favorites go inside the yellow group box, everything else stays in the main list.
     favRows.forEach((r) => favList.appendChild(r));
-    rest.forEach((r) => results.appendChild(r));
+    rest.forEach((r, i) => { r.style.order = String(i + 1); results.appendChild(r); });
     favGroup.hidden = favRows.length === 0;
 
     // Rows that were just created fade in.

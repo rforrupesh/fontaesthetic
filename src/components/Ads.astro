@@ -1,0 +1,104 @@
+---
+import { AD_CLIENT, AD_UNIT, AD_ROW_SLOT } from '../lib/ads';
+---
+
+<script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`} crossorigin="anonymous"></script>
+<script is:inline define:vars={{ AD_CLIENT, AD_UNIT, AD_ROW_SLOT }}>
+  (function () {
+    var main = document.getElementById('main-content');
+    if (!main) return;
+
+    function box(tag) {
+      var el = document.createElement(tag || 'div');
+      el.className = 'ad-box';
+      el.setAttribute('data-ad', '');
+      return el;
+    }
+
+    function row(tag) {
+      var el = box(tag);
+      el.classList.add('ad-row');
+      return el;
+    }
+
+    // Under the input box.
+    var input = main.querySelector('textarea');
+    var card = input && input.closest('.card');
+    if (card && !card.closest('article')) {
+      var under = row();
+      under.style.maxWidth = getComputedStyle(card).maxWidth;
+      card.after(under);
+    }
+
+    // 1. Inside the tool's style list: after the 6th and 18th style.
+    main.querySelectorAll('ul[id$="-list"]:not(#bm-list)').forEach(function (list) {
+      var rows = Array.prototype.slice.call(list.children);
+      [6, 18].forEach(function (n) {
+        if (rows.length > n + 2) list.insertBefore(row('li'), rows[n]);
+      });
+    });
+    // Home page list re-sorts its rows (favorites), so it is positioned with CSS order.
+    var fonts = document.getElementById('font-results');
+    if (fonts) [7, 19].forEach(function (order) {
+      var el = row();
+      el.style.order = order;
+      fonts.appendChild(el);
+    });
+
+    // 2. Right below the tool.
+    var tool = main.querySelector(':scope > section');
+    if (tool && tool.querySelector('textarea')) tool.after(box());
+
+    // 3. Inside the article: before the 2nd and 5th heading, and after it ends.
+    var article = main.querySelector(':scope > article');
+    if (article) {
+      var body = article.querySelector('.prose') || article;
+      var heads = Array.prototype.filter.call(body.querySelectorAll('h2'), function (h) {
+        var skip = h.closest('a, .card, .grid');
+        return !skip || !body.contains(skip);
+      });
+      [1, 4].forEach(function (i) {
+        var h = heads[i];
+        if (!h) return;
+        // if the heading opens a <section>/<header>, put the ad outside that block
+        var at = h.parentElement !== body && h.parentElement.firstElementChild === h ? h.parentElement : h;
+        at.before(box());
+      });
+      article.after(box());
+    }
+
+    // 4. Every other page gets at least one ad, at the bottom of the content.
+    if (!main.querySelector('[data-ad]')) main.append(box());
+
+    // Load each ad only when it is near the screen and actually visible.
+    function load(el) {
+      if (!el.offsetWidth) return false;
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      var fixed = AD_ROW_SLOT && el.classList.contains('ad-row');
+      if (fixed) {
+        ins.style.cssText = 'display:inline-block;width:100%;height:90px';
+      } else {
+        ins.style.display = 'block';
+      }
+      ins.setAttribute('data-ad-client', AD_CLIENT);
+      ins.setAttribute('data-ad-slot', fixed ? AD_ROW_SLOT : AD_UNIT.slot);
+      if (!fixed) {
+        ins.setAttribute('data-ad-format', AD_UNIT.format);
+        ins.setAttribute('data-ad-layout-key', AD_UNIT.layoutKey);
+      }
+      var label = document.createElement('span');
+      label.className = 'ad-label';
+      label.textContent = 'Advertisement';
+      el.append(label, ins);
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      return true;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && load(e.target)) io.unobserve(e.target);
+      });
+    }, { rootMargin: '400px 0px' });
+    main.querySelectorAll('[data-ad]').forEach(function (el) { io.observe(el); });
+  })();
+</script>

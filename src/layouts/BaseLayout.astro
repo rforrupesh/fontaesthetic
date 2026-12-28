@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
+import Ads from '../components/Ads.astro';
 import Footer from '../components/Footer.astro';
 import { languages, defaultLang, getPath, t } from '../i18n';
 
@@ -160,6 +161,7 @@ const [xDefaultLang, xDefaultPath] = resolvedAlternates[defaultLang]
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
+    {!noindex && <Ads />}
     <Footer lang={lang} alternates={switcherAlternates} availableLangs={availableLangs} />
 
     <button type="button" id="back-to-top" class="back-to-top" aria-label={strings.a11y.backToTop} title={strings.a11y.backToTop} hidden>
